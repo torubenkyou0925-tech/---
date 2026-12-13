@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="アトリエ桂｜愛犬のための完全ビスポーク着物。選び抜かれたアンティーク正絹と熟練の和裁で、一頭だけの晴れ着を。">
-    <title>お誂えのご案内・仕様のすべて ｜ Atelier 桂</title>
+    <meta name="description" content="フルオーダー犬着物 詳細｜アトリエ桂。選び抜かれたアンティーク正絹と熟練の和裁で、一頭だけの晴れ着を。">
+    <title>フルオーダー犬着物　詳細 ｜ Atelier 桂</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- GSAP & ScrollTrigger CDN -->
@@ -119,8 +119,8 @@
         /* ── スクロール出現アニメーション ────────────── */
         .reveal-fade {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+            transform: translateY(24px);
+            transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
         }
         .reveal-fade.visible {
             opacity: 1;
@@ -130,39 +130,57 @@
         .reveal-text {
             opacity: 0;
             transform: translateY(28px);
-            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-text.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .reveal-image {
+        /* ── tempo_5.txt と同一のアンティーク正絹 画像・テキスト出現＆ホバーエフェクト ────────────── */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(38px);
+            transition: opacity 1.15s var(--ease), transform 1.15s var(--ease);
+            transition-delay: var(--rd, 0s);
+        }
+        [data-reveal="left"] {
+            transform: translateX(-46px);
+        }
+        [data-reveal="right"] {
+            transform: translateX(46px);
+        }
+        [data-reveal="zoom"] {
+            transform: scale(.94);
+        }
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: none;
+        }
+
+        .silk-media {
             position: relative;
             overflow: hidden;
         }
-        .reveal-image::after {
+        .silk-media img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.4s var(--ease);
+            box-shadow: 0 26px 70px rgba(10, 22, 44, 0.24);
+        }
+        .silk-media:hover img {
+            transform: scale(1.05);
+        }
+        .silk-media::after {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: var(--navy, #0A162C);
-            transform: scaleY(1);
-            transform-origin: top;
-            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
-            z-index: 2;
-        }
-        .reveal-image.is-visible::after {
-            transform: scaleY(0);
-        }
-        .reveal-image img {
-            transform: scale(1.1);
-            transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-image.is-visible img {
-            transform: scale(1);
+            pointer-events: none;
+            background: linear-gradient(160deg, rgba(230, 207, 156, 0.16), transparent 42%);
         }
 
-        /* ── tempo由来：アンティーク正絹（#material）3D奥行きフレーム ────────────── */
         .gold-rule {
             width: 150px;
             height: 1px;
@@ -192,56 +210,19 @@
         .gold-rule-mist::after {
             background-color: #ECEFF3;
         }
+        .gold-rule-dark::after {
+            background-color: #0D182E;
+            color: #DFBA8C;
+        }
 
-        .silk-3d-stage {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s var(--ease);
-        }
-        .silk-3d-offset {
-            position: absolute;
-            inset: 14px -14px -14px 14px;
-            border: 1px solid rgba(169, 138, 91, 0.45);
-            pointer-events: none;
-            z-index: 0;
-            transition: inset 0.7s var(--ease), border-color 0.7s var(--ease);
-        }
-        .silk-3d-stage:hover .silk-3d-offset {
-            inset: 20px -20px -20px 20px;
-            border-color: #6B1D2F;
-        }
-        .silk-media-frame {
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            border: 1px solid rgba(10, 22, 44, 0.12);
-            box-shadow: 0 26px 64px rgba(10, 22, 44, 0.16), 0 8px 20px rgba(10, 22, 44, 0.08);
-            background: #0A162C;
-        }
-        .silk-media-frame img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            transition: transform 1.4s var(--ease);
-        }
-        .silk-3d-stage:hover .silk-media-frame img {
-            transform: scale(1.05);
-        }
-        .silk-media-frame::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(155deg, rgba(230, 207, 156, 0.18), transparent 45%);
-        }
         .chip-gold-light {
-            font-size: 13px;
+            font-size: 14px;
             letter-spacing: 0.2em;
             color: #0A162C;
             background: rgba(255, 255, 255, 0.92);
             border: 1px solid rgba(169, 138, 91, 0.5);
             box-shadow: 0 6px 18px rgba(10, 22, 44, 0.05);
-            padding: 10px 24px;
+            padding: 9px 22px;
             border-radius: 9999px;
             transition: all 0.4s var(--ease);
         }
@@ -253,7 +234,7 @@
             box-shadow: 0 12px 26px rgba(10, 22, 44, 0.16);
         }
 
-        /* ── 七つの特典：tempoグラフィック再現 ＋ 本格CSS 3D多層構造 ────────────── */
+        /* ── 七つの特典：Bento UI ＆ 滑らか60fps 3Dチルト構造 ────────────── */
         .priv-sparks {
             position: absolute;
             inset: 0;
@@ -279,74 +260,72 @@
         }
 
         .bento-stage {
-            perspective: 1500px;
+            perspective: 1600px;
             transform-style: preserve-3d;
         }
 
-        /* tempo_4.txtの重厚な立体カードグラフィックを継承した3Dカード */
+        /* 重要：transform には CSS transition をかけず、JSの requestAnimationFrame 補間で滑らかに制御してカクつきを根絶 */
         .priv-3d-card {
             position: relative;
             overflow: hidden;
+            border-radius: 4px;
             transform-style: preserve-3d;
             backface-visibility: hidden;
             will-change: transform, opacity;
             background: linear-gradient(168deg, rgba(16, 30, 58, 0.97) 0%, rgba(10, 22, 44, 0.96) 62%, rgba(7, 15, 31, 0.99) 100%);
             border: 1px solid rgba(230, 207, 156, 0.28);
             box-shadow:
-                0 22px 54px rgba(5, 11, 22, 0.24),
-                0 6px 18px rgba(5, 11, 22, 0.14),
+                0 18px 44px rgba(5, 11, 22, 0.22),
+                0 4px 14px rgba(5, 11, 22, 0.12),
                 inset 0 1px 0 rgba(255, 248, 231, 0.14);
-            transition: transform 0.55s var(--ease), border-color 0.5s var(--ease), box-shadow 0.55s var(--ease);
+            transition: border-color 0.55s var(--ease), box-shadow 0.55s var(--ease);
             --mx: 50%;
             --my: 50%;
         }
 
-        /* 注目カード用の深紅ボルドー×濃紺ラグジュアリーグラデーション */
         .priv-3d-card.priv-hero-bordeaux {
             background: linear-gradient(162deg, rgba(78, 21, 36, 0.97) 0%, rgba(42, 12, 22, 0.96) 52%, rgba(12, 20, 38, 0.98) 100%);
             border: 1px solid rgba(230, 207, 156, 0.42);
         }
 
-        /* 補助テキストカード用の気品あるアイボリー・レリーフ仕様 */
         .priv-3d-card.priv-relief-light {
             background: linear-gradient(168deg, #FFFFFF 0%, #FBF8F2 68%, #F4EFE6 100%);
             border: 1px solid rgba(169, 138, 91, 0.34);
             box-shadow:
-                0 18px 44px rgba(10, 22, 44, 0.09),
-                0 4px 12px rgba(10, 22, 44, 0.05),
+                0 14px 36px rgba(10, 22, 44, 0.08),
+                0 4px 12px rgba(10, 22, 44, 0.04),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .priv-3d-card:hover {
             border-color: #DFBA8C;
             box-shadow:
-                0 36px 84px rgba(5, 11, 22, 0.38),
-                0 0 42px rgba(197, 168, 128, 0.26),
+                0 32px 72px rgba(5, 11, 22, 0.36),
+                0 0 36px rgba(197, 168, 128, 0.24),
                 inset 0 1px 0 rgba(255, 248, 231, 0.28);
         }
         .priv-3d-card.priv-relief-light:hover {
             border-color: #6B1D2F;
             box-shadow:
-                0 30px 72px rgba(10, 22, 44, 0.16),
-                0 0 32px rgba(197, 168, 128, 0.24),
+                0 26px 60px rgba(10, 22, 44, 0.15),
+                0 0 28px rgba(197, 168, 128, 0.22),
                 inset 0 1px 0 #FFFFFF;
         }
 
-        /* カーソル追従の3Dスペキュラー光沢（箔押し反射） */
+        /* カーソル追従の3Dスペキュラー光沢 */
         .priv-specular {
             position: absolute;
             inset: 0;
             pointer-events: none;
             z-index: 5;
             opacity: 0;
-            background: radial-gradient(420px circle at var(--mx) var(--my), rgba(247, 231, 187, 0.16), transparent 65%);
+            background: radial-gradient(360px circle at var(--mx) var(--my), rgba(247, 231, 187, 0.17), transparent 65%);
             transition: opacity 0.45s var(--ease);
         }
         .priv-3d-card:hover .priv-specular {
             opacity: 1;
         }
 
-        /* tempo由来の写真エリア＆シームレスベール */
         .priv-media {
             position: relative;
             overflow: hidden;
@@ -356,74 +335,61 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transform: scale(1.06);
-            transition: transform 1.45s var(--ease), filter 0.85s var(--ease);
+            transform: scale(1.05);
+            transition: transform 1.4s var(--ease), filter 0.85s var(--ease);
         }
         .priv-3d-card:hover .priv-media img {
-            transform: scale(1.14);
-            filter: saturate(1.12) brightness(1.04);
+            transform: scale(1.12);
+            filter: saturate(1.1) brightness(1.04);
         }
         .priv-veil {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: linear-gradient(180deg, rgba(10, 22, 44, 0.16) 0%, transparent 34%, rgba(10, 22, 44, 0.58) 76%, rgba(10, 22, 44, 0.97) 100%);
+            background: linear-gradient(180deg, rgba(10, 22, 44, 0.14) 0%, transparent 32%, rgba(10, 22, 44, 0.56) 74%, rgba(10, 22, 44, 0.97) 100%);
         }
         .priv-hero-bordeaux .priv-veil {
-            background: linear-gradient(180deg, rgba(42, 12, 22, 0.18) 0%, transparent 34%, rgba(42, 12, 22, 0.6) 76%, rgba(42, 12, 22, 0.97) 100%);
-        }
-        .priv-veil-horizontal {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(90deg, transparent 55%, rgba(10, 22, 44, 0.92) 100%), linear-gradient(180deg, transparent 60%, rgba(10, 22, 44, 0.85) 100%);
-        }
-        @media (max-width: 1023px) {
-            .priv-veil-horizontal {
-                background: linear-gradient(180deg, rgba(10, 22, 44, 0.16) 0%, transparent 34%, rgba(10, 22, 44, 0.58) 76%, rgba(10, 22, 44, 0.97) 100%);
-            }
+            background: linear-gradient(180deg, rgba(42, 12, 22, 0.16) 0%, transparent 32%, rgba(42, 12, 22, 0.58) 74%, rgba(42, 12, 22, 0.97) 100%);
         }
 
-        /* 3D空間で手前に浮き上がるローマ数字（tempoの巨大ゴールドローマ数字） */
         .priv-num-3d {
             font-family: "Cormorant Garamond", "Cinzel", serif;
             font-weight: 500;
             line-height: 1;
             color: #e6cf9c;
-            text-shadow: 0 6px 26px rgba(0, 0, 0, 0.7), 0 0 32px rgba(230, 207, 156, 0.45);
-            transform: translateZ(36px);
-            transition: transform 0.55s var(--ease), text-shadow 0.55s var(--ease);
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), 0 0 28px rgba(230, 207, 156, 0.42);
+            transform: translateZ(32px);
+            transition: transform 0.6s var(--ease), text-shadow 0.6s var(--ease);
             z-index: 3;
         }
         .priv-3d-card:hover .priv-num-3d {
-            transform: translateZ(52px) translateY(-4px);
-            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 46px rgba(230, 207, 156, 0.85);
+            transform: translateZ(46px) translateY(-3px);
+            text-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 42px rgba(230, 207, 156, 0.8);
         }
         .priv-relief-light .priv-num-3d {
             color: #6B1D2F;
-            text-shadow: 0 4px 16px rgba(107, 29, 47, 0.16);
+            text-shadow: 0 4px 14px rgba(107, 29, 47, 0.15);
         }
         .priv-relief-light:hover .priv-num-3d {
-            transform: translateZ(48px) translateY(-3px);
-            text-shadow: 0 8px 22px rgba(107, 29, 47, 0.25);
+            transform: translateZ(42px) translateY(-2px);
+            text-shadow: 0 8px 20px rgba(107, 29, 47, 0.24);
         }
 
-        /* 3D空間で浮くテキストレイヤー＆ホバーで100%伸びる金線 */
         .priv-body-3d {
             position: relative;
-            transform: translateZ(22px);
-            transition: transform 0.55s var(--ease);
+            transform: translateZ(20px);
+            transition: transform 0.6s var(--ease);
             z-index: 3;
         }
         .priv-3d-card:hover .priv-body-3d {
-            transform: translateZ(32px);
+            transform: translateZ(28px);
         }
         .priv-title-line::after {
             content: '';
             display: block;
-            width: 42px;
+            width: 36px;
             height: 1px;
-            margin-top: 13px;
+            margin-top: 10px;
             background: linear-gradient(90deg, #DFBA8C, transparent);
             transition: width 0.75s var(--ease);
         }
@@ -434,24 +400,23 @@
             width: 100%;
         }
 
-        /* tempo由来の金隅飾り（3Dレイヤー） */
         .priv-corner {
             position: absolute;
-            width: 26px;
-            height: 26px;
+            width: 22px;
+            height: 22px;
             z-index: 4;
             pointer-events: none;
             border-color: #C5A880;
             border-style: solid;
-            opacity: 0.82;
-            transform: translateZ(28px);
+            opacity: 0.78;
+            transform: translateZ(24px);
             transition: width 0.6s var(--ease), height 0.6s var(--ease), opacity 0.6s var(--ease), border-color 0.6s var(--ease);
         }
-        .priv-corner.tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
-        .priv-corner.br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+        .priv-corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+        .priv-corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
         .priv-3d-card:hover .priv-corner {
-            width: 42px;
-            height: 42px;
+            width: 34px;
+            height: 34px;
             opacity: 1;
             border-color: #e6cf9c;
         }
@@ -459,7 +424,6 @@
             border-color: #6B1D2F;
         }
 
-        /* tempo由来の斜光グレア走査 */
         .priv-glare {
             position: absolute;
             top: 0;
@@ -468,9 +432,9 @@
             height: 100%;
             z-index: 6;
             pointer-events: none;
-            background: linear-gradient(105deg, transparent, rgba(244, 237, 226, 0.18), transparent);
+            background: linear-gradient(105deg, transparent, rgba(244, 237, 226, 0.16), transparent);
             transform: skewX(-18deg);
-            transition: left 1.05s var(--ease);
+            transition: left 1.1s var(--ease);
         }
         .priv-3d-card:hover .priv-glare {
             left: 150%;
@@ -479,20 +443,17 @@
         .grand-rule {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 14px;
+            justify-content: flex-start;
+            gap: 12px;
             margin-top: 4px;
         }
-        .grand-rule-right {
-            justify-content: flex-end;
-        }
         @media (max-width: 1023px) {
-            .grand-rule-right {
+            .grand-rule {
                 justify-content: center;
             }
         }
         .grand-rule .flourish {
-            width: min(160px, 26vw);
+            width: min(130px, 24vw);
             height: auto;
             display: block;
         }
@@ -501,7 +462,7 @@
         }
         .grand-rule .gem {
             color: #A98A5B;
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1;
             animation: gemPulse 3.2s var(--ease-io) infinite;
         }
@@ -521,7 +482,7 @@
             box-shadow: 0 18px 40px rgba(10, 22, 44, 0.07);
         }
 
-        /* ── フォーム：iOSズーム完全防止（16px以上）＆ 将来のサンプル画像用反物スウォッチUI ────────────── */
+        /* ── フォーム：iOSズーム完全防止（16px以上）＆ 反物スウォッチUI ────────────── */
         #order-form input[type="text"],
         #order-form input[type="email"],
         #order-form input[type="number"],
@@ -583,7 +544,6 @@
             transform: scale(1);
         }
 
-        /* 将来サンプル画像へ差し替えやすい4:3枠（画像未配置時は織物調グラデーションを表示） */
         .swatch-sample-frame {
             position: relative;
             width: 100%;
@@ -620,7 +580,6 @@
             pointer-events: none;
         }
 
-        /* 画像差し替え前でも高級反物見本に見えるシルク織りテクスチャ背景 */
         .tex-omakase {
             background:
                 repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 6px),
@@ -653,7 +612,6 @@
                 radial-gradient(circle at 30% 25%, #fdfbf5, #e4d7b8 62%, #c4b596);
         }
 
-        /* フォームカードの隅飾り（3D立体アクセント） */
         .est-form-frame {
             position: relative;
             box-shadow: 0 30px 75px rgba(10, 22, 44, 0.12), 0 8px 24px rgba(10, 22, 44, 0.06);
@@ -671,7 +629,7 @@
         .est-form-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
         .est-form-frame::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-        /* ── tempo由来：FAQ アコーディオン ────────────── */
+        /* ── FAQ アコーディオン ────────────── */
         .tempo-faq-item {
             border-bottom: 1px solid rgba(10, 22, 44, 0.14);
         }
@@ -752,7 +710,7 @@
             line-height: 2.05;
         }
 
-        /* ── tempo由来：FINAL CTA（「まずは、ご相談から。」） ────────────── */
+        /* ── FINAL CTA（「まずは、ご相談から。」） ────────────── */
         #finalCta {
             position: relative;
             overflow: hidden;
@@ -840,7 +798,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .reveal-fade, .reveal-text { opacity: 1; transform: none; }
+            .reveal-fade, .reveal-text, [data-reveal] { opacity: 1; transform: none; }
         }
     </style>
 </head>
@@ -884,7 +842,7 @@
       </div>
     </div>
 
-    <!-- ── ヘッダー（ワイド画面設計） ───────────────────────── -->
+    <!-- ── ヘッダー ───────────────────────── -->
     <header
       id="site-header"
       class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-bordeaux shadow-[0_4px_30px_rgba(0,0,0,0.28)] transition-[background-color,border-color,box-shadow] duration-700"
@@ -1018,99 +976,130 @@
 
     <main>
         <!-- ==========================================
-             01. アンティーク正絹（PC：左スタック見出し・ワイド画面設計・3Dオフセットフレーム）
+             00. ページタイトルヘッダー（「フルオーダー犬着物　詳細」）
              ========================================== -->
-        <section id="material" class="relative pt-36 pb-28 md:pt-48 md:pb-40 px-4 sm:px-6 lg:px-10 bg-[#FBF9F5] noise-bg overflow-hidden border-b border-black/5">
-            <div class="w-[95%] max-w-[1440px] mx-auto">
-                <!-- PCでは画面左側にスタック -->
-                <div class="text-center lg:text-left max-w-2xl mx-auto lg:mx-0 mb-20 md:mb-28 reveal-text">
-                    <p class="font-serif-jp text-sm text-gold-deep tracking-[0.3em] mb-2">弐</p>
-                    <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep uppercase block mb-4 font-semibold">Antique Silk</span>
-                    <h1 class="font-serif-jp text-3xl md:text-5xl text-navy font-semibold tracking-[0.12em] leading-snug mb-6">
-                        アンティーク正絹
-                    </h1>
-                    <div class="gold-rule gold-rule-left mb-7"></div>
-                    <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
-                        アトリエ桂が用いるのは、新しい布ではありません。明治・大正・昭和初期の着物から解かれた、アンティークの正絹。紅花や茜で染められ、手織り機で織られた布には、百年の時間が静かな光を宿しています。
-                    </p>
-                </div>
-
-                <!-- 01. 明治・大正の古布 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center mb-24 md:mb-32">
-                    <div class="silk-3d-stage reveal-image">
-                        <div class="silk-media-frame">
-                            <img src="images/silk1.jpg" alt="【差し替え用：明治・大正期のアンティーク正絹の織り模様の写真（推奨比率 4:3）】">
-                        </div>
-                        <div class="silk-3d-offset hidden sm:block" aria-hidden="true"></div>
-                    </div>
-                    <div class="reveal-text lg:pl-4">
-                        <p class="font-serif-en text-sm tracking-[0.4em] text-gold-deep mb-3 font-medium">— 01 —</p>
-                        <h2 class="font-serif-jp text-2xl md:text-[30px] text-navy font-semibold tracking-[0.1em] leading-relaxed mb-5">
-                            明治・大正の古布
-                            <span class="block w-12 h-[1px] bg-bordeaux mt-4"></span>
-                        </h2>
-                        <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.1] tracking-wider">
-                            倉に眠っていた着物の反物。紅花や茜、蘇芳による天然染色は、年月を経て角がとれ、化学染料には出せない深い緋色へと熟成しています。一反ずつ解き、状態のよい部分だけを選び抜きます。
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 02. 一期一会の反物選び -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center mb-24 md:mb-32">
-                    <div class="silk-3d-stage md:order-2 reveal-image">
-                        <div class="silk-media-frame">
-                            <img src="images/silk2.jpg" alt="【差し替え用：アトリエに収蔵されたアンティーク正絹の反物の写真（推奨比率 4:3）】">
-                        </div>
-                        <div class="silk-3d-offset hidden sm:block" aria-hidden="true"></div>
-                    </div>
-                    <div class="md:order-1 reveal-text lg:pr-4">
-                        <p class="font-serif-en text-sm tracking-[0.4em] text-gold-deep mb-3 font-medium">— 02 —</p>
-                        <h2 class="font-serif-jp text-2xl md:text-[30px] text-navy font-semibold tracking-[0.1em] leading-relaxed mb-5">
-                            一期一会の反物選び
-                            <span class="block w-12 h-[1px] bg-bordeaux mt-4"></span>
-                        </h2>
-                        <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.1] tracking-wider">
-                            収蔵する古布は、すべて一点もの。同じ柄行きは二度と手に入りません。だからこそ、お誂えは反物との出会いから始まります。愛犬の毛色や気質に寄り添う、ただ一反を見つけてください。
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 03. 受け継ぐかたちで、お手元に -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center mb-16 md:mb-20">
-                    <div class="silk-3d-stage reveal-image">
-                        <div class="silk-media-frame">
-                            <img src="images/box.jpg" alt="【差し替え用：桐箱に収められて納品される正絹着物の写真（推奨比率 4:3）】">
-                        </div>
-                        <div class="silk-3d-offset hidden sm:block" aria-hidden="true"></div>
-                    </div>
-                    <div class="reveal-text lg:pl-4">
-                        <p class="font-serif-en text-sm tracking-[0.4em] text-gold-deep mb-3 font-medium">— 03 —</p>
-                        <h2 class="font-serif-jp text-2xl md:text-[30px] text-navy font-semibold tracking-[0.1em] leading-relaxed mb-5">
-                            受け継ぐかたちで、お手元に
-                            <span class="block w-12 h-[1px] bg-bordeaux mt-4"></span>
-                        </h2>
-                        <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.1] tracking-wider">
-                            完成した一着は、和紙に包み、調湿性のある桐箱に収めてお届けします。受け継がれていくものにふさわしいしつらえで。箱を開くその瞬間までが、お誂えの記憶です。
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 4つの特徴チップ ＆ 予約制注釈 -->
-                <div class="flex flex-wrap gap-3.5 justify-center my-10 reveal-fade">
-                    <span class="chip-gold-light font-serif-jp">天然染色</span>
-                    <span class="chip-gold-light font-serif-jp">手織り</span>
-                    <span class="chip-gold-light font-serif-jp">手縫い仕立て</span>
-                    <span class="chip-gold-light font-serif-jp">一点ものの反物</span>
-                </div>
-                <p class="text-center font-serif-jp text-sm tracking-[0.16em] text-navy/65 reveal-fade">
-                    ※ アンティークの反物はすべて一点もののため、<strong class="text-bordeaux font-semibold">完全予約制</strong>にて承っております。
+        <section id="page-title" class="relative pt-32 pb-16 md:pt-40 md:pb-20 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#16090E] via-[#0D182E] to-[#0A162C] text-white overflow-hidden border-b border-gold/20">
+            <div class="absolute inset-0 pointer-events-none opacity-40" style="background: radial-gradient(60% 80% at 50% 0%, rgba(107, 29, 47, 0.55), transparent 75%);"></div>
+            <div class="w-[95%] max-w-[1440px] mx-auto relative z-10 text-center reveal-fade">
+                <nav aria-label="パンくずリスト" class="mb-5">
+                    <ol class="inline-flex items-center gap-2.5 font-serif-en text-[11px] tracking-[0.28em] text-white/55 uppercase">
+                        <li><a href="index.html" class="hover:text-gold-bright transition-colors">Atelier Katsura</a></li>
+                        <li aria-hidden="true" class="text-gold/60">/</li>
+                        <li class="text-gold-bright">Details &amp; Specifications</li>
+                    </ol>
+                </nav>
+                <span class="font-serif-en text-xs md:text-sm tracking-[0.42em] text-gold-bright uppercase block mb-3 font-medium">
+                    Bespoke Dog Kimono
+                </span>
+                <h1 class="font-serif-jp text-3xl sm:text-4xl md:text-5xl text-white font-semibold tracking-[0.16em] leading-snug mb-6">
+                    フルオーダー犬着物　詳細
+                </h1>
+                <div class="gold-rule gold-rule-dark mb-6"></div>
+                <p class="font-serif-jp text-sm md:text-[15px] text-white/80 leading-[2] tracking-wider max-w-2xl mx-auto">
+                    百年の時を纏うアンティーク正絹、お誂えに宿る七つの特典、ご注文から納品後の生涯ケアまで、アトリエ桂の仕立てのすべてをご案内いたします。
                 </p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             01. アンティーク正絹（PC：実務Q&Aと同じ左スタック見出し ＆ tempo_5.txtと同一の画像出現・エフェクト）
+             ========================================== -->
+        <section id="material" class="relative py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#FBF9F5] noise-bg overflow-clip border-b border-black/5">
+            <div class="w-[95%] max-w-[1440px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+                    <!-- 左列：PCでは左側にスティッキースタック -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
+                        <p class="font-serif-jp text-sm text-gold-deep tracking-[0.3em] mb-2">弐</p>
+                        <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep uppercase block mb-3 font-semibold">Antique Silk</span>
+                        <h2 class="font-serif-jp text-3xl md:text-5xl text-navy font-semibold tracking-[0.12em] leading-snug mb-6">
+                            アンティーク正絹
+                        </h2>
+                        <div class="gold-rule gold-rule-left mb-6"></div>
+                        <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
+                            アトリエ桂が用いるのは、新しい布ではありません。明治・大正・昭和初期の着物から解かれた、アンティークの正絹。紅花や茜で染められ、手織り機で織られた布には、百年の時間が静かな光を宿しています。
+                        </p>
+                    </div>
+
+                    <!-- 右列：tempo_5.txt と同一の画像出現（data-reveal="left"/"right" + data-parallax）＆エフェクト -->
+                    <div class="lg:col-span-8">
+
+                        <!-- 01. 明治・大正の古布 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-16 md:mb-20">
+                            <div class="sm:col-span-6" data-parallax="0.06">
+                                <div class="silk-media" data-reveal="left">
+                                    <img src="images/silk1.jpg" alt="【差し替え用：明治・大正期のアンティーク正絹の織り模様の写真（推奨比率 4:3）】">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-6" data-reveal="right">
+                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 01 —</p>
+                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
+                                    明治・大正の古布
+                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
+                                </h3>
+                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
+                                    倉に眠っていた着物の反物。紅花や茜、蘇芳による天然染色は、年月を経て角がとれ、化学染料には出せない深い緋色へと熟成しています。一反ずつ解き、状態のよい部分だけを選び抜きます。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 02. 一期一会の反物選び -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-16 md:mb-20">
+                            <div class="sm:col-span-6 sm:order-2" data-parallax="0.06">
+                                <div class="silk-media" data-reveal="right">
+                                    <img src="images/silk2.jpg" alt="【差し替え用：アトリエに収蔵されたアンティーク正絹の反物の写真（推奨比率 4:3）】">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-6 sm:order-1" data-reveal="left">
+                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 02 —</p>
+                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
+                                    一期一会の反物選び
+                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
+                                </h3>
+                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
+                                    収蔵する古布は、すべて一点もの。同じ柄行きは二度と手に入りません。だからこそ、お誂えは反物との出会いから始まります。愛犬の毛色や気質に寄り添う、ただ一反を見つけてください。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 03. 受け継ぐかたちで、お手元に -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-14 md:mb-16">
+                            <div class="sm:col-span-6" data-parallax="0.06">
+                                <div class="silk-media" data-reveal="left">
+                                    <img src="images/box.jpg" alt="【差し替え用：桐箱に収められて納品される正絹着物の写真（推奨比率 4:3）】">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-6" data-reveal="right">
+                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 03 —</p>
+                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
+                                    受け継ぐかたちで、お手元に
+                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
+                                </h3>
+                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
+                                    完成した一着は、和紙に包み、調湿性のある桐箱に収めてお届けします。受け継がれていくものにふさわしいしつらえで。箱を開くその瞬間までが、お誂えの記憶です。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4つの特徴チップ ＆ 予約制注釈 -->
+                        <div class="flex flex-wrap gap-3 justify-center lg:justify-start mb-6" data-reveal>
+                            <span class="chip-gold-light font-serif-jp">天然染色</span>
+                            <span class="chip-gold-light font-serif-jp">手織り</span>
+                            <span class="chip-gold-light font-serif-jp">手縫い仕立て</span>
+                            <span class="chip-gold-light font-serif-jp">一点ものの反物</span>
+                        </div>
+                        <p class="text-center lg:text-left font-serif-jp text-sm tracking-[0.16em] text-navy/70" data-reveal>
+                            ※ アンティークの反物はすべて一点もののため、<strong class="text-bordeaux font-semibold">完全予約制</strong>にて承っております。
+                        </p>
+
+                    </div>
+                </div>
             </div>
         </section>
 
 
         <!-- ==========================================
-             02. 七つの特典（PC：右スタック見出し・ワイドBento UI・tempoグラフィック＋本格3D立体設計）
+             02. 七つの特典（PC：実務Q&Aと同じ左スタック見出し ＆ コンパクト高密度 Bento UI）
              ========================================== -->
         <section id="privileges" class="py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#ECEFF3] relative overflow-hidden border-b border-stone-200/80">
             <!-- 漂う金の煌めき -->
@@ -1125,213 +1114,215 @@
             </div>
 
             <div class="w-[95%] max-w-[1440px] mx-auto relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-                <!-- PCでは画面右側にスタック -->
-                <div class="text-center lg:text-right max-w-2xl mx-auto lg:ml-auto lg:mr-0 mb-16 md:mb-24 reveal-fade">
-                    <p class="font-serif-jp text-sm text-gold-deep tracking-[0.3em] mb-2">参</p>
-                    <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep uppercase block mb-3 font-semibold">Seven Privileges</span>
-                    <h2 class="font-serif-jp text-3xl md:text-5xl text-navy font-semibold tracking-[0.1em] leading-snug mb-5">
-                        お誂えに宿る、七つの特典
-                    </h2>
-                    <div class="grand-rule grand-rule-right" aria-hidden="true">
-                        <svg class="flourish" viewBox="0 0 170 22">
-                            <g stroke="#a98a5b" stroke-width="1" fill="none" opacity=".9">
-                                <path d="M170 11 H46"/>
-                                <path d="M46 11 C34 11 30 3 20 3 C12 3 8 7 8 11 C8 15 12 19 20 19 C30 19 34 11 46 11 Z"/>
-                            </g>
-                            <circle cx="4" cy="11" r="1.8" fill="#a98a5b"/>
-                        </svg>
-                        <span class="gem">✦</span>
-                        <svg class="flourish flip" viewBox="0 0 170 22">
-                            <g stroke="#a98a5b" stroke-width="1" fill="none" opacity=".9">
-                                <path d="M170 11 H46"/>
-                                <path d="M46 11 C34 11 30 3 20 3 C12 3 8 7 8 11 C8 15 12 19 20 19 C30 19 34 11 46 11 Z"/>
-                            </g>
-                            <circle cx="4" cy="11" r="1.8" fill="#a98a5b"/>
-                        </svg>
+                    <!-- 左列：PCでは左側にスティッキースタック -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
+                        <p class="font-serif-jp text-sm text-gold-deep tracking-[0.3em] mb-2">参</p>
+                        <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep uppercase block mb-3 font-semibold">Seven Privileges</span>
+                        <h2 class="font-serif-jp text-3xl md:text-5xl text-navy font-semibold tracking-[0.1em] leading-snug mb-5">
+                            お誂えに宿る、七つの特典
+                        </h2>
+                        <div class="grand-rule" aria-hidden="true">
+                            <svg class="flourish" viewBox="0 0 170 22">
+                                <g stroke="#a98a5b" stroke-width="1" fill="none" opacity=".9">
+                                    <path d="M170 11 H46"/>
+                                    <path d="M46 11 C34 11 30 3 20 3 C12 3 8 7 8 11 C8 15 12 19 20 19 C30 19 34 11 46 11 Z"/>
+                                </g>
+                                <circle cx="4" cy="11" r="1.8" fill="#a98a5b"/>
+                            </svg>
+                            <span class="gem">✦</span>
+                            <svg class="flourish flip" viewBox="0 0 170 22">
+                                <g stroke="#a98a5b" stroke-width="1" fill="none" opacity=".9">
+                                    <path d="M170 11 H46"/>
+                                    <path d="M46 11 C34 11 30 3 20 3 C12 3 8 7 8 11 C8 15 12 19 20 19 C30 19 34 11 46 11 Z"/>
+                                </g>
+                                <circle cx="4" cy="11" r="1.8" fill="#a98a5b"/>
+                            </svg>
+                        </div>
+                        <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider mt-6">
+                            アトリエ桂のお誂えには、衣そのものを超えた七つの約束が宿ります。そのひとつひとつが、愛犬と過ごす年月を晴れやかにするためのものです。
+                        </p>
                     </div>
-                    <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider mt-6">
-                        アトリエ桂のお誂えには、衣そのものを超えた七つの約束が宿ります。そのひとつひとつが、愛犬と過ごす年月を晴れやかにするためのものです。
-                    </p>
-                </div>
 
-                <!-- 建築的バランス設計の Bento UI（12列：7+5 / 6+6 / 4+4+4、目立った3ブロック＋美しい下段構成） -->
-                <div id="bento-privileges-grid" class="bento-stage grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-6 lg:gap-7">
+                    <!-- 右列：コンパクトで密度の高い Bento UI（大小モジュールが噛み合う12列サブグリッド） -->
+                    <div id="bento-privileges-grid" class="lg:col-span-8 bento-stage grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
 
-                    <!-- 【目玉ブロック 1：VII 記念撮影のひととき（7列・大型ビジュアルヒーロー）】 -->
-                    <article class="priv-3d-card bento-fall-card md:col-span-6 lg:col-span-7 flex flex-col justify-between" data-tilt>
-                        <div class="priv-media aspect-[16/9] w-full">
-                            <img src="images/priv7.jpg" alt="【差し替え用：記念撮影のひとときの写真（推奨比率 4:3）】" loading="lazy">
-                            <span class="priv-veil"></span>
-                            <span class="priv-num-3d absolute left-6 md:left-8 bottom-2 text-6xl md:text-7xl">VII</span>
-                            <span class="font-serif-en absolute right-5 top-5 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[10px] tracking-[0.28em] px-3.5 py-1.5 uppercase" style="transform:translateZ(30px)">Portrait Session</span>
-                        </div>
-                        <div class="priv-body-3d p-7 md:p-9 flex-1 flex flex-col justify-center">
-                            <h3 class="priv-title-line font-serif-jp text-xl md:text-2xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
-                                記念撮影のひととき
-                            </h3>
-                            <p class="font-serif-jp text-sm md:text-[15px] text-[#f4ede2]/85 leading-[2.05] mt-4">
-                                完成した一着を纏った晴れの姿を、アトリエにて撮影し、記念としてお贈りします。
-                            </p>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
-
-                    <!-- 【目玉ブロック 2：VI 生涯サイズ調整（5列・深紅ボルドー×ゴールド箔押し3Dエンブレム）】 -->
-                    <article class="priv-3d-card priv-hero-bordeaux bento-fall-card md:col-span-6 lg:col-span-5 p-8 md:p-10 flex flex-col justify-between" data-tilt>
-                        <div class="flex items-start justify-between gap-4" style="transform:translateZ(26px)">
-                            <span class="priv-num-3d text-6xl md:text-7xl">VI</span>
-                            <span class="font-serif-en text-[10px] tracking-[0.3em] text-[#e6cf9c] border border-[#e6cf9c]/45 px-3.5 py-1.5 uppercase bg-black/20">Lifetime Care</span>
-                        </div>
-                        <div class="my-8 flex items-center justify-center" style="transform:translateZ(42px)">
-                            <div class="relative w-32 h-32 rounded-full border border-[#e6cf9c]/50 flex flex-col items-center justify-center text-center p-3 bg-white/[0.04] shadow-[0_14px_34px_rgba(0,0,0,0.45),inset_0_0_24px_rgba(230,207,156,0.12)]">
-                                <span class="absolute inset-1.5 rounded-full border border-dashed border-[#e6cf9c]/35"></span>
-                                <span class="font-serif-en text-[10px] tracking-[0.28em] text-[#e6cf9c]/85">COMPLIMENTARY</span>
-                                <span class="font-serif-jp text-base font-semibold tracking-[0.16em] text-[#f7e7bb] mt-1">お直し無料</span>
+                        <!-- 【Bento Row 1-A：VII 記念撮影のひととき（7列・横長コンパクト写真カード）】 -->
+                        <article class="priv-3d-card bento-fall-card sm:col-span-2 lg:col-span-7 flex flex-col justify-between" data-tilt>
+                            <div class="priv-media aspect-[16/8] w-full">
+                                <img src="images/priv7.jpg" alt="【差し替え用：記念撮影のひとときの写真（推奨比率 4:3）】" loading="lazy">
+                                <span class="priv-veil"></span>
+                                <span class="priv-num-3d absolute left-5 bottom-1.5 text-5xl">VII</span>
+                                <span class="font-serif-en absolute right-4 top-4 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[10px] tracking-[0.26em] px-3 py-1 uppercase" style="transform:translateZ(26px)">Portrait Session</span>
                             </div>
-                        </div>
-                        <div class="priv-body-3d">
-                            <h3 class="priv-title-line font-serif-jp text-xl md:text-2xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
-                                生涯サイズ調整
-                            </h3>
-                            <p class="font-serif-jp text-sm md:text-[15px] text-[#f4ede2]/85 leading-[2.05] mt-4">
-                                体重の変化や加齢による体型の変化にも、お直しが無料。衣と、その飼い主さまに一生寄り添います。
-                            </p>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
-
-                    <!-- 【目玉ブロック 3：IV 本金のお名前刺繍（6列・クローズアップ写真＋ゴールド箔文字）】 -->
-                    <article class="priv-3d-card bento-fall-card md:col-span-6 lg:col-span-6 flex flex-col justify-between" data-tilt>
-                        <div class="priv-media aspect-[16/9] w-full">
-                            <img src="images/priv4.jpg" alt="【差し替え用：本金のお名前刺繍のクローズアップ写真（推奨比率 4:3）】" loading="lazy">
-                            <span class="priv-veil"></span>
-                            <span class="priv-num-3d absolute left-6 md:left-8 bottom-2 text-6xl">IV</span>
-                            <span class="font-serif-en absolute right-5 top-5 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[10px] tracking-[0.28em] px-3.5 py-1.5 uppercase" style="transform:translateZ(30px)">Pure Gold Embroidery</span>
-                        </div>
-                        <div class="priv-body-3d p-7 md:p-9 flex-1 flex flex-col justify-center">
-                            <h3 class="priv-title-line font-serif-jp text-xl md:text-2xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
-                                本金のお名前刺繍
-                            </h3>
-                            <p class="font-serif-jp text-sm md:text-[15px] text-[#f4ede2]/85 leading-[2.05] mt-4">
-                                襟元、または裏地に、愛犬のお名前を金糸で刺繍。世界に一着の証として、無料でお入れします。
-                            </p>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
-
-                    <!-- 【中段ペア：III 職人・桂の手縫い仕立て（6列・和裁の哲学カード）】 -->
-                    <article class="priv-3d-card priv-relief-light bento-fall-card md:col-span-6 lg:col-span-6 p-8 md:p-10 flex flex-col justify-between" data-tilt>
-                        <div class="flex items-center justify-between pb-6 border-b border-[#A98A5B]/30" style="transform:translateZ(26px)">
-                            <span class="priv-num-3d text-5xl md:text-6xl">III</span>
-                            <span class="font-serif-en text-[11px] tracking-[0.32em] text-gold-deep uppercase font-semibold">Master Artisan Hand-Sewn</span>
-                        </div>
-                        <div class="my-6 py-4 px-5 bg-[#F6F2EB]/90 border-l-2 border-bordeaux" style="transform:translateZ(32px)">
-                            <p class="font-serif-jp text-sm md:text-base text-navy/90 tracking-[0.1em] leading-relaxed">
-                                「一頭一型、白紙から起こす型紙と、一針ずつの手縫い。」
-                            </p>
-                        </div>
-                        <div class="priv-body-3d">
-                            <h3 class="priv-title-line font-serif-jp text-xl md:text-2xl font-semibold text-navy tracking-[0.12em]">
-                                職人・桂の手縫い仕立て
-                            </h3>
-                            <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] mt-4">
-                                型紙起こしからくけ止めまで、熟練和裁職人が一貫して担当。同じ衣はふたつと生まれません。
-                            </p>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
-
-                    <!-- 【下段トリオ 1/3：II アンティーク正絹の選定（4列）】 -->
-                    <article class="priv-3d-card bento-fall-card md:col-span-2 lg:col-span-4 flex flex-col justify-between" data-tilt>
-                        <div class="priv-media aspect-[16/10] w-full">
-                            <img src="images/priv2.jpg" alt="【差し替え用：アンティーク正絹の反物選びの写真（推奨比率 4:3）】" loading="lazy">
-                            <span class="priv-veil"></span>
-                            <span class="priv-num-3d absolute left-6 bottom-1 text-5xl md:text-6xl">II</span>
-                        </div>
-                        <div class="priv-body-3d p-7 pb-8 flex-1 flex flex-col justify-between">
-                            <div>
+                            <div class="priv-body-3d p-5 lg:p-6 flex-1 flex flex-col justify-center">
                                 <h3 class="priv-title-line font-serif-jp text-lg md:text-xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
-                                    アンティーク正絹の選定
+                                    記念撮影のひととき
                                 </h3>
-                                <p class="font-serif-jp text-sm text-[#f4ede2]/82 leading-[2.05] mt-4">
-                                    収蔵する一点ものの古布の中から、愛犬の毛色に寄り添う一反を。出会いから始まるお誂えです。
+                                <p class="font-serif-jp text-sm text-[#f4ede2]/85 leading-[1.9] mt-3">
+                                    完成した一着を纏った晴れの姿を、アトリエにて撮影し、記念としてお贈りします。
                                 </p>
                             </div>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
 
-                    <!-- 【下段トリオ 2/3：I プライベートなご相談（4列）】 -->
-                    <article class="priv-3d-card priv-relief-light bento-fall-card md:col-span-2 lg:col-span-4 p-7 md:p-8 flex flex-col justify-between" data-tilt>
-                        <div>
-                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#A98A5B]/30" style="transform:translateZ(24px)">
-                                <span class="priv-num-3d text-5xl md:text-6xl">I</span>
-                                <span class="font-serif-en text-[10px] tracking-[0.3em] text-gold-deep uppercase font-semibold">Private Salon</span>
+                        <!-- 【Bento Row 1-B：VI 生涯サイズ調整（5列・深紅ボルドー×ゴールドコンパクトエンブレム）】 -->
+                        <article class="priv-3d-card priv-hero-bordeaux bento-fall-card sm:col-span-1 lg:col-span-5 p-5 lg:p-6 flex flex-col justify-between" data-tilt>
+                            <div class="flex items-start justify-between gap-3" style="transform:translateZ(24px)">
+                                <span class="priv-num-3d text-5xl">VI</span>
+                                <span class="font-serif-en text-[10px] tracking-[0.26em] text-[#e6cf9c] border border-[#e6cf9c]/45 px-2.5 py-1 uppercase bg-black/20">Lifetime Care</span>
+                            </div>
+                            <div class="my-4 flex items-center justify-center" style="transform:translateZ(36px)">
+                                <div class="relative w-24 h-24 rounded-full border border-[#e6cf9c]/50 flex flex-col items-center justify-center text-center p-2 bg-white/[0.04] shadow-[0_10px_26px_rgba(0,0,0,0.42),inset_0_0_18px_rgba(230,207,156,0.12)]">
+                                    <span class="absolute inset-1 rounded-full border border-dashed border-[#e6cf9c]/35"></span>
+                                    <span class="font-serif-en text-[9px] tracking-[0.2em] text-[#e6cf9c]/85">FREE</span>
+                                    <span class="font-serif-jp text-sm font-semibold tracking-[0.12em] text-[#f7e7bb] mt-0.5">お直し無料</span>
+                                </div>
+                            </div>
+                            <div class="priv-body-3d">
+                                <h3 class="priv-title-line font-serif-jp text-lg md:text-xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
+                                    生涯サイズ調整
+                                </h3>
+                                <p class="font-serif-jp text-sm text-[#f4ede2]/85 leading-[1.9] mt-3">
+                                    体重の変化や加齢による体型の変化にも、お直しが無料。衣と、その飼い主さまに一生寄り添います。
+                                </p>
+                            </div>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
+
+                        <!-- 【Bento Row 2-A：III 職人・桂の手縫い仕立て（5列・アイボリーレリーフカード）】 -->
+                        <article class="priv-3d-card priv-relief-light bento-fall-card sm:col-span-1 lg:col-span-5 p-5 lg:p-6 flex flex-col justify-between" data-tilt>
+                            <div class="flex items-center justify-between pb-3.5 border-b border-[#A98A5B]/30" style="transform:translateZ(24px)">
+                                <span class="priv-num-3d text-5xl">III</span>
+                                <span class="font-serif-en text-[10px] tracking-[0.26em] text-gold-deep uppercase font-semibold">Hand-Sewn</span>
+                            </div>
+                            <div class="my-3.5 py-3 px-4 bg-[#F6F2EB]/90 border-l-2 border-bordeaux" style="transform:translateZ(28px)">
+                                <p class="font-serif-jp text-sm text-navy/90 tracking-[0.08em] leading-relaxed">
+                                    「一頭一型、白紙から起こす型紙と一針ずつの手縫い。」
+                                </p>
                             </div>
                             <div class="priv-body-3d">
                                 <h3 class="priv-title-line font-serif-jp text-lg md:text-xl font-semibold text-navy tracking-[0.12em]">
-                                    プライベートなご相談
+                                    職人・桂の手縫い仕立て
                                 </h3>
-                                <p class="font-serif-jp text-sm text-navy/80 leading-[2.05] mt-4">
-                                    完全予約制・一組ずつの貸切対応。灯りの静かなアトリエで、愛犬の性格や暮らし方まで、じっくりとお伺いします。
+                                <p class="font-serif-jp text-sm text-navy/80 leading-[1.9] mt-3">
+                                    型紙起こしからくけ止めまで、熟練和裁職人が一貫して担当。同じ衣はふたつと生まれません。
                                 </p>
                             </div>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-stone-200/70 flex items-center justify-between text-xs font-serif-jp text-gold-deep" style="transform:translateZ(18px)">
-                            <span>完全予約制・一組貸切</span>
-                            <span>✦</span>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
 
-                    <!-- 【下段トリオ 3/3：V 専用桐箱でのお届け（4列）】 -->
-                    <article class="priv-3d-card bento-fall-card md:col-span-2 lg:col-span-4 flex flex-col justify-between" data-tilt>
-                        <div class="priv-media aspect-[16/10] w-full">
-                            <img src="images/priv5.jpg" alt="【差し替え用：専用桐箱でのお届けの写真（推奨比率 4:3）】" loading="lazy">
-                            <span class="priv-veil"></span>
-                            <span class="priv-num-3d absolute left-6 bottom-1 text-5xl md:text-6xl">V</span>
-                        </div>
-                        <div class="priv-body-3d p-7 pb-8 flex-1 flex flex-col justify-between">
-                            <div>
+                        <!-- 【Bento Row 2-B：IV 本金のお名前刺繍（7列・横長写真カード）】 -->
+                        <article class="priv-3d-card bento-fall-card sm:col-span-2 lg:col-span-7 flex flex-col justify-between" data-tilt>
+                            <div class="priv-media aspect-[16/8] w-full">
+                                <img src="images/priv4.jpg" alt="【差し替え用：本金のお名前刺繍のクローズアップ写真（推奨比率 4:3）】" loading="lazy">
+                                <span class="priv-veil"></span>
+                                <span class="priv-num-3d absolute left-5 bottom-1.5 text-5xl">IV</span>
+                                <span class="font-serif-en absolute right-4 top-4 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[10px] tracking-[0.26em] px-3 py-1 uppercase" style="transform:translateZ(26px)">Gold Embroidery</span>
+                            </div>
+                            <div class="priv-body-3d p-5 lg:p-6 flex-1 flex flex-col justify-center">
                                 <h3 class="priv-title-line font-serif-jp text-lg md:text-xl font-semibold text-[#e6cf9c] tracking-[0.12em]">
-                                    専用桐箱でのお届け
+                                    本金のお名前刺繍
                                 </h3>
-                                <p class="font-serif-jp text-sm text-[#f4ede2]/82 leading-[2.05] mt-4">
-                                    たとう紙と桐箱に収めてお届け。受け継ぐにふさわしい、箱を開く瞬間までが儀式です。
+                                <p class="font-serif-jp text-sm text-[#f4ede2]/85 leading-[1.9] mt-3">
+                                    襟元、または裏地に、愛犬のお名前を金糸で刺繍。世界に一着の証として、無料でお入れします。
                                 </p>
                             </div>
-                        </div>
-                        <span class="priv-corner tl" aria-hidden="true"></span>
-                        <span class="priv-corner br" aria-hidden="true"></span>
-                        <span class="priv-specular" aria-hidden="true"></span>
-                        <span class="priv-glare" aria-hidden="true"></span>
-                    </article>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
 
+                        <!-- 【Bento Row 3-A：II アンティーク正絹の選定（4列）】 -->
+                        <article class="priv-3d-card bento-fall-card sm:col-span-1 lg:col-span-4 flex flex-col justify-between" data-tilt>
+                            <div class="priv-media aspect-[16/9] w-full">
+                                <img src="images/priv2.jpg" alt="【差し替え用：アンティーク正絹の反物選びの写真（推奨比率 4:3）】" loading="lazy">
+                                <span class="priv-veil"></span>
+                                <span class="priv-num-3d absolute left-4 bottom-1 text-4xl md:text-5xl">II</span>
+                            </div>
+                            <div class="priv-body-3d p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="priv-title-line font-serif-jp text-lg font-semibold text-[#e6cf9c] tracking-[0.1em]">
+                                        アンティーク正絹の選定
+                                    </h3>
+                                    <p class="font-serif-jp text-sm text-[#f4ede2]/82 leading-[1.9] mt-3">
+                                        収蔵する一点ものの古布の中から、愛犬の毛色に寄り添う一反を。出会いから始まるお誂えです。
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
+
+                        <!-- 【Bento Row 3-B：I プライベートなご相談（4列）】 -->
+                        <article class="priv-3d-card priv-relief-light bento-fall-card sm:col-span-1 lg:col-span-4 p-5 flex flex-col justify-between" data-tilt>
+                            <div>
+                                <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#A98A5B]/30" style="transform:translateZ(22px)">
+                                    <span class="priv-num-3d text-4xl md:text-5xl">I</span>
+                                    <span class="font-serif-en text-[10px] tracking-[0.26em] text-gold-deep uppercase font-semibold">Private Salon</span>
+                                </div>
+                                <div class="priv-body-3d">
+                                    <h3 class="priv-title-line font-serif-jp text-lg font-semibold text-navy tracking-[0.1em]">
+                                        プライベートなご相談
+                                    </h3>
+                                    <p class="font-serif-jp text-sm text-navy/80 leading-[1.9] mt-3">
+                                        完全予約制・一組ずつの貸切対応。灯りの静かなアトリエで、愛犬の性格や暮らし方まで、じっくりとお伺いします。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-stone-200/70 flex items-center justify-between text-sm font-serif-jp text-gold-deep" style="transform:translateZ(16px)">
+                                <span>完全予約制・一組貸切</span>
+                                <span>✦</span>
+                            </div>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
+
+                        <!-- 【Bento Row 3-C：V 専用桐箱でのお届け（4列）】 -->
+                        <article class="priv-3d-card bento-fall-card sm:col-span-2 lg:col-span-4 flex flex-col justify-between" data-tilt>
+                            <div class="priv-media aspect-[16/9] w-full">
+                                <img src="images/priv5.jpg" alt="【差し替え用：専用桐箱でのお届けの写真（推奨比率 4:3）】" loading="lazy">
+                                <span class="priv-veil"></span>
+                                <span class="priv-num-3d absolute left-4 bottom-1 text-4xl md:text-5xl">V</span>
+                            </div>
+                            <div class="priv-body-3d p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="priv-title-line font-serif-jp text-lg font-semibold text-[#e6cf9c] tracking-[0.1em]">
+                                        専用桐箱でのお届け
+                                    </h3>
+                                    <p class="font-serif-jp text-sm text-[#f4ede2]/82 leading-[1.9] mt-3">
+                                        たとう紙と桐箱に収めてお届け。受け継ぐにふさわしい、箱を開く瞬間までが儀式です。
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="priv-corner tl" aria-hidden="true"></span>
+                            <span class="priv-corner br" aria-hidden="true"></span>
+                            <span class="priv-specular" aria-hidden="true"></span>
+                            <span class="priv-glare" aria-hidden="true"></span>
+                        </article>
+
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ==========================================
-             03. 流れ (Order Flow): PC：左スタック見出し・ワイド12列レイアウト
+             03. 流れ (Order Flow): PC：実務Q&Aと同じ左スタック見出し
              ========================================== -->
         <section id="flow" class="py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#FBF9F5] relative overflow-hidden noise-bg">
             <div class="w-[95%] max-w-[1440px] mx-auto">
@@ -1413,30 +1404,30 @@
         </section>
 
         <!-- ==========================================
-             04. 見積もり（シミュレーション）：PCでは右側にタイトル＋値段＋✦案内ブロックをスタック、左側にWebフォーム
+             04. 見積もり（シミュレーション）：PCでは実務Q&Aと同じ左スタック（タイトル＋価格＋✦案内）＆右フォーム
              ========================================== -->
         <section id="estimate" class="py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#ECEFF3] text-navy relative overflow-hidden border-b border-stone-200/80">
             <div class="w-[95%] max-w-[1440px] mx-auto relative z-10">
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-                    <!-- 【PC：右側カラム（lg:order-2）】タイトル ＋ 値段ブロック ＋ ✦案内ブロック を縦にスタック -->
-                    <aside class="order-1 lg:order-2 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28 space-y-6 reveal-fade">
+                    <!-- 【PC：左側カラム】タイトル ＋ 値段ブロック ＋ ✦案内ブロック を縦にスタック -->
+                    <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6 reveal-fade">
 
                         <!-- 1) タイトル＆リード文ブロック -->
-                        <div class="text-center lg:text-right">
+                        <div class="text-center lg:text-left">
                             <span class="font-serif-en text-gold-dark text-xs tracking-[0.35em] block mb-2.5 uppercase font-bold">Simulation &amp; Bespoke Order</span>
-                            <h2 class="font-serif-jp text-2xl md:text-4xl tracking-[0.1em] leading-snug font-light text-navy">
+                            <h2 class="font-serif-jp text-3xl md:text-5xl tracking-[0.1em] leading-snug font-light text-navy">
                                 お仕立てのご相談・お見積り
                             </h2>
-                            <div class="w-12 h-[1px] bg-bordeaux my-5 mx-auto lg:ml-auto lg:mr-0"></div>
+                            <div class="w-12 h-[1px] bg-bordeaux my-5 mx-auto lg:mx-0"></div>
                             <p class="font-serif-jp text-sm md:text-[15px] text-stone-600 tracking-wider leading-[2]">
                                 反物のご提案、サイズのご相談は完全無料です。<br>公式LINEまたはWebフォームよりお気軽にお問い合わせください。
                             </p>
                         </div>
 
                         <!-- 2) 価格 ＆ 受注ステータスサマリー -->
-                        <div class="bg-white border border-stone-200/90 p-7 md:p-8 text-center lg:text-right space-y-4 shadow-[0_18px_42px_rgba(10,22,44,0.08)]">
+                        <div class="bg-white border border-stone-200/90 p-6 md:p-7 text-center lg:text-left space-y-4 shadow-[0_18px_42px_rgba(10,22,44,0.08)]">
                             <div class="inline-block bg-bordeaux text-white text-xs font-serif-jp px-5 py-1.5 tracking-widest">
                                 月3着限定枠 ｜ 完全予約制
                             </div>
@@ -1449,8 +1440,8 @@
                         </div>
 
                         <!-- 3) ✦ 細かな採寸や色柄選びに迷ったら〜 導入案内ブロック -->
-                        <div class="bg-white/95 border-l-4 lg:border-l-0 lg:border-r-4 border-gold-dark p-6 md:p-7 shadow-[0_14px_34px_rgba(10,22,44,0.06)] space-y-3 font-serif-jp text-left lg:text-right">
-                            <h3 class="text-base md:text-[17px] font-medium text-navy tracking-wider leading-relaxed flex items-start justify-start lg:justify-end gap-2">
+                        <div class="bg-white/95 border-l-4 border-gold-dark p-6 shadow-[0_14px_34px_rgba(10,22,44,0.06)] space-y-3 font-serif-jp text-left">
+                            <h3 class="text-base md:text-[17px] font-medium text-navy tracking-wider leading-relaxed flex items-start gap-2">
                                 <span class="text-gold-dark shrink-0">✦</span>
                                 <span>細かな採寸や色柄選びに迷ったら、まずはそのままお進みください</span>
                             </h3>
@@ -1461,8 +1452,8 @@
 
                     </aside>
 
-                    <!-- 【PC：左側カラム（lg:order-1）】メインフォームボックス -->
-                    <div id="order-form" class="order-2 lg:order-1 lg:col-span-7 xl:col-span-8 est-form-frame bg-white text-navy p-6 sm:p-9 md:p-12 border border-stone-200/90 reveal-fade">
+                    <!-- 【PC：右側カラム】メインフォームボックス -->
+                    <div id="order-form" class="lg:col-span-8 est-form-frame bg-white text-navy p-6 sm:p-9 md:p-11 border border-stone-200/90 reveal-fade">
                         <h3 class="font-serif-jp text-xl md:text-2xl font-medium tracking-widest mb-2 text-center text-navy">お誂えシミュレーション ＆ ご相談フォーム</h3>
                         <p class="font-serif-jp text-sm text-stone-500 tracking-wider text-center mb-10">項目を選択・ご入力いただくと、職人へスムーズに伝わります</p>
 
@@ -1593,15 +1584,15 @@
                                 </div>
                             </div>
 
-                            <!-- ④ デザイン・色柄のご希望【将来的に反物サンプル画像へ差し替え可能な4:3サンプル見本枠】 -->
+                            <!-- ④ デザイン・色柄のご希望 -->
                             <div class="space-y-4 pt-6 border-t border-stone-200">
                                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                                     <label class="block text-sm md:text-base font-semibold tracking-wider text-bordeaux">
                                         ご希望の色柄（反物の雰囲気）
                                     </label>
-                                    <span class="text-xs text-stone-500">選択中：<strong id="selected-color-label" class="text-navy">職人におまかせ</strong></span>
+                                    <span class="text-sm text-stone-500">選択中：<strong id="selected-color-label" class="text-navy">職人におまかせ</strong></span>
                                 </div>
-                                <p class="text-xs text-stone-500 tracking-wider">※ 反物の風合いイメージです（ご希望に合わせて実際のアンティーク反物写真をご提案いたします）</p>
+                                <p class="text-sm text-stone-500 tracking-wider">※ 反物の風合いイメージです（ご希望に合わせて実際のアンティーク反物写真をご提案いたします）</p>
 
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4" id="color-swatches">
                                     <button type="button" class="swatch-btn swatch-sample-card selected" data-value="職人におまかせ（毛色や雰囲気に合わせて提案）" data-short="職人におまかせ">
@@ -1611,7 +1602,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">職人におまかせ</span>
-                                        <span class="text-xs text-gold-dark mt-1 leading-snug">毛色・雰囲気に合わせ提案</span>
+                                        <span class="text-sm text-gold-dark mt-1 leading-snug">毛色・雰囲気に合わせ提案</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="紅系（あか）" data-short="紅系（あか）">
@@ -1621,7 +1612,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">紅系（あか）</span>
-                                        <span class="text-xs text-stone-500 mt-1 leading-snug">艶やかで晴れやかな深紅</span>
+                                        <span class="text-sm text-stone-500 mt-1 leading-snug">艶やかで晴れやかな深紅</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="漆黒系（くろ）" data-short="漆黒系（くろ）">
@@ -1631,7 +1622,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">漆黒系（くろ）</span>
-                                        <span class="text-xs text-stone-500 mt-1 leading-snug">格式と気品漂う黒留袖風</span>
+                                        <span class="text-sm text-stone-500 mt-1 leading-snug">格式と気品漂う黒留袖風</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="総絞り（本金箔）" data-short="総絞り（本金箔）">
@@ -1641,7 +1632,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">総絞り（本金箔）</span>
-                                        <span class="text-xs text-stone-500 mt-1 leading-snug">陰影と金箔が映える贅沢意匠</span>
+                                        <span class="text-sm text-stone-500 mt-1 leading-snug">陰影と金箔が映える贅沢意匠</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="藍系（あい）" data-short="藍系（あい）">
@@ -1651,7 +1642,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">藍系（あい）</span>
-                                        <span class="text-xs text-stone-500 mt-1 leading-snug">凛とした知性を纏う深藍</span>
+                                        <span class="text-sm text-stone-500 mt-1 leading-snug">凛とした知性を纏う深藍</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="白練（生成り）" data-short="白練（生成り）">
@@ -1661,7 +1652,7 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">白練（生成り）</span>
-                                        <span class="text-xs text-stone-500 mt-1 leading-snug">柔らかく上品な絹の素肌色</span>
+                                        <span class="text-sm text-stone-500 mt-1 leading-snug">柔らかく上品な絹の素肌色</span>
                                     </button>
                                 </div>
                             </div>
@@ -1714,7 +1705,7 @@
 
                                 </div>
 
-                                <p class="text-xs md:text-sm text-stone-500 tracking-wider">
+                                <p class="text-sm text-stone-500 tracking-wider">
                                     ※ご送信後、24時間以内にアトリエ専任担当よりご連絡を差し上げます。無理な勧誘は一切ございません。
                                 </p>
                             </div>
@@ -1741,7 +1732,7 @@
 
                             <!-- セット済みメッセージ送信を直感的に伝えるガイド画像（SVG図解） -->
                             <div class="max-w-sm mx-auto mb-7 bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 shadow-md">
-                                <p class="text-xs font-semibold tracking-wider text-stone-500 mb-3">【送信イメージ】入力済みの内容をそのまま送信</p>
+                                <p class="text-sm font-semibold tracking-wider text-stone-500 mb-3">【送信イメージ】入力済みの内容をそのまま送信</p>
                                 <svg viewBox="0 0 340 215" class="w-full h-auto rounded-xl border border-stone-200" role="img" aria-label="LINEの入力欄にメッセージが自動セットされているので、そのまま送信ボタンを押してください">
                                     <rect width="340" height="215" fill="#8CABD9"/>
                                     <rect width="340" height="36" fill="#273246"/>
@@ -1786,11 +1777,11 @@
                                             コードをコピー
                                         </button>
                                     </div>
-                                    <p id="lineCodeCopyStatus" class="text-xs text-[#137333] mt-2 min-h-4" role="status" aria-live="polite"></p>
+                                    <p id="lineCodeCopyStatus" class="text-sm text-[#137333] mt-2 min-h-4" role="status" aria-live="polite"></p>
                                 </div>
                             </div>
 
-                            <p class="font-serif-jp text-xs md:text-sm text-stone-500 leading-relaxed tracking-wide">
+                            <p class="font-serif-jp text-sm text-stone-500 leading-relaxed tracking-wide">
                                 ※パソコンでご覧の方は、スマートフォンで公式LINEを開き、上記の相談コードをトークに貼り付けてお送りください。
                             </p>
 
@@ -1810,7 +1801,7 @@
                             <a id="emailFallbackLink" href="#" class="inline-flex items-center justify-center w-full max-w-xl mx-auto min-h-[58px] py-4 px-6 bg-navy hover:bg-bordeaux text-white rounded transition-colors shadow-md text-base font-medium tracking-widest">
                                 ✉️ メールアプリを開く
                             </a>
-                            <p class="text-xs md:text-sm text-stone-500 mt-4">宛先：info@atelier-katsura.com</p>
+                            <p class="text-sm text-stone-500 mt-4">宛先：info@atelier-katsura.com</p>
                         </div>
                     </div>
 
@@ -1833,7 +1824,7 @@
                             実務Q&amp;A
                         </h2>
                         <div class="gold-rule gold-rule-mist gold-rule-left mb-6"></div>
-                        <p class="font-serif-jp text-sm leading-[2.05] text-navy/75 tracking-wider">
+                        <p class="font-serif-jp text-sm md:text-[15px] leading-[2.05] text-navy/75 tracking-wider">
                             ご予約の進め方から、正絹のお手入れ、採寸や納期まで、お誂えに際してよくいただくご質問をまとめました。
                         </p>
                     </div>
@@ -1882,7 +1873,7 @@
              06. FINAL CTA（「まずは、ご相談から。」）
              ========================================== -->
         <section id="finalCta">
-            <div class="cta-bg"><img src="images/dog2.jpg" alt="【差し替え用：黒と金の着物を纏った愛犬の写真（推奨比率 3:4）】"></div>
+            <div class="cta-bg" data-parallax="0.12"><img src="images/dog2.jpg" alt="【差し替え用：黒と金の着物を纏った愛犬の写真（推奨比率 3:4）】"></div>
             <div class="cta-veil"></div>
             <div class="w-[95%] max-w-[1440px] mx-auto px-4 relative z-10">
                 <p class="font-serif-en text-xs md:text-sm tracking-[0.42em] text-gold-bright uppercase mb-4 reveal-fade">Reserve Your Fitting</p>
@@ -1926,7 +1917,7 @@
         <p class="font-serif-en mt-7 text-2xl font-medium tracking-[0.28em] text-white/90 md:text-3xl">
           Atelier<span class="font-gyosho ml-2 text-[1.15em] text-gold">桂</span>
         </p>
-        <p class="font-serif-jp mt-6 text-center text-[11px] font-light leading-[2.2] tracking-[0.2em] text-white/45 md:text-xs">
+        <p class="font-serif-jp mt-6 text-center text-xs font-light leading-[2.2] tracking-[0.2em] text-white/45 md:text-sm">
           アンティーク正絹と熟練の手縫いが紡ぐ、月三着限りの完全お誂え。
         </p>
 
@@ -1962,18 +1953,18 @@
             <button
               type="button"
               data-legal-open="tokusho"
-              class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
             >
               特定商取引法に基づく表記
             </button>
             <button
               type="button"
               data-legal-open="privacy"
-              class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
             >
               プライバシーポリシー
             </button>
-            <span class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/25">
+            <span class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/25">
               商標登録出願中「アトリエ桂／Atelier Katsura」
             </span>
           </div>
@@ -2019,20 +2010,20 @@
             <div class="mt-5 h-px w-full bg-navy/10"></div>
           </header>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">販売業者</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">販売業者</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>アトリエ桂（Atelier Katsura）</p>
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">運営責任者</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">運営責任者</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>代表　徹</p>
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">販売価格</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">販売価格</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 フルオーダーお仕立て一式：¥128,000（税込）〜 ¥150,000（税込）。
                 意匠・反物により異なるため、正式なお見積りはご相談のうえ書面にてご提示いたします。
@@ -2040,8 +2031,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">お支払い方法</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">お支払い方法</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 銀行振込（標準のお支払い方法です。振込手数料はご負担いただきます）。
                 クレジットカードでのお支払いをご希望の場合は、ご相談のうえ個別に発行する専用決済リンクにて承ります。
@@ -2049,8 +2040,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">商品の引渡し時期</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">商品の引渡し時期</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 完全受注生産のため、ご相談確定・反物のご決定後、標準で約3〜4ヶ月。
                 反物の状態により変動する場合は、事前にご相談のうえご案内いたします。
@@ -2058,8 +2049,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">キャンセルについて</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">キャンセルについて</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 お客様の愛犬の寸法とご要望に合わせて一から仕立てる完全受注生産品のため、
                 制作開始後のキャンセル・返金はご容赦ください。ご相談の段階で、意匠と価格を十分にご確認いただいております。
@@ -2067,8 +2058,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">初期不良について</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">初期不良について</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 縫製不良等の初期不良がございましたら、到着後7日以内にご連絡ください。
                 直ちに無償にてお直し、または再制作いたします。
@@ -2076,8 +2067,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">アフターサービス（裾お直し）</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">アフターサービス（裾お直し）</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 お渡しから6ヶ月以内の初回の裾お直しは無料にて承ります。
                 6ヶ月以降・2回目以降のお直しは有料（¥30,000〜¥50,000）とし、
@@ -2086,8 +2077,8 @@
             </div>
           </div>
           <div class="py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">お問い合わせ窓口</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">お問い合わせ窓口</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>本サイトのご相談フォーム、または公式LINEコンシェルジュよりお願いいたします。</p>
             </div>
           </div>
@@ -2103,8 +2094,8 @@
             <div class="mt-5 h-px w-full bg-navy/10"></div>
           </header>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">1. 取得する情報</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">1. 取得する情報</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 ご相談フォームまたは公式LINEを通じて、お名前、メールアドレス、電話番号、
                 ご連絡のご希望手段、愛犬のプロフィール、ご相談内容を取得します。
@@ -2112,8 +2103,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">2. 利用目的</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">2. 利用目的</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 ご相談への回答、お見積りのご提示、仕立ての進捗のご報告、桐箱とともにお届けする
                 書類のご案内のためにのみ利用し、それ以外の目的には使用いたしません。
@@ -2121,8 +2112,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">3. 第三者への提供</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">3. 第三者への提供</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 法令に基づく場合を除き、ご本人の同意なく第三者に提供いたしません。
                 提携カメラマンへのお写真のご紹介の際にも、事前にご同意をいただきます。
@@ -2130,8 +2121,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">4. 情報の管理・保管</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">4. 情報の管理・保管</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>
                 取得した情報は、アクセス制限を設けた環境で適切に保管し、
                 ご相談対応の目的が達成された後、不要となった時点で廃棄いたします。
@@ -2139,8 +2130,8 @@
             </div>
           </div>
           <div class="py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">5. お問い合わせ窓口</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">5. お問い合わせ窓口</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2.05] tracking-[0.06em] text-stone-600">
               <p>本ポリシーに関するお問い合わせは、本サイトのご相談フォームまたは公式LINEより承ります。</p>
             </div>
           </div>
@@ -2150,6 +2141,8 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         // 1. 開幕ローダー
         const loader = document.getElementById('loader');
         if (loader) {
@@ -2161,24 +2154,45 @@
           }, 2600);
         }
 
-        // 2. スクロール出現判定（リビール ＆ フェードイン）
-        const reveals = document.querySelectorAll('.reveal-fade, .reveal-text, .reveal-image');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // 2. スクロール出現判定（tempo_5.txt と同じ [data-reveal] + .reveal-fade / .reveal-text）
+        const reveals = document.querySelectorAll('.reveal-fade, .reveal-text, [data-reveal]');
         if (reducedMotion || !('IntersectionObserver' in window)) {
-          reveals.forEach(el => el.classList.add('visible', 'is-visible', 'active'));
+          reveals.forEach(el => el.classList.add('visible', 'is-visible', 'revealed'));
         } else {
           const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
               if (entry.isIntersecting) {
-                entry.target.classList.add('visible', 'is-visible', 'active');
+                entry.target.classList.add('visible', 'is-visible', 'revealed');
                 obs.unobserve(entry.target);
               }
             });
           }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
+            threshold: 0.14,
+            rootMargin: '0px 0px -6% 0px'
           });
           reveals.forEach(el => observer.observe(el));
+        }
+
+        // 2b. tempo_5.txt と同一のパララックス効果（[data-parallax]）
+        const pEls = Array.from(document.querySelectorAll('[data-parallax]'));
+        let rafParallaxPending = false;
+        function onScrollParallax() {
+          if (rafParallaxPending || reducedMotion) return;
+          rafParallaxPending = true;
+          requestAnimationFrame(() => {
+            pEls.forEach(el => {
+              const r = el.getBoundingClientRect();
+              const sp = parseFloat(el.dataset.parallax) || 0.06;
+              const off = (r.top + r.height / 2 - window.innerHeight / 2) * sp;
+              el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+            });
+            rafParallaxPending = false;
+          });
+        }
+        if (pEls.length > 0 && !reducedMotion) {
+          window.addEventListener('scroll', onScrollParallax, { passive: true });
+          window.addEventListener('resize', onScrollParallax);
+          onScrollParallax();
         }
 
         // 3. ヘッダー・スクロールスパイ ＆ モバイルメニュー
@@ -2223,87 +2237,123 @@
         closeBtn?.addEventListener('click', () => toggleMobileMenu(false));
         mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
 
-        // 4. 七つの特典 Bento UI：3Dゆらゆら落下アニメーション（preserve-3d保持）
+        // 4. 七つの特典 Bento UI：ゆっくり優雅な出現アニメーション ＋ 慣性補間60fps 3Dチルト（カクつき完全解消）
         const bentoCards = Array.from(document.querySelectorAll('.bento-fall-card'));
+        const cardReadyStates = new WeakMap();
+
         if (!reducedMotion && bentoCards.length > 0 && typeof gsap !== 'undefined') {
           if (typeof ScrollTrigger !== 'undefined') {
             gsap.registerPlugin(ScrollTrigger);
           }
 
-          const floatConfigs = [
-            { y: -175, xStart: -34, xSwing1: 22, xSwing2: -10, rx: 44, ryStart: -24, rySwing1: 16, rySwing2: -6, rzStart: -6.5, rzSwing1: 4.2, rzSwing2: -1.6, dur: 1.75 },
-            { y: -210, xStart: 38, xSwing1: -24, xSwing2: 11, rx: 48, ryStart: 26, rySwing1: -18, rySwing2: 7, rzStart: 7.5, rzSwing1: -4.8, rzSwing2: 1.9, dur: 1.9 },
-            { y: -165, xStart: -28, xSwing1: 19, xSwing2: -8, rx: 42, ryStart: -22, rySwing1: 15, rySwing2: -5, rzStart: -5, rzSwing1: 3.2, rzSwing2: -1.3, dur: 1.7 },
-            { y: -195, xStart: 32, xSwing1: -22, xSwing2: 10, rx: 46, ryStart: 24, rySwing1: -16, rySwing2: 6, rzStart: 6.5, rzSwing1: -4, rzSwing2: 1.5, dur: 1.85 },
-            { y: -220, xStart: -38, xSwing1: 24, xSwing2: -11, rx: 52, ryStart: -28, rySwing1: 19, rySwing2: -7, rzStart: -8, rzSwing1: 5, rzSwing2: -2, dur: 1.95 },
-            { y: -185, xStart: 28, xSwing1: -20, xSwing2: 9, rx: 44, ryStart: 22, rySwing1: -15, rySwing2: 6, rzStart: 6, rzSwing1: -3.8, rzSwing2: 1.4, dur: 1.8 },
-            { y: -215, xStart: -32, xSwing1: 22, xSwing2: -10, rx: 50, ryStart: -26, rySwing1: 18, rySwing2: -7, rzStart: -7.5, rzSwing1: 4.6, rzSwing2: -1.8, dur: 1.9 }
+          // 急激な方向転換や折り返しをなくし、ゆったりとした単一の優雅な減速軌道で舞い降りる設定
+          const gracefulConfigs = [
+            { y: -58, x: -14, rx: 12, ry: -8, rz: -2.2, dur: 2.35 },
+            { y: -64, x: 14,  rx: 13, ry: 8,  rz: 2.2,  dur: 2.45 },
+            { y: -56, x: -12, rx: 11, ry: -7, rz: -1.8, dur: 2.35 },
+            { y: -62, x: 12,  rx: 12, ry: 7,  rz: 1.8,  dur: 2.45 },
+            { y: -54, x: -10, rx: 10, ry: -6, rz: -1.5, dur: 2.3 },
+            { y: -60, x: 0,   rx: 11, ry: 0,  rz: 0,    dur: 2.4 },
+            { y: -54, x: 10,  rx: 10, ry: 6,  rz: 1.5,  dur: 2.3 }
           ];
 
           bentoCards.forEach((card, idx) => {
-            const cfg = floatConfigs[idx % floatConfigs.length];
+            cardReadyStates.set(card, false);
+            const cfg = gracefulConfigs[idx % gracefulConfigs.length];
+
             gsap.set(card, {
               opacity: 0,
               y: cfg.y,
-              x: cfg.xStart,
+              x: cfg.x,
               rotationX: cfg.rx,
-              rotationY: cfg.ryStart,
-              rotationZ: cfg.rzStart,
-              scale: 0.88,
-              transformPerspective: 1400,
-              transformOrigin: '50% 20%'
+              rotationY: cfg.ry,
+              rotationZ: cfg.rz,
+              scale: 0.96,
+              transformPerspective: 1500,
+              transformOrigin: '50% 30%'
             });
 
-            const tl = gsap.timeline({
+            gsap.to(card, {
               scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
                 trigger: '#bento-privileges-grid',
-                start: 'top 84%',
+                start: 'top 86%',
                 once: true
               } : undefined,
-              delay: idx * 0.12
-            });
-
-            tl.to(card, {
               opacity: 1,
-              y: cfg.y * 0.42,
-              x: cfg.xSwing1,
-              rotationX: cfg.rx * 0.45,
-              rotationY: cfg.rySwing1,
-              rotationZ: cfg.rzSwing1,
-              scale: 0.94,
-              duration: cfg.dur * 0.42,
-              ease: 'sine.inOut'
-            })
-            .to(card, {
-              y: cfg.y * 0.1,
-              x: cfg.xSwing2,
-              rotationX: cfg.rx * 0.14,
-              rotationY: cfg.rySwing2,
-              rotationZ: cfg.rzSwing2,
-              scale: 0.985,
-              duration: cfg.dur * 0.32,
-              ease: 'sine.inOut'
-            })
-            .to(card, {
               y: 0,
               x: 0,
               rotationX: 0,
               rotationY: 0,
               rotationZ: 0,
               scale: 1,
-              duration: cfg.dur * 0.26,
-              ease: 'power3.out',
+              duration: cfg.dur,
+              delay: idx * 0.16,
+              ease: 'power2.out',
               onComplete: () => {
-                card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translate3d(0,0,0)';
+                gsap.set(card, { clearProps: 'transform,opacity,transformPerspective,transformOrigin' });
+                cardReadyStates.set(card, true);
               }
             });
           });
+        } else {
+          bentoCards.forEach(card => cardReadyStates.set(card, true));
         }
 
-        // ポインター追従の本格3Dチルト ＋ スペキュラー箔押し反射（tempoの3D感を強化再現）
+        // カクつきを完全に無くす慣性補間（Lerp）ベースの 60fps/120fps 3Dチルトエンジン
         if (!reducedMotion && window.matchMedia('(pointer:fine)').matches) {
           document.querySelectorAll('.priv-3d-card[data-tilt]').forEach(card => {
+            const state = {
+              rx: 0, ry: 0, ty: 0, sc: 1,
+              trx: 0, try: 0, tty: 0, tsc: 1,
+              rafId: null,
+              hovered: false
+            };
+
+            function renderTilt() {
+              const ease = state.hovered ? 0.12 : 0.085;
+              state.rx += (state.trx - state.rx) * ease;
+              state.ry += (state.try - state.ry) * ease;
+              state.ty += (state.tty - state.ty) * ease;
+              state.sc += (state.tsc - state.sc) * ease;
+
+              const settled =
+                !state.hovered &&
+                Math.abs(state.rx) < 0.01 &&
+                Math.abs(state.ry) < 0.01 &&
+                Math.abs(state.ty) < 0.02 &&
+                Math.abs(state.sc - 1) < 0.0005;
+
+              if (settled) {
+                card.style.transform = '';
+                state.rafId = null;
+                return;
+              }
+
+              card.style.transform =
+                'perspective(1300px) translate3d(0,' + state.ty.toFixed(2) + 'px,0) ' +
+                'rotateX(' + state.rx.toFixed(3) + 'deg) ' +
+                'rotateY(' + state.ry.toFixed(3) + 'deg) ' +
+                'scale3d(' + state.sc.toFixed(4) + ',' + state.sc.toFixed(4) + ',1)';
+
+              state.rafId = requestAnimationFrame(renderTilt);
+            }
+
+            function ensureLoop() {
+              if (!state.rafId) {
+                state.rafId = requestAnimationFrame(renderTilt);
+              }
+            }
+
+            card.addEventListener('pointerenter', () => {
+              if (cardReadyStates.get(card) === false) return;
+              state.hovered = true;
+              state.tty = -7;
+              state.tsc = 1.012;
+              ensureLoop();
+            });
+
             card.addEventListener('pointermove', e => {
+              if (cardReadyStates.get(card) === false) return;
               const r = card.getBoundingClientRect();
               const relX = e.clientX - r.left;
               const relY = e.clientY - r.top;
@@ -2311,35 +2361,26 @@
               const py = relY / r.height - 0.5;
               card.style.setProperty('--mx', relX.toFixed(0) + 'px');
               card.style.setProperty('--my', relY.toFixed(0) + 'px');
-              card.style.transition = 'transform 0.14s ease-out, border-color 0.45s, box-shadow 0.45s';
-              card.style.transform =
-                'perspective(1200px) rotateX(' + (-py * 8.5).toFixed(2) + 'deg)' +
-                ' rotateY(' + (px * 10.5).toFixed(2) + 'deg) translateY(-9px) scale3d(1.012,1.012,1.012)';
+              state.hovered = true;
+              state.trx = -py * 7.5;
+              state.try = px * 9.0;
+              state.tty = -7;
+              state.tsc = 1.012;
+              ensureLoop();
             });
-            card.addEventListener('pointerleave', () => {
-              card.style.transition = 'transform 0.6s cubic-bezier(.22,1,.36,1), border-color 0.5s, box-shadow 0.5s';
-              card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translate3d(0,0,0)';
-            });
-          });
 
-          // アンティーク正絹の写真ステージにも繊細な3D奥行きチルトを付与
-          document.querySelectorAll('.silk-3d-stage').forEach(stage => {
-            stage.addEventListener('pointermove', e => {
-              const r = stage.getBoundingClientRect();
-              const px = (e.clientX - r.left) / r.width - 0.5;
-              const py = (e.clientY - r.top) / r.height - 0.5;
-              stage.style.transition = 'transform 0.18s ease-out';
-              stage.style.transform =
-                'perspective(1200px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
-            });
-            stage.addEventListener('pointerleave', () => {
-              stage.style.transition = 'transform 0.65s cubic-bezier(.22,1,.36,1)';
-              stage.style.transform = '';
+            card.addEventListener('pointerleave', () => {
+              state.hovered = false;
+              state.trx = 0;
+              state.try = 0;
+              state.tty = 0;
+              state.tsc = 1;
+              ensureLoop();
             });
           });
         }
 
-        // 5. tempo移植：実務Q&A アコーディオン
+        // 5. 実務Q&A アコーディオン
         function openTempoFaq(item) {
           const a = item.querySelector('.tempo-faq-a');
           item.classList.add('open');
