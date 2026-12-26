@@ -915,6 +915,603 @@
             html { scroll-behavior: auto; }
             .reveal-fade, .reveal-text, [data-reveal] { opacity: 1; transform: none; }
         }
+
+
+        /* =========================================================
+           EDITORIAL REDESIGN LAYER — Atelier Katsura
+           Existing form, LINE/GAS, navigation and API behavior retained.
+           ========================================================= */
+        .loader-curtain {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity .68s cubic-bezier(.22, 1, .36, 1), visibility .68s ease;
+            will-change: opacity;
+        }
+        .loader-curtain.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-mark { animation: loader-mark-arrive .95s cubic-bezier(.22,1,.36,1) both; }
+        .loader-curtain .shimmer-text { animation-duration: 3.2s; }
+        .loader-curtain .animate-loading-line { animation-duration: 1.5s; }
+        @keyframes loader-mark-arrive {
+            from { opacity: 0; transform: translateY(12px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .editorial-hero {
+            position: relative;
+            z-index: 2;
+            min-height: min(850px, 88svh);
+            padding-top: 76px;
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 17% 22%, rgba(197,168,128,.17), transparent 38%),
+                radial-gradient(ellipse at 84% 54%, rgba(107,29,47,.055), transparent 38%),
+                linear-gradient(118deg, #F2EBDD 0%, #FBF9F5 48%, #F1EBDD 100%);
+            border-bottom: 1px solid rgba(169,138,91,.28);
+        }
+        .editorial-hero-wash {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: .34;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(98,75,49,.025) 0, rgba(98,75,49,.025) 1px, transparent 1px, transparent 5px),
+                repeating-linear-gradient(90deg, rgba(98,75,49,.018) 0, rgba(98,75,49,.018) 1px, transparent 1px, transparent 7px);
+            mask-image: linear-gradient(90deg, black, transparent 85%);
+        }
+        .editorial-hero-watermark {
+            position: absolute;
+            z-index: 0;
+            right: 8%;
+            top: 4%;
+            width: clamp(220px, 34vw, 540px);
+            height: 76%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            color: rgba(107,29,47,.055);
+        }
+        .editorial-hero-watermark > span {
+            font-family: "Yuji Syuku", "Noto Serif JP", serif;
+            font-size: clamp(230px, 33vw, 510px);
+            line-height: 1;
+            writing-mode: vertical-rl;
+            letter-spacing: -.16em;
+        }
+        .editorial-hero-watermark img {
+            position: absolute;
+            width: 34%;
+            height: auto;
+            opacity: .18;
+            filter: sepia(.35);
+        }
+        .editorial-hero-inner {
+            min-height: min(775px, 82svh);
+            display: flex;
+            align-items: center;
+            padding-top: clamp(74px, 10vh, 128px);
+            padding-bottom: 190px;
+        }
+        .editorial-hero-copy {
+            position: relative;
+            z-index: 2;
+            width: min(72%, 920px);
+            padding-top: 14px;
+        }
+        .editorial-hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #6B1D2F;
+            font-size: 10px;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+        .editorial-chapter-no {
+            padding: 7px 10px 6px;
+            border-top: 1px solid rgba(169,138,91,.75);
+            border-bottom: 1px solid rgba(169,138,91,.75);
+            font-family: "Cormorant Garamond", serif;
+            letter-spacing: .2em;
+        }
+        .editorial-kicker-line { width: clamp(28px, 5vw, 76px); height: 1px; background: #A98A5B; }
+        .editorial-hero-lead {
+            margin-top: clamp(30px, 5vh, 52px);
+            color: #826A4B;
+            font-family: "Noto Serif JP", serif;
+            font-size: clamp(13px, 1.25vw, 17px);
+            font-weight: 300;
+            letter-spacing: .28em;
+        }
+        .editorial-hero-title {
+            display: flex;
+            flex-direction: column;
+            margin-top: 17px;
+            color: #0A162C;
+            font-family: "Noto Serif JP", "Shippori Mincho B1", serif;
+            font-size: clamp(43px, 7.2vw, 100px);
+            font-weight: 300;
+            letter-spacing: .16em;
+            line-height: 1.33;
+            text-shadow: 0 2px 22px rgba(255,255,255,.36);
+        }
+        .editorial-hero-title span:last-child { padding-left: .8em; }
+        .editorial-hero-description {
+            margin-top: clamp(18px, 2.4vw, 30px);
+            color: rgba(10,22,44,.72);
+            font-family: "Noto Serif JP", serif;
+            font-size: clamp(12px, 1.1vw, 15px);
+            font-weight: 300;
+            letter-spacing: .12em;
+            line-height: 2.15;
+        }
+        .editorial-hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: clamp(24px, 3.5vw, 42px);
+            padding: 0 0 10px;
+            border-bottom: 1px solid rgba(169,138,91,.7);
+            color: #6B1D2F;
+            text-decoration: none;
+            transition: color .35s ease, border-color .35s ease;
+        }
+        .editorial-hero-link:hover { color: #0A162C; border-color: #6B1D2F; }
+        .editorial-hero-link > span:first-child { font-size: 9px; letter-spacing: .2em; }
+        .editorial-hero-link-jp { font-family: "Noto Serif JP", serif; font-size: 11px; letter-spacing: .12em; }
+        .editorial-hero-link-arrow { font-size: 21px; line-height: 1; transition: transform .35s ease; }
+        .editorial-hero-link:hover .editorial-hero-link-arrow { transform: translate(3px,3px); }
+        .editorial-hero-side-note {
+            position: absolute;
+            right: 4%;
+            top: 20%;
+            z-index: 1;
+            align-items: center;
+            gap: 16px;
+            color: rgba(107,29,47,.6);
+            font-size: 9px;
+            letter-spacing: .28em;
+            writing-mode: vertical-rl;
+        }
+        .editorial-side-rule { width: 1px; height: 104px; background: linear-gradient(#A98A5B, transparent); }
+        .editorial-side-vertical { font-family: "Noto Serif JP", serif; font-size: 11px; letter-spacing: .24em; }
+        .editorial-hero-bottom-rule {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            bottom: 42px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(169,138,91,.55) 18%, rgba(169,138,91,.55) 82%, transparent);
+        }
+        .editorial-scroll-cue {
+            position: absolute;
+            z-index: 3;
+            left: 5%;
+            bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #8B7355;
+            font-size: 9px;
+            letter-spacing: .2em;
+            text-decoration: none;
+        }
+        .editorial-scroll-line {
+            position: relative;
+            display: block;
+            width: 66px;
+            height: 1px;
+            overflow: hidden;
+            background: rgba(169,138,91,.25);
+        }
+        .editorial-scroll-line::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #A98A5B;
+            transform: translateX(-100%);
+            animation: editorial-scroll 2.2s ease-in-out infinite;
+        }
+        @keyframes editorial-scroll { 0% { transform:translateX(-100%); } 65%,100% { transform:translateX(100%); } }
+        .editorial-hero-preview {
+            position: absolute;
+            z-index: 4;
+            right: max(5%, calc((100% - 1800px) / 2 + 5%));
+            bottom: -92px;
+            width: min(47vw, 700px);
+            height: clamp(190px, 23vw, 315px);
+            padding: 7px;
+            background: rgba(255,253,248,.92);
+            border: 1px solid rgba(169,138,91,.55);
+            box-shadow: 0 22px 60px rgba(10,22,44,.14);
+            transform: rotate(1.4deg);
+        }
+        .editorial-hero-preview::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255,255,255,.48);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .editorial-hero-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .8s ease;
+            background: linear-gradient(135deg,#E5D9C5,#F8F4EC 52%,#D8C5A9);
+        }
+        .editorial-hero-preview.is-loaded img { opacity: 1; }
+        .editorial-hero-preview figcaption {
+            position: absolute;
+            z-index: 2;
+            right: 16px;
+            bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 9px 12px;
+            color: white;
+            background: rgba(10,22,44,.68);
+            backdrop-filter: blur(6px);
+            font-size: 9px;
+            letter-spacing: .12em;
+        }
+        .editorial-hero-preview figcaption span:first-child { font-size: 8px; letter-spacing: .19em; color: #E6CF9C; }
+
+        .editorial-material-section {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            padding-top: clamp(150px, 17vw, 230px);
+            padding-bottom: clamp(82px, 10vw, 145px);
+            background:
+                radial-gradient(ellipse at 12% 28%, rgba(197,168,128,.10), transparent 34%),
+                linear-gradient(180deg,#FBF9F5 0%,#F7F3EC 100%);
+        }
+        .editorial-material-watermark {
+            position: absolute;
+            right: -30px;
+            bottom: 12%;
+            width: clamp(160px, 20vw, 300px);
+            opacity: .035;
+            pointer-events: none;
+        }
+        .editorial-section-kicker {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #A98A5B;
+            color: #6B1D2F;
+            font-size: 10px;
+            letter-spacing: .34em;
+        }
+        .editorial-material-title {
+            color: #0A162C;
+            font-size: clamp(31px,4.3vw,58px);
+            font-weight: 300;
+            line-height: 1.55;
+            letter-spacing: .12em;
+        }
+        .editorial-material-title span { padding-left: 1.1em; }
+        .editorial-material-intro { padding-bottom: 8px; }
+        .editorial-intro-mark {
+            display: block;
+            margin-bottom: 15px;
+            color: #A98A5B;
+            font-size: 9px;
+            letter-spacing: .26em;
+        }
+        .editorial-material-intro p {
+            color: rgba(10,22,44,.73);
+            font-size: 13px;
+            line-height: 2.15;
+            letter-spacing: .08em;
+        }
+        .editorial-material-story { margin-top: clamp(50px,7vw,92px); }
+        .editorial-story-image {
+            position: relative;
+            margin: 0;
+            background: #E8E0D4;
+        }
+        .editorial-story-image-main {
+            width: 73%;
+            min-height: 300px;
+            margin-left: 2%;
+        }
+        .editorial-story-image-main > img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.42 / 1;
+            object-fit: cover;
+            box-shadow: 0 24px 58px rgba(10,22,44,.13);
+        }
+        .editorial-story-image-main > figcaption {
+            position: absolute;
+            left: 0;
+            bottom: -34px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            color: #8B7355;
+            font-size: 9px;
+            letter-spacing: .14em;
+        }
+        .editorial-story-image-main > figcaption span:first-child { color: #6B1D2F; letter-spacing: .2em; }
+        .editorial-story-image-inset {
+            position: absolute;
+            right: -21%;
+            bottom: -54px;
+            width: 37%;
+            padding: 7px 7px 9px;
+            background: #FBF9F5;
+            border: 1px solid rgba(169,138,91,.45);
+            box-shadow: 0 15px 40px rgba(10,22,44,.13);
+            transform: rotate(2deg);
+        }
+        .editorial-story-image-inset img { display:block; width:100%; aspect-ratio:1.22/1; object-fit:cover; }
+        .editorial-story-image-inset span { display:block; padding-top:7px; color:#A98A5B; font-size:8px; letter-spacing:.18em; }
+        .editorial-story-copy {
+            width: 28%;
+            margin: -37% 0 0 auto;
+            position: relative;
+            z-index: 2;
+            padding-left: 1.5%;
+        }
+        .editorial-story-note {
+            padding: 0 0 27px 22px;
+            border-left: 1px solid rgba(169,138,91,.6);
+        }
+        .editorial-note-number { color:#A98A5B; font-size:13px; letter-spacing:.2em; }
+        .editorial-story-note h3 { margin-top:10px; color:#0A162C; font-size:17px; letter-spacing:.13em; line-height:1.7; }
+        .editorial-story-note p { margin-top:11px; color:rgba(10,22,44,.72); font-size:12px; line-height:2.05; letter-spacing:.06em; }
+        .editorial-story-note-offset { margin-top:30px; margin-left:12%; }
+        .editorial-material-afterword {
+            display: grid;
+            grid-template-columns: minmax(220px, 4fr) minmax(0, 7fr);
+            align-items: end;
+            gap: clamp(26px,6vw,90px);
+            width: 78%;
+            margin: clamp(100px,13vw,180px) 0 0 auto;
+        }
+        .editorial-afterword-copy { padding-bottom: 10px; }
+        .editorial-afterword-copy > span { color:#A98A5B; font-size:9px; letter-spacing:.22em; }
+        .editorial-afterword-copy h3 { margin-top:15px; color:#0A162C; font-size:clamp(22px,2.5vw,32px); line-height:1.7; letter-spacing:.13em; }
+        .editorial-afterword-copy p { margin-top:14px; color:rgba(10,22,44,.72); font-size:12px; line-height:2.1; letter-spacing:.06em; }
+        .editorial-afterword-image { position:relative; margin:0; }
+        .editorial-afterword-image img { display:block; width:100%; aspect-ratio:1.75/1; object-fit:cover; box-shadow:0 20px 50px rgba(10,22,44,.12); }
+        .editorial-afterword-image figcaption { position:absolute; right:0; bottom:-25px; color:#A98A5B; font-size:8px; letter-spacing:.2em; }
+
+        .editorial-available-materials { margin-top:clamp(95px,12vw,160px); padding-top:36px; border-top:1px solid rgba(169,138,91,.48); }
+        .editorial-collection-heading {
+            display:grid;
+            grid-template-columns:minmax(0,7fr) minmax(220px,4fr);
+            gap:40px;
+            align-items:end;
+            margin-bottom:clamp(38px,5vw,66px);
+        }
+        .editorial-collection-heading span { color:#A98A5B; font-size:9px; letter-spacing:.25em; }
+        .editorial-collection-heading h3 { margin-top:11px; color:#0A162C; font-size:clamp(22px,3vw,36px); letter-spacing:.13em; line-height:1.5; }
+        .editorial-collection-heading p { color:rgba(10,22,44,.68); font-size:12px; line-height:2.1; letter-spacing:.06em; }
+        .editorial-material-list { display:flex; flex-direction:column; gap:clamp(70px,9vw,130px); }
+        .material-exhibit {
+            display:grid;
+            grid-template-columns:minmax(0,7fr) minmax(230px,3fr);
+            gap:clamp(28px,5.5vw,84px);
+            align-items:center;
+            position:relative;
+        }
+        .material-exhibit.is-reverse { grid-template-columns:minmax(230px,4fr) minmax(0,7fr); }
+        .material-exhibit.is-reverse .material-exhibit-visual { order:2; }
+        .material-exhibit.is-reverse .material-exhibit-copy { order:1; padding-left:6%; }
+        .material-exhibit-visual { position:relative; min-width:0; z-index:1; }
+        .material-exhibit-cover {
+            display:block;
+            width:100%;
+            aspect-ratio:1.43/1;
+            object-fit:cover;
+            background:#E9DFD0;
+            box-shadow:0 25px 58px rgba(10,22,44,.14);
+            transition:transform 1.1s cubic-bezier(.22,1,.36,1);
+        }
+        .material-exhibit-visual:hover .material-exhibit-cover { transform:scale(1.018); }
+        .material-exhibit-index {
+            position:absolute;
+            top:-18px;
+            left:-18px;
+            padding:10px 13px;
+            color:#F7F2E8;
+            background:#6B1D2F;
+            font:11px "Cormorant Garamond",serif;
+            letter-spacing:.16em;
+            box-shadow:0 8px 24px rgba(10,22,44,.12);
+        }
+        .material-exhibit-details {
+            position:absolute;
+            right:-22px;
+            bottom:-30px;
+            width:min(43%,300px);
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:8px;
+            padding:8px;
+            background:#FBF9F5;
+            border:1px solid rgba(169,138,91,.4);
+            box-shadow:0 12px 32px rgba(10,22,44,.12);
+        }
+        .material-exhibit-details:empty { display:none; }
+        .material-exhibit-details img { display:block; width:100%; aspect-ratio:1.15/1; object-fit:cover; background:#E9DFD0; }
+        .material-exhibit-copy { position:relative; z-index:2; padding:12px 0 12px 5%; }
+        .material-exhibit-copy > span:first-child { color:#A98A5B; font:10px "Cormorant Garamond",serif; letter-spacing:.24em; }
+        .material-exhibit-copy h4 { margin-top:15px; color:#0A162C; font:300 clamp(20px,2.3vw,29px)/1.65 "Noto Serif JP",serif; letter-spacing:.12em; }
+        .material-exhibit-copy p { margin-top:15px; color:rgba(10,22,44,.7); font:12px/2.1 "Noto Serif JP",serif; letter-spacing:.05em; }
+        .material-exhibit-status { display:inline-flex; align-items:center; gap:8px; margin-top:23px; color:#6B1D2F; font:10px "Noto Serif JP",serif; letter-spacing:.12em; }
+        .material-exhibit-status::before { content:''; width:6px; height:6px; border-radius:50%; background:#A98A5B; }
+        .editorial-material-empty { padding:30px 0; border-top:1px solid rgba(169,138,91,.25); border-bottom:1px solid rgba(169,138,91,.25); color:#777; font:13px/2 "Noto Serif JP",serif; }
+        .editorial-material-caution { margin-top:55px; padding-top:18px; border-top:1px solid rgba(169,138,91,.25); color:rgba(10,22,44,.62); font-size:11px; line-height:2; letter-spacing:.06em; }
+
+        /* stickyは各章の内容に合わせて残す箇所を限定。均等な左右交互にはしない。 */
+        .editorial-sticky-title { padding-top:clamp(10px,3vh,34px); }
+        @media (min-width:1024px) {
+            .editorial-sticky-title { top:116px !important; }
+            #privileges-title-col { max-width:340px; margin-left:auto; }
+        }
+        #faq .sticky-main-divider::before { opacity:.38; }
+
+        /* 七つの特典：写真を主役にした、計画的な非対称Bento。 */
+        #privileges { background:#F3F1EC !important; }
+        #privileges .priv-sparks { opacity:.28; }
+        .priv-3d-card,
+        .priv-3d-card.priv-relief-light,
+        .priv-3d-card.priv-hero-bordeaux {
+            border-radius:2px !important;
+            border:1px solid rgba(169,138,91,.34) !important;
+            background:#FBF9F5 !important;
+            box-shadow:0 10px 28px rgba(10,22,44,.055) !important;
+            transform:none;
+        }
+        .priv-3d-card:hover,
+        .priv-3d-card.priv-relief-light:hover {
+            border-color:rgba(107,29,47,.62) !important;
+            box-shadow:0 16px 34px rgba(10,22,44,.09) !important;
+        }
+        .priv-media { overflow:hidden; }
+        .priv-media img { transform:scale(1.01); }
+        .priv-3d-card:hover .priv-media img { transform:scale(1.045); }
+        .priv-3d-card .priv-specular,
+        .priv-3d-card .priv-glare { display:none; }
+        .priv-3d-card .priv-corner { width:13px; height:13px; opacity:.55; }
+        .priv-body-3d { padding-top:17px; padding-bottom:19px; }
+        .priv-title-line::after { width:44px; }
+        .priv-3d-card:hover .priv-title-line::after { width:76px; }
+        @media (min-width:1024px) {
+            #bento-privileges-grid {
+                display:grid !important;
+                grid-template-columns:repeat(12,minmax(0,1fr));
+                grid-auto-rows:42px;
+                grid-auto-flow:row;
+                align-items:stretch;
+                gap:15px;
+            }
+            #bento-privileges-grid > .card-motion-shell { min-width:0; min-height:0; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(1) { grid-area:1 / 1 / span 6 / span 8; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(2) { grid-area:1 / 9 / span 5 / span 4; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(3) { grid-area:6 / 9 / span 6 / span 4; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(4) { grid-area:7 / 1 / span 6 / span 8; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(5) { grid-area:14 / 1 / span 6 / span 5; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(6) { grid-area:14 / 6 / span 6 / span 3; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(7) { grid-area:12 / 9 / span 8 / span 4; }
+            #bento-privileges-grid .priv-3d-card { min-height:100%; }
+            #bento-privileges-grid .priv-media { min-height:0; }
+            #bento-privileges-grid .priv-media img { min-height:100%; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(1) .priv-media,
+            #bento-privileges-grid > .card-motion-shell:nth-child(4) .priv-media { aspect-ratio:16/7; }
+            #bento-privileges-grid > .card-motion-shell:nth-child(5) .priv-media,
+            #bento-privileges-grid > .card-motion-shell:nth-child(7) .priv-media { aspect-ratio:16/8; }
+        }
+
+        @media (max-width:1023px) {
+            .editorial-hero { min-height:690px; padding-top:70px; }
+            .editorial-hero-inner { min-height:620px; padding-top:65px; padding-bottom:150px; align-items:flex-start; }
+            .editorial-hero-copy { width:100%; padding-top:28px; }
+            .editorial-hero-title { font-size:clamp(42px,8.8vw,72px); }
+            .editorial-hero-watermark { right:-6%; top:9%; width:48%; height:58%; opacity:.8; }
+            .editorial-hero-watermark > span { font-size:clamp(190px,43vw,330px); }
+            .editorial-hero-preview { right:5%; bottom:-55px; width:76%; height:clamp(150px,26vw,220px); }
+            .editorial-hero-bottom-rule { bottom:29px; }
+            .editorial-scroll-cue { left:5%; bottom:10px; font-size:8px; }
+            .editorial-material-section { padding-top:125px; }
+            .editorial-material-story { margin-top:48px; }
+            .editorial-story-image-main { width:84%; min-height:0; }
+            .editorial-story-image-main > img { aspect-ratio:1.25/1; }
+            .editorial-story-image-inset { right:-17%; bottom:-40px; width:39%; }
+            .editorial-story-copy { width:47%; margin:-23% 0 0 auto; padding-left:2%; }
+            .editorial-story-note { padding-left:15px; padding-bottom:19px; }
+            .editorial-story-note h3 { font-size:15px; }
+            .editorial-story-note p { font-size:11px; }
+            .editorial-material-afterword { width:88%; margin-top:95px; }
+            .editorial-collection-heading { grid-template-columns:1fr; gap:15px; }
+            .material-exhibit,
+            .material-exhibit.is-reverse { grid-template-columns:minmax(0,1fr) minmax(190px,.52fr); gap:25px; }
+            .material-exhibit.is-reverse .material-exhibit-visual { order:2; }
+            .material-exhibit.is-reverse .material-exhibit-copy { order:1; padding-left:0; }
+            .material-exhibit-cover { aspect-ratio:1.2/1; }
+            .material-exhibit-copy { padding-left:0; }
+            #bento-privileges-grid { align-items:stretch; }
+        }
+        @media (max-width:640px) {
+            .editorial-hero { min-height:660px; }
+            .editorial-hero-inner { min-height:590px; padding-top:45px; padding-bottom:130px; }
+            .editorial-hero-kicker { gap:9px; font-size:8px; letter-spacing:.18em; }
+            .editorial-chapter-no { padding:6px 7px 5px; }
+            .editorial-hero-lead { margin-top:38px; font-size:12px; letter-spacing:.18em; }
+            .editorial-hero-title { margin-top:13px; font-size:clamp(39px,10vw,54px); letter-spacing:.11em; line-height:1.43; }
+            .editorial-hero-title span:last-child { padding-left:.45em; }
+            .editorial-hero-description { margin-top:18px; font-size:11px; line-height:2; letter-spacing:.08em; }
+            .editorial-hero-link { margin-top:24px; gap:9px; }
+            .editorial-hero-link > span:first-child { font-size:7px; }
+            .editorial-hero-link-jp { font-size:10px; }
+            .editorial-hero-preview { bottom:-42px; width:82%; height:145px; right:5%; padding:5px; }
+            .editorial-hero-preview figcaption { right:10px; bottom:10px; padding:7px 9px; font-size:8px; }
+            .editorial-hero-bottom-rule { bottom:24px; }
+            .editorial-scroll-cue { bottom:7px; gap:8px; font-size:7px; }
+            .editorial-scroll-line { width:36px; }
+            .editorial-material-section { padding-top:105px; padding-bottom:75px; }
+            .editorial-material-title { font-size:clamp(28px,7.6vw,38px); letter-spacing:.08em; }
+            .editorial-material-title span { padding-left:.45em; }
+            .editorial-material-intro p { font-size:11px; }
+            .editorial-material-story { margin-top:36px; }
+            .editorial-story-image-main { width:88%; margin-left:0; }
+            .editorial-story-image-main > img { aspect-ratio:1.05/1; }
+            .editorial-story-image-inset { right:-13%; bottom:-31px; width:38%; padding:5px; }
+            .editorial-story-image-main > figcaption { bottom:-26px; gap:9px; font-size:8px; }
+            .editorial-story-copy { width:73%; margin:64px 0 0 auto; padding-left:0; }
+            .editorial-story-note { padding-left:13px; padding-bottom:17px; }
+            .editorial-story-note-offset { margin-top:19px; margin-left:7%; }
+            .editorial-material-afterword { width:100%; grid-template-columns:1fr; gap:22px; margin-top:65px; }
+            .editorial-afterword-copy h3 { font-size:22px; }
+            .editorial-afterword-image img { aspect-ratio:1.45/1; }
+            .editorial-available-materials { margin-top:78px; padding-top:25px; }
+            .editorial-collection-heading { margin-bottom:30px; }
+            .editorial-collection-heading h3 { font-size:21px; }
+            .editorial-collection-heading p { font-size:11px; }
+            .editorial-material-list { gap:68px; }
+            .material-exhibit,
+            .material-exhibit.is-reverse { display:flex; flex-direction:column; align-items:stretch; gap:26px; }
+            .material-exhibit.is-reverse .material-exhibit-visual,
+            .material-exhibit.is-reverse .material-exhibit-copy { order:initial; }
+            .material-exhibit-cover { aspect-ratio:1.18/1; }
+            .material-exhibit-index { top:-12px; left:-8px; padding:8px 10px; }
+            .material-exhibit-details { right:-7px; bottom:-22px; width:43%; gap:5px; padding:5px; }
+            .material-exhibit-copy { padding:0 5px; }
+            .material-exhibit-copy h4 { font-size:20px; margin-top:10px; }
+            .material-exhibit-copy p { margin-top:10px; font-size:11px; }
+            .material-exhibit-status { margin-top:14px; }
+            .editorial-material-caution { margin-top:42px; font-size:10px; }
+            #bento-privileges-grid { grid-template-columns:1fr; }
+            #bento-privileges-grid > .card-motion-shell { grid-column:auto !important; grid-row:auto !important; }
+            #bento-privileges-grid .priv-media { aspect-ratio:16/8 !important; }
+            .priv-3d-card { border-radius:1px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-scroll-line::after,
+            .loader-mark,
+            .loader-curtain .shimmer-text,
+            .loader-curtain .animate-loading-line { animation:none !important; }
+            .editorial-hero-preview,
+            .material-exhibit-cover,
+            .editorial-hero-link-arrow { transition:none !important; }
+            .loader-curtain { transition:none !important; }
+        }
+
     </style>
 </head>
 <body class="selection:bg-bordeaux selection:text-white antialiased">
@@ -923,10 +1520,17 @@
     <div
       id="loader"
       aria-hidden="true"
-      class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sumi transition-opacity duration-1000 ease-out"
+      class="loader-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sumi"
     >
       <div class="flex flex-col items-center text-center">
-        <svg viewBox="0 0 426 341" class="loader-mark h-16 w-auto md:h-20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <img
+          src="assets/logo-turtle-white.svg"
+          alt="アトリエ桂 亀ロゴ"
+          class="loader-mark h-16 w-auto md:h-20 object-contain"
+        />
+        <p class="font-serif-en mt-7 flex items-end justify-center gap-1.5 text-2xl font-medium tracking-[0.18em] md:text-3xl">
+          <span class="shimmer-text leading-none pb-0.5">Atelier</span>
+          <svg viewBox="0 0 426 341" class="inline-block h-10 w-auto md:h-12" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="katsura-foil-loader" gradientUnits="userSpaceOnUse" x1="-426" y1="0" x2="0" y2="0">
               <stop offset="30%" stop-color="#C5A880" />
@@ -944,9 +1548,6 @@
             fill="url(#katsura-foil-loader)"
           />
         </svg>
-        <p class="font-serif-en shimmer-text mt-7 flex items-baseline gap-2 text-2xl font-medium tracking-[0.28em] md:text-3xl">
-          <span class="lowercase text-lg md:text-xl">atelier</span>
-          <span class="font-gyosho text-[1.45em] leading-none">桂</span>
         </p>
         <p class="font-serif-jp mt-4 text-[10px] font-light tracking-[0.5em] text-gold/70 md:text-xs">
           アトリエ桂
@@ -1114,160 +1715,152 @@
     <div id="page-bounce-wrapper">
     <main>
         <!-- ==========================================
-             00. ページタイトルヘッダー（文字幅に合わせた端正な囲み・縦幅コンパクト設計）
+             00. 章扉：和のエディトリアル × アンティークギャラリー
              ========================================== -->
-        <section id="page-title" class="relative pt-24 pb-8 md:pt-28 md:pb-11 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#F4EFE6] via-[#F9F6F0] to-[#FBF9F5] text-navy overflow-hidden border-b border-[#A98A5B]/30 noise-bg">
-            <!-- 静謐な金霞 -->
-            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(70% 80% at 50% 20%, rgba(197, 168, 128, 0.14) 0%, rgba(255, 255, 255, 0.6) 55%, transparent 100%);"></div>
+        <section id="page-title" class="editorial-hero relative noise-bg text-navy">
+            <div class="editorial-hero-wash" aria-hidden="true"></div>
+            <div class="editorial-hero-watermark" aria-hidden="true">
+                <span>絹</span>
+                <img src="assets/logo-turtle-currentcolor.svg" alt="" />
+            </div>
 
-            <div class="max-w-full mx-auto relative z-10 flex justify-center">
-                <!-- 文字の横幅に寄り添うコンパクトな二重囲みフレーム -->
-                <div class="relative inline-block w-fit max-w-full px-7 py-4.5 sm:px-12 sm:py-5 md:px-14 md:py-6 border border-[#A98A5B]/45 bg-white/55 backdrop-blur-[2px] text-center shadow-[0_8px_28px_rgba(10,22,44,0.04)]">
-                    <div class="pointer-events-none absolute inset-1 border border-[#A98A5B]/20"></div>
-                    <span class="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#6B1D2F]/75"></span>
-                    <span class="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#6B1D2F]/75"></span>
-                    <span class="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#6B1D2F]/75"></span>
-                    <span class="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#6B1D2F]/75"></span>
-
-                    <div class="inline-flex items-center gap-3 mb-2">
-                        <span class="h-px w-6 sm:w-10 bg-gradient-to-r from-transparent to-[#A98A5B]"></span>
-                        <span class="font-serif-en text-[10px] md:text-xs tracking-[0.4em] text-bordeaux uppercase font-semibold">
-                            Bespoke Dog Kimono
-                        </span>
-                        <span class="h-px w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#A98A5B]"></span>
+            <div class="editorial-hero-inner w-[92%] lg:w-[90%] max-w-[1800px] mx-auto relative z-10">
+                <div class="editorial-hero-copy">
+                    <div class="editorial-hero-kicker reveal-fade">
+                        <span class="editorial-chapter-no">CHAPTER 01</span>
+                        <span class="editorial-kicker-line"></span>
+                        <span class="font-serif-en">BESPOKE DOG KIMONO</span>
                     </div>
 
-                    <h1 class="font-serif-jp text-2xl sm:text-3xl md:text-[34px] text-navy font-light tracking-[0.18em] leading-snug">
-                        フルオーダー犬着物
+                    <p class="editorial-hero-lead reveal-text">一頭のために、布から誂える。</p>
+                    <h1 class="editorial-hero-title reveal-text">
+                        <span>フルオーダー</span>
+                        <span>犬着物</span>
                     </h1>
+                    <p class="editorial-hero-description reveal-fade">
+                        時を重ねた正絹と、職人の手仕事。<br class="hidden sm:block">
+                        その子だけの晴れ着を、白紙から仕立てます。
+                    </p>
 
-                    <div class="mt-3 flex items-center justify-center gap-2.5">
-                        <span class="h-px w-10 bg-[#A98A5B]/45"></span>
-                        <img src="assets/logo-turtle-gold.png" alt="" aria-hidden="true" class="h-8 md:h-9 w-auto opacity-90 object-contain" />
-                        <span class="h-px w-10 bg-[#A98A5B]/45"></span>
-                    </div>
+                    <a href="#material" class="editorial-hero-link reveal-fade">
+                        <span class="font-serif-en">ANTIQUE SILK COLLECTION</span>
+                        <span class="editorial-hero-link-jp">素材と出会う</span>
+                        <span class="editorial-hero-link-arrow" aria-hidden="true">↘</span>
+                    </a>
+                </div>
+
+                <div class="editorial-hero-side-note hidden lg:flex" aria-hidden="true">
+                    <span class="font-serif-en">ATELIER KATSURA</span>
+                    <span class="editorial-side-rule"></span>
+                    <span class="editorial-side-vertical">一針ずつ、時をまとう。</span>
                 </div>
             </div>
+
+            <div class="editorial-hero-bottom-rule" aria-hidden="true"></div>
+            <a href="#material" class="editorial-scroll-cue" aria-label="アンティーク正絹の章へスクロール">
+                <span class="font-serif-en">SCROLL TO DISCOVER</span>
+                <span class="editorial-scroll-line" aria-hidden="true"></span>
+            </a>
+
+            <!-- 素材APIの初回レスポンスを再利用。追加の素材一覧API呼び出しは行わない -->
+            <figure id="hero-silk-preview" class="editorial-hero-preview" aria-label="アンティーク正絹のイメージ">
+                <img id="hero-silk-image" alt="アンティーク正絹の織りと色の表情" decoding="async">
+                <figcaption>
+                    <span class="font-serif-en">A TEXTILE WITH HISTORY</span>
+                    <span>時を受け継ぐ、正絹の一片。</span>
+                </figcaption>
+            </figure>
         </section>
 
         <!-- ==========================================
-             01. アンティーク正絹（PC：左 sticky タイトル・2:5幅統一・境界線付き）
+             01. アンティーク正絹：非対称エディトリアル・ギャラリー
              ========================================== -->
-        <section id="material" class="relative pt-14 pb-24 md:pt-20 md:pb-36 px-4 sm:px-6 lg:px-10 bg-[#FBF9F5] noise-bg border-b border-black/5">
-            <!-- PC背景に控えめに佇む亀の透かし意匠 -->
-            <img src="assets/logo-turtle-currentcolor.svg" alt="" aria-hidden="true" class="hidden lg:block pointer-events-none select-none absolute bottom-12 left-10 w-36 opacity-[0.045]" />
+        <section id="material" class="editorial-material-section relative noise-bg border-b border-[#A98A5B]/20">
+            <img src="assets/logo-turtle-currentcolor.svg" alt="" aria-hidden="true" class="editorial-material-watermark" />
 
-            <div class="w-[92%] lg:w-[90%] max-w-[1800px] mx-auto">
-                <div class="sticky-main-divider divider-left grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
-
-                    <!-- 左列：PCでは左側にスティッキースタック（2:5統一） -->
-                    <div class="lg:col-span-2 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
-                        <span class="font-serif-en text-xs tracking-[0.35em] text-bordeaux font-semibold block uppercase mb-3">01 / ANTIQUE SILK</span>
-                        <h2 class="font-serif-jp text-3xl md:text-5xl tracking-[0.12em] leading-[1.4] text-navy font-light">
-                            アンティーク正絹
+            <div class="w-[92%] lg:w-[90%] max-w-[1800px] mx-auto relative z-10">
+                <div class="editorial-material-main">
+                <header class="editorial-material-heading grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-end">
+                    <div class="lg:col-span-7" data-reveal="left">
+                        <p class="editorial-section-kicker font-serif-en">01 / ANTIQUE SILK</p>
+                        <h2 class="editorial-material-title font-serif-jp">
+                            時を重ねた正絹を、<br><span>一頭のための衣へ。</span>
                         </h2>
-                        <div class="gold-rule gold-rule-left my-6"></div>
-                        <p class="font-serif-jp text-sm leading-relaxed text-stone-600 tracking-wider">
-                            アトリエ桂が用いるのは、新しい布ではありません。明治・大正・昭和初期の着物から解かれた、アンティークの正絹。紅花や茜で染められ、手織り機で織られた布には、百年の時間が静かな光を宿しています。
+                    </div>
+                    <div class="lg:col-span-4 lg:col-start-9 editorial-material-intro" data-reveal="right">
+                        <span class="editorial-intro-mark font-serif-en">THE BEAUTY OF TIME</span>
+                        <p class="font-serif-jp">
+                            アトリエ桂が用いるのは、新しい布ではありません。古い着物から受け継いだアンティークの正絹。天然染色や手織りの布が、百年の時間を静かな光として宿しています。
                         </p>
-                        <!-- PCのみ：見出し下に金亀のワンポイント -->
-                        <div class="hidden lg:flex items-center gap-3 mt-8 opacity-75">
-                            <img src="assets/logo-turtle-gold.png" alt="" aria-hidden="true" class="h-12 md:h-14 w-auto object-contain" />
-                            <span class="h-px w-12 bg-[#A98A5B]/45"></span>
+                    </div>
+                </header>
+
+                <div class="editorial-material-story">
+                    <figure class="editorial-story-image editorial-story-image-main" data-reveal="zoom">
+                        <img src="images/silk1.jpg" alt="明治・大正期のアンティーク正絹の織り模様" loading="lazy">
+                        <figcaption>
+                            <span class="font-serif-en">01 / TEXTURE</span>
+                            <span>布に残る、時の表情。</span>
+                        </figcaption>
+                        <div class="editorial-story-image-inset" data-reveal="right">
+                            <img src="images/silk2.jpg" alt="アンティーク正絹の反物の細部" loading="lazy">
+                            <span class="font-serif-en">DETAIL / SILK</span>
                         </div>
+                    </figure>
+
+                    <div class="editorial-story-copy">
+                        <article class="editorial-story-note" data-reveal="right">
+                            <span class="editorial-note-number font-serif-en">01</span>
+                            <h3 class="font-serif-jp">明治・大正の古布</h3>
+                            <p class="font-serif-jp">
+                                倉に眠っていた着物を一反ずつ解き、状態のよい部分を選び抜きます。紅花や茜、蘇芳による天然染色は、年月を経て角がとれ、奥行きのある色へと熟成しています。
+                            </p>
+                        </article>
+                        <article class="editorial-story-note editorial-story-note-offset" data-reveal="right">
+                            <span class="editorial-note-number font-serif-en">02</span>
+                            <h3 class="font-serif-jp">一期一会の反物選び</h3>
+                            <p class="font-serif-jp">
+                                収蔵する古布は一点もの。同じ柄行きは二度と手に入りません。愛犬の毛色や気質に寄り添う一反との出会いから、お誂えが始まります。
+                            </p>
+                        </article>
                     </div>
 
-                    <!-- モバイル用：sticky見出しブロックとメインブロック間の区切り線 -->
-                    <div class="lg:hidden sticky-main-divider-mobile" style="--divider-bg: #FBF9F5;" aria-hidden="true"></div>
-
-                    <!-- 右列（2:5統一） -->
-                    <div class="lg:col-span-5">
-
-                        <!-- 01. 明治・大正の古布 -->
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-16 md:mb-20">
-                            <div class="sm:col-span-6 sm:order-2" data-parallax="0.06">
-                                <div class="silk-media" data-reveal="right">
-                                    <img src="images/silk1.jpg" alt="【差し替え用：明治・大正期のアンティーク正絹の織り模様の写真（推奨比率 4:3）】">
-                                </div>
-                            </div>
-                            <div class="sm:col-span-6 sm:order-1 bg-white/95 border border-[#A98A5B]/30 p-6 md:p-8 shadow-[0_14px_34px_rgba(10,22,44,0.06)] rounded-sm" data-reveal="left">
-                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 01 —</p>
-                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
-                                    明治・大正の古布
-                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
-                                </h3>
-                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
-                                    倉に眠っていた着物の反物。紅花や茜、蘇芳による天然染色は、年月を経て角がとれ、化学染料には出せない深い緋色へと熟成しています。一反ずつ解き、状態のよい部分だけを選び抜きます。
-                                </p>
-                            </div>
+                    <div class="editorial-material-afterword" data-reveal="left">
+                        <div class="editorial-afterword-copy">
+                            <span class="font-serif-en">MADE TO BE TREASURED</span>
+                            <h3 class="font-serif-jp">受け継ぐかたちで、<br>お手元に。</h3>
+                            <p class="font-serif-jp">
+                                完成した一着は、和紙に包み、調湿性のある桐箱に収めてお届けします。箱を開くその瞬間まで、お誂えの記憶として。
+                            </p>
                         </div>
-
-                        <!-- 02. 一期一会の反物選び -->
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-16 md:mb-20">
-                            <div class="sm:col-span-6" data-parallax="0.06">
-                                <div class="silk-media" data-reveal="left">
-                                    <img src="images/silk2.jpg" alt="【差し替え用：アトリエに収蔵されたアンティーク正絹の反物の写真（推奨比率 4:3）】">
-                                </div>
-                            </div>
-                            <div class="sm:col-span-6 bg-white/95 border border-[#A98A5B]/30 p-6 md:p-8 shadow-[0_14px_34px_rgba(10,22,44,0.06)] rounded-sm" data-reveal="right">
-                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 02 —</p>
-                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
-                                    一期一会の反物選び
-                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
-                                </h3>
-                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
-                                    収蔵する古布は、すべて一点もの。同じ柄行きは二度と手に入りません。だからこそ、お誂えは反物との出会いから始まります。愛犬の毛色や気質に寄り添う、ただ一反を見つけてください。
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- 03. 受け継ぐかたちで、お手元に -->
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-10 items-center mb-14 md:mb-16">
-                            <div class="sm:col-span-6 sm:order-2" data-parallax="0.06">
-                                <div class="silk-media" data-reveal="right">
-                                    <img src="images/box.jpg" alt="【差し替え用：桐箱に収められて納品される正絹着物の写真（推奨比率 4:3）】">
-                                </div>
-                            </div>
-                            <div class="sm:col-span-6 sm:order-1 bg-white/95 border border-[#A98A5B]/30 p-6 md:p-8 shadow-[0_14px_34px_rgba(10,22,44,0.06)] rounded-sm" data-reveal="left">
-                                <p class="font-latin text-sm tracking-[0.4em] text-gold-deep mb-2.5 font-medium">— 03 —</p>
-                                <h3 class="font-serif-jp text-xl md:text-2xl text-navy font-semibold tracking-[0.1em] leading-relaxed mb-4">
-                                    受け継ぐかたちで、お手元に
-                                    <span class="block w-11 h-[1px] bg-bordeaux mt-3.5"></span>
-                                </h3>
-                                <p class="font-serif-jp text-sm md:text-[15px] text-navy/80 leading-[2.05] tracking-wider">
-                                    完成した一着は、和紙に包み、調湿性のある桐箱に収めてお届けします。受け継がれていくものにふさわしいしつらえで。箱を開くその瞬間までが、お誂えの記憶です。
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- 現在選択可能なアンティーク正絹（Cloudflare公開APIから取得） -->
-                        <div id="available-materials" class="mt-12 mb-10" aria-live="polite">
-                            <div class="border-y border-[#A98A5B]/35 py-5 mb-6">
-                                <p class="font-serif-en text-[10px] tracking-[0.35em] text-gold-deep uppercase mb-2">Available Collection</p>
-                                <h3 class="font-serif-jp text-xl md:text-2xl tracking-[0.12em] text-navy">現在お選びいただける反物</h3>
-                                <p class="font-serif-jp text-xs md:text-sm text-stone-600 leading-relaxed mt-3">掲載している反物は、現在ご提案可能な素材です。一点もののため、正式なご注文時に在庫状況をあらためて確認いたします。</p>
-                            </div>
-                            <div id="available-materials-list" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <p class="font-serif-jp text-sm text-stone-500">素材を読み込んでいます…</p>
-                            </div>
-                        </div>
-
-                        <!-- 4つの特徴チップ ＆ 素材選択に関する注釈 -->
-                        <div class="flex flex-wrap gap-3 justify-center lg:justify-start mb-6" data-reveal>
-                            <span class="chip-gold-light font-serif-jp">天然染色</span>
-                            <span class="chip-gold-light font-serif-jp">手織り</span>
-                            <span class="chip-gold-light font-serif-jp">手縫い仕立て</span>
-                            <span class="chip-gold-light font-serif-jp">一点ものの反物</span>
-                        </div>
-                        <p class="text-center lg:text-left font-serif-jp text-sm tracking-[0.16em] text-navy/70" data-reveal>
-                            ※ 素材のご希望は承りますが、選択時点での取り置き・確保は行っておりません。正式なご注文時に在庫状況を確認し、使用可能な素材をご案内します。
-                        </p>
-
+                       <figure class="editorial-afterword-image">
+                            <img src="images/box.jpg" alt="桐箱に収められて納品される正絹着物" loading="lazy">
+                            <figcaption class="font-serif-en">THE FINAL PRESENTATION</figcaption>
+                        </figure>
                     </div>
+                </div>
+                </div><!-- /.editorial-material-main -->
+
+                <!-- 現在選択可能な素材：Cloudflare公開APIの既存レスポンスを表示 -->
+                <div id="available-materials" class="editorial-available-materials" aria-live="polite">
+                    <header class="editorial-collection-heading" data-reveal="left">
+                        <div>
+                            <span class="font-serif-en">AVAILABLE COLLECTION / 01</span>
+                            <h3 class="font-serif-jp">現在お選びいただける反物</h3>
+                        </div>
+                        <p class="font-serif-jp">それぞれ異なる表情を持つ、アトリエ桂の収蔵布。写真や映像から、質感や色の重なりをご覧ください。</p>
+                    </header>
+
+                    <div id="available-materials-list" class="editorial-material-list">
+                        <p class="font-serif-jp text-sm text-stone-500">素材を読み込んでいます…</p>
+                    </div>
+
+                    <p class="editorial-material-caution font-serif-jp">
+                        素材のご希望は承りますが、選択時点での取り置き・確保は行っておりません。正式なご注文時に在庫状況を確認し、使用可能な素材をご案内します。
+                    </p>
                 </div>
             </div>
         </section>
-
 
         <!-- ==========================================
              02. 七つの特典（PC：右 sticky タイトル・2:5幅統一・境界線付き）
@@ -1288,7 +1881,7 @@
                 <div class="sticky-main-divider divider-right grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
 
                     <!-- PCでは右側に sticky 配置（lg:order-2、2:5統一）、モバイルでは先に表示（order-1） -->
-                    <div id="privileges-title-col" class="lg:col-span-2 order-1 lg:order-2 lg:sticky lg:top-28 text-center lg:text-right reveal-fade">
+                    <div id="privileges-title-col" class="editorial-sticky-title lg:col-span-2 order-1 lg:order-2 lg:sticky lg:top-28 text-center lg:text-right reveal-fade">
                         <span class="font-serif-en text-xs tracking-[0.35em] text-bordeaux font-semibold block uppercase mb-3">02 / SEVEN PRIVILEGES</span>
                         <h2 class="font-serif-jp text-3xl md:text-5xl tracking-[0.12em] leading-[1.4] text-navy font-light">
                             お誂えに宿る、<br class="hidden lg:inline">七つの特典
@@ -1315,8 +1908,6 @@
                                 <div class="priv-media aspect-[16/5] w-full">
                                     <img src="images/priv7.jpg" alt="【差し替え用：記念撮影のひとときの写真（推奨比率 4:3）】" loading="lazy">
                                     <span class="priv-veil"></span>
-                                    <span class="priv-num-3d absolute left-4 bottom-1 text-3xl md:text-4xl">VII</span>
-                                    <span class="font-serif-en absolute right-3 top-3 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[9px] tracking-[0.24em] px-2.5 py-0.5 uppercase" style="transform:translateZ(26px)">Portrait Session</span>
                                 </div>
                                 <div class="priv-body-3d px-4 py-3.5 lg:px-5 lg:py-4 flex-1 flex flex-col justify-center">
                                     <h3 class="priv-title-line font-serif-jp text-base md:text-lg font-semibold text-navy tracking-[0.12em]">
@@ -1336,13 +1927,6 @@
                         <!-- 2枚目：VI 生涯サイズ調整（5列・アイボリーレリーフ） -->
                         <div class="card-motion-shell bento-top-card sm:col-span-1 lg:col-span-5 flex">
                             <article class="priv-3d-card priv-relief-light w-full px-4 py-3.5 lg:px-5 lg:py-4 flex flex-col justify-between" data-tilt>
-                                <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#A98A5B]/30" style="transform:translateZ(24px)">
-                                    <span class="priv-num-3d text-3xl md:text-4xl">VI</span>
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-serif-jp text-[11px] font-semibold tracking-[0.1em] text-bordeaux bg-[#F6F2EB] border border-[#6B1D2F]/35 px-2.5 py-0.5 rounded-full">お直し無料</span>
-                                        <span class="font-serif-en text-[9px] tracking-[0.22em] text-gold-deep border border-[#A98A5B]/45 px-2 py-0.5 uppercase bg-[#F6F2EB]/90 font-semibold">Lifetime Care</span>
-                                    </div>
-                                </div>
                                 <div class="priv-body-3d mt-2.5">
                                     <h3 class="priv-title-line font-serif-jp text-base md:text-lg font-semibold text-navy tracking-[0.12em]">
                                         生涯サイズ調整
@@ -1361,15 +1945,6 @@
                         <!-- 3枚目：III 職人・桂の手縫い仕立て（5列・アイボリーレリーフ） -->
                         <div class="card-motion-shell bento-top-card sm:col-span-1 lg:col-span-5 flex">
                             <article class="priv-3d-card priv-relief-light w-full px-4 py-3.5 lg:px-5 lg:py-4 flex flex-col justify-between" data-tilt>
-                                <div class="flex items-center justify-between pb-2 border-b border-[#A98A5B]/30" style="transform:translateZ(24px)">
-                                    <span class="priv-num-3d text-3xl md:text-4xl">III</span>
-                                    <span class="font-serif-en text-[9px] tracking-[0.24em] text-gold-deep uppercase font-semibold">Hand-Sewn</span>
-                                </div>
-                                <div class="my-2 py-1.5 px-3 bg-[#F6F2EB]/90 border-l-2 border-bordeaux" style="transform:translateZ(28px)">
-                                    <p class="font-serif-jp text-xs text-navy/90 tracking-[0.06em] leading-snug">
-                                        「一頭一型、白紙から起こす型紙と一針ずつの手縫い。」
-                                    </p>
-                                </div>
                                 <div class="priv-body-3d">
                                     <h3 class="priv-title-line font-serif-jp text-base md:text-lg font-semibold text-navy tracking-[0.12em]">
                                         職人・桂の手縫い仕立て
@@ -1391,8 +1966,6 @@
                                 <div class="priv-media aspect-[16/5] w-full">
                                     <img src="images/priv4.jpg" alt="【差し替え用：本金のお名前刺繍のクローズアップ写真（推奨比率 4:3）】" loading="lazy">
                                     <span class="priv-veil"></span>
-                                    <span class="priv-num-3d absolute left-4 bottom-1 text-3xl md:text-4xl">IV</span>
-                                    <span class="font-serif-en absolute right-3 top-3 bg-[#0A162C]/80 backdrop-blur-sm border border-[#e6cf9c]/45 text-[#e6cf9c] text-[9px] tracking-[0.24em] px-2.5 py-0.5 uppercase" style="transform:translateZ(26px)">Gold Embroidery</span>
                                 </div>
                                 <div class="priv-body-3d px-4 py-3.5 lg:px-5 lg:py-4 flex-1 flex flex-col justify-center">
                                     <h3 class="priv-title-line font-serif-jp text-base md:text-lg font-semibold text-navy tracking-[0.12em]">
@@ -1415,7 +1988,6 @@
                                 <div class="priv-media aspect-[16/6] w-full">
                                     <img src="images/priv2.jpg" alt="【差し替え用：アンティーク正絹の反物選びの写真（推奨比率 4:3）】" loading="lazy">
                                     <span class="priv-veil"></span>
-                                    <span class="priv-num-3d absolute left-3.5 bottom-1 text-3xl md:text-4xl">II</span>
                                 </div>
                                 <div class="priv-body-3d px-4 py-3.5 flex-1 flex flex-col justify-between">
                                     <div>
@@ -1438,10 +2010,7 @@
                         <div class="card-motion-shell bento-bottom-card sm:col-span-1 lg:col-span-4 flex">
                             <article class="priv-3d-card priv-relief-light w-full px-4 py-3.5 flex flex-col justify-between" data-tilt>
                                 <div>
-                                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-[#A98A5B]/30" style="transform:translateZ(22px)">
-                                        <span class="priv-num-3d text-3xl md:text-4xl">I</span>
-                                        <span class="font-serif-en text-[9px] tracking-[0.22em] text-gold-deep uppercase font-semibold">Private Salon</span>
-                                    </div>
+                                    
                                     <div class="priv-body-3d">
                                         <h3 class="priv-title-line font-serif-jp text-base font-semibold text-navy tracking-[0.1em]">
                                             プライベートなご相談
@@ -1451,10 +2020,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <div class="mt-2.5 pt-2 border-t border-stone-200/70 flex items-center justify-between text-xs font-serif-jp text-gold-deep" style="transform:translateZ(16px)">
-                                    <span>完全予約制・一組貸切</span>
-                                    <span>✦</span>
-                                </div>
+                                
                                 <span class="priv-corner tl" aria-hidden="true"></span>
                                 <span class="priv-corner br" aria-hidden="true"></span>
                                 <span class="priv-specular" aria-hidden="true"></span>
@@ -1468,7 +2034,6 @@
                                 <div class="priv-media aspect-[16/6] w-full">
                                     <img src="images/priv5.jpg" alt="【差し替え用：専用桐箱でのお届けの写真（推奨比率 4:3）】" loading="lazy">
                                     <span class="priv-veil"></span>
-                                    <span class="priv-num-3d absolute left-3.5 bottom-1 text-3xl md:text-4xl">V</span>
                                 </div>
                                 <div class="priv-body-3d px-4 py-3.5 flex-1 flex flex-col justify-between">
                                     <div>
@@ -1493,14 +2058,14 @@
         </section>
 
         <!-- ==========================================
-             03. 流れ (Order Flow): PC：左 sticky タイトル（2:5幅統一・境界線付き）
+             03. 流れ (Order Flow)：制作工程のリズムに沿う左 sticky タイトル
              ========================================== -->
         <section id="flow" class="py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#FBF9F5] relative noise-bg">
             <div class="w-[92%] lg:w-[90%] max-w-[1800px] mx-auto">
                 <div class="sticky-main-divider divider-left grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
                     
                     <!-- 左列（PC：左 sticky スタック・2:5統一） -->
-                    <div class="lg:col-span-2 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
+                    <div class="editorial-sticky-title editorial-sticky-title-left lg:col-span-2 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
                         <span class="font-serif-en text-xs tracking-[0.35em] text-bordeaux font-semibold block uppercase mb-3">03 / HOW TO ORDER</span>
                         <h2 class="font-serif-jp text-3xl md:text-5xl tracking-[0.12em] leading-[1.4] text-navy font-light">
                             お誂えは、<br>4つの時間から。
@@ -1582,7 +2147,7 @@
         </section>
 
         <!-- ==========================================
-             04. 見積もり（シミュレーション）：PC：右 sticky タイトル（2:5幅統一・境界線付き）
+             04. 見積もり（シミュレーション）：右 sticky サマリーと入力フォーム
              ========================================== -->
         <section id="estimate" class="py-24 md:py-36 px-4 sm:px-6 lg:px-10 bg-[#ECEFF3] text-navy relative border-b border-stone-200/80">
             <div class="w-[92%] lg:w-[90%] max-w-[1800px] mx-auto relative z-10">
@@ -1590,7 +2155,7 @@
                 <div class="sticky-main-divider divider-right grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
 
                     <!-- 【PC：右側カラム（lg:order-2、2:5統一）、モバイルでは先に表示（order-1）】タイトル ＋ 値段 ＋ ✦案内 -->
-                    <aside class="lg:col-span-2 order-1 lg:order-2 lg:sticky lg:top-28 space-y-6 reveal-fade">
+                    <aside class="editorial-sticky-title lg:col-span-2 order-1 lg:order-2 lg:sticky lg:top-28 space-y-6 reveal-fade">
 
                         <!-- 1) タイトル＆リード文ブロック -->
                         <div class="text-center lg:text-right">
@@ -1624,7 +2189,7 @@
                                 <span>細かな採寸や色柄選びに迷ったら、まずはそのままお進みください</span>
                             </h3>
                             <p class="text-sm text-stone-600 leading-[1.95] tracking-wider">
-                                ご自身での採寸が難しい場合でも、送信後にLINEまたはメールにて<strong>「物差しと愛犬が一緒に写ったお写真」</strong>を1枚お送りいただくだけでお仕立て可能です。
+                                ご自身での採寸が難しい場合でも、送信後にLINEまたはメールにて「物差しと愛犬が一緒に写ったお写真」を1枚お送りいただくだけでお仕立て可能です。
                             </p>
                         </div>
 
@@ -1739,11 +2304,23 @@
                                     </label>
                                 </div>
 
+                                
+                                <!-- 写真採寸ガイド（「あとから写真で採寸する」選択時のみ表示） -->
+                                <div id="photo-sizing-guide" class="p-5 sm:p-6 bg-[#F9F7F2] border border-stone-200/90 rounded transition-all duration-300">
+                                    <p class="text-sm md:text-base text-navy/85 leading-[1.9] tracking-wider">
+                                        フォーム送信後、公式LINEまたはメールにて、愛犬と物差しや長さがわかるもの（iPhoneなど身近でサイズのわかる製品）が一緒に写ったお写真を1枚お送りください。そちらをもとに職人が丁寧にお調べいたします。
+                                    </p>
+                                </div>
+
                                 <!-- 手動採寸詳細エリア（「自分で採寸」選択時のみ展開） -->
                                 <div id="manual-sizing-fields" class="hidden space-y-5 p-6 bg-stone-50 border border-stone-200 rounded transition-all duration-300">
                                     <p class="text-sm text-stone-600 leading-relaxed">
                                         自己採寸を選んだ場合は、下記4項目すべてをご入力ください（cm）。多少のゆとりを持たせて仕立てますので、無理のない範囲で測っていただければ大丈夫です。
                                     </p>
+                                    <figure class="bg-white border border-stone-200/90 rounded p-3 sm:p-4">
+                                        <img src="images/sizing-guide.jpg" alt="採寸方法のご案内図（首周り・胴回り・背丈・首〜腰丈）" class="w-full h-auto rounded object-contain" loading="lazy">
+                                        <figcaption class="text-xs sm:text-sm text-stone-500 text-center mt-2 tracking-wider">※ ご自身のペースで、リラックスした状態の愛犬を測ってあげてください。</figcaption>
+                                    </figure>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                         <div class="space-y-2">
                                             <label for="measure-neck" class="block text-sm font-medium text-stone-700">首周り (cm)</label>
@@ -1783,7 +2360,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">職人におまかせ</span>
-                                        <span class="text-sm text-gold-dark mt-1 leading-snug">毛色・雰囲気に合わせ提案</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="紅系（あか）" data-short="紅系（あか）">
@@ -1793,7 +2369,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">紅系（あか）</span>
-                                        <span class="text-sm text-stone-500 mt-1 leading-snug">艶やかで晴れやかな深紅</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="漆黒系（くろ）" data-short="漆黒系（くろ）">
@@ -1803,7 +2378,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">漆黒系（くろ）</span>
-                                        <span class="text-sm text-stone-500 mt-1 leading-snug">格式と気品漂う黒留袖風</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="総絞り（本金箔）" data-short="総絞り（本金箔）">
@@ -1813,7 +2387,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">総絞り（本金箔）</span>
-                                        <span class="text-sm text-stone-500 mt-1 leading-snug">陰影と金箔が映える贅沢意匠</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="藍系（あい）" data-short="藍系（あい）">
@@ -1823,7 +2396,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">藍系（あい）</span>
-                                        <span class="text-sm text-stone-500 mt-1 leading-snug">凛とした知性を纏う深藍</span>
                                     </button>
 
                                     <button type="button" class="swatch-btn swatch-sample-card" data-value="白練（生成り）" data-short="白練（生成り）">
@@ -1833,7 +2405,6 @@
                                             <span class="swatch-sample-badge font-serif-en">SAMPLE</span>
                                         </div>
                                         <span class="font-serif-jp text-sm md:text-base font-semibold text-navy tracking-wider">白練（生成り）</span>
-                                        <span class="text-sm text-stone-500 mt-1 leading-snug">柔らかく上品な絹の素肌色</span>
                                     </button>
                                 </div>
                             </div>
@@ -1991,14 +2562,14 @@
         </section>
 
         <!-- ==========================================
-             05. Q&A（PC：左 sticky タイトル・2:5幅統一・境界線付き）
+             05. Q&A：控えめな見出しとアコーディオン
              ========================================== -->
         <section id="faq" class="py-24 lg:py-36 bg-premiumGray px-4 sm:px-6 lg:px-10">
             <div class="w-[92%] lg:w-[90%] max-w-[1800px] mx-auto">
-                <div class="sticky-main-divider divider-left grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-7 gap-0 lg:gap-14 items-start">
 
-                    <!-- 左列（PC：左スタック・2:5統一） -->
-                    <div class="lg:col-span-2 lg:sticky lg:top-28 text-center lg:text-left reveal-fade">
+                    <!-- Q&A見出しはスクロール中にsticky表示 -->
+                    <div class="lg:col-span-2 text-center lg:text-left reveal-fade faq-sticky-heading">
                         <span class="font-serif-en text-xs tracking-[0.35em] text-bordeaux font-semibold block uppercase mb-3">05 / Q&amp;A</span>
                         <h2 class="font-serif-jp text-3xl md:text-5xl tracking-[0.12em] leading-[1.4] text-navy font-light">
                             実務Q&amp;A
@@ -2038,17 +2609,10 @@
                             <div class="tempo-faq-a"><div class="tempo-faq-a-inner"><p>正絹はタンパク質でできた、お肌に近い繊維です。ただし皮膚疾患のある場合は、事前にかかりつけの獣医師さまへご相談ください。ご希望に応じて、肌に触れる部分に綿の裏地をお付けする仕様も可能です。</p></div></div>
                         </div>
                         <div class="tempo-faq-item">
-                            <button class="tempo-faq-q" type="button" aria-expanded="false"><span class="q-mark">Q.</span>支払い方法は何がありますか？<span class="tempo-faq-icon" aria-hidden="true"></span></button>
-                            <div class="tempo-faq-a"><div class="tempo-faq-a-inner"><p>銀行振込、またはクレジットカードをご利用いただけます。ご注文時に半額を内金として頂戴し、残額は納品前にお支払いいただく形です。</p></div></div>
-                        </div>
-                        <div class="tempo-faq-item">
-                            <button class="tempo-faq-q" type="button" aria-expanded="false"><span class="q-mark">Q.</span>海外からも注文できますか？<span class="tempo-faq-icon" aria-hidden="true"></span></button>
-                            <div class="tempo-faq-a"><div class="tempo-faq-a-inner"><p>はい、承っております。国際便にて世界中へ配送可能です（送料は別途お見積り）。ご相談はメール、またはビデオ通話にてご案内いたします。</p></div></div>
-                        </div>
-                        <div class="tempo-faq-item">
                             <button class="tempo-faq-q" type="button" aria-expanded="false"><span class="q-mark">Q.</span>注文後のキャンセル・変更はできますか？<span class="tempo-faq-icon" aria-hidden="true"></span></button>
                             <div class="tempo-faq-a"><div class="tempo-faq-a-inner"><p>反物の裁断開始前であれば、変更・キャンセルは無料です。裁断開始後の変更は承れない場合がございますので、ご不明な点は裁断前に、どうぞ遠慮なくおたずねください。</p></div></div>
                         </div>
+                        <a class="faq-other-link" href="#contact">その他の質問 →</a>
                     </div>
 
                 </div>
@@ -2129,7 +2693,7 @@
                         </span>
                         <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                           <label class="flex min-h-[48px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-[13px] font-normal tracking-[0.14em] text-navy transition-colors hover:border-gold-deep">
-                            <input type="radio" name="contactTool" value="LINE" class="h-4 w-4 accent-[#6b1d2f]" />
+                            <input type="radio" name="contactTool" value="LINE" checked class="h-4 w-4 accent-[#6b1d2f]" />
                             <span>LINE</span>
                           </label>
                           <label class="flex min-h-[48px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-[13px] font-normal tracking-[0.14em] text-navy transition-colors hover:border-gold-deep">
@@ -2141,7 +2705,7 @@
                       </div>
 
                       <!-- 連絡先入力欄 -->
-                      <div>
+                      <div id="contact-address-wrap" class="contact-address-wrap">
                         <label for="contact-address" class="font-serif-jp flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-navy">
                           ご連絡先（LINE表示名 または メールアドレス）<span class="text-bordeaux">＊</span>
                         </label>
@@ -2215,6 +2779,7 @@
                 </p>
                 <div class="flex flex-wrap gap-4 justify-center reveal-fade">
                     <a href="https://line.me/R/ti/p/@031qggrt" target="_blank" rel="noopener noreferrer" class="tempo-btn tempo-btn-line font-serif-jp font-medium">公式LINEで相談する</a>
+                    <a href="https://www.instagram.com/atelier_katsura/" target="_blank" rel="noopener noreferrer" class="tempo-btn tempo-btn-ghost font-serif-jp font-medium">Instagramを見る</a>
                     <a href="#estimate" class="tempo-btn tempo-btn-gold font-serif-jp font-medium">お見積りシミュレーション</a>
                     <a href="index.html" class="tempo-btn tempo-btn-ghost font-serif-jp font-medium">ホームへ戻る</a>
                 </div>
@@ -2228,7 +2793,6 @@
         <img src="assets/logo-turtle-white.svg" alt="アトリエ桂 亀ロゴ" class="h-20 w-auto opacity-95 md:h-24 object-contain" />
 
         <div class="mt-7 flex items-end justify-center gap-3 md:gap-4">
-          <img src="assets/logo-turtle-white.svg" alt="" aria-hidden="true" class="h-10 md:h-12 w-auto opacity-90 object-contain" />
           <span class="inline-flex items-end gap-1.5 select-none whitespace-nowrap">
             <span class="font-serif-en text-base md:text-lg tracking-[0.2em] leading-none pb-0.5 text-white/90">Atelier</span>
             <svg viewBox="0 0 426 341" class="inline-block h-10 md:h-12 w-auto text-gold" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -2480,15 +3044,24 @@
       document.addEventListener('DOMContentLoaded', () => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 1. 開幕ローダー
+        // 1. 開幕ローダー：ページのload完了に連動。短い最低表示時間と安全タイムアウトを設定。
         const loader = document.getElementById('loader');
         if (loader) {
-          window.setTimeout(() => {
-            loader.classList.add('pointer-events-none', 'opacity-0');
-          }, 1400);
-          window.setTimeout(() => {
-            loader.remove();
-          }, 2600);
+          const loaderStartedAt = performance.now();
+          let loaderDismissed = false;
+          const dismissLoader = () => {
+            if (loaderDismissed) return;
+            loaderDismissed = true;
+            const minimumDisplay = 620;
+            const elapsed = performance.now() - loaderStartedAt;
+            window.setTimeout(() => {
+              loader.classList.add('is-hidden');
+              window.setTimeout(() => loader.remove(), 760);
+            }, Math.max(0, minimumDisplay - elapsed));
+          };
+          if (document.readyState === 'complete') dismissLoader();
+          else window.addEventListener('load', dismissLoader, { once: true });
+          window.setTimeout(dismissLoader, 2400);
         }
 
         // 2. スクロール出現判定（[data-reveal] + .reveal-fade / .reveal-text）
@@ -2574,145 +3147,33 @@
         closeBtn?.addEventListener('click', () => toggleMobileMenu(false));
         mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
 
-        // 4. 七つの特典 Bento UI
-        const topCards = Array.from(document.querySelectorAll('.bento-top-card'));
-        const bottomCards = Array.from(document.querySelectorAll('.bento-bottom-card'));
+        // 4. 七つの特典：雑誌の見開きのような静かなスクロール出現
         const allPrivCards = Array.from(document.querySelectorAll('#bento-privileges-grid .card-motion-shell'));
-        const titleCol = document.getElementById('privileges-title-col');
-
         if (!reducedMotion && typeof gsap !== 'undefined') {
-          if (typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-          }
-
-          if (typeof gsap.matchMedia === 'function') {
-            const mm = gsap.matchMedia();
-
-            mm.add('(min-width: 1024px)', () => {
-              const fallConfigs = [
-                { y: -56, x: -12, rx: 12, ry: -7, rz: -2.0 },
-                { y: -62, x: 12,  rx: 14, ry: 7,  rz: 2.0 },
-                { y: -56, x: -10, rx: 12, ry: -6, rz: -1.8 },
-                { y: -62, x: 10,  rx: 14, ry: 6,  rz: 1.8 }
-              ];
-
-              topCards.forEach((shell, idx) => {
-                const cfg = fallConfigs[idx % fallConfigs.length];
-                const colOffset = (idx % 2) * 35;
-                gsap.fromTo(shell,
-                  {
-                    opacity: 0,
-                    y: cfg.y,
-                    x: cfg.x,
-                    rotationX: cfg.rx,
-                    rotationY: cfg.ry,
-                    rotationZ: cfg.rz,
-                    scale: 0.95,
-                    transformPerspective: 1500,
-                    transformOrigin: '50% 25%'
-                  },
-                  {
-                    scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
-                      trigger: shell,
-                      start: () => `top+=${colOffset} 84%`,
-                      end: () => `top+=${colOffset + 160} 46%`,
-                      scrub: 0.9
-                    } : undefined,
-                    opacity: 1,
-                    y: 0,
-                    x: 0,
-                    rotationX: 0,
-                    rotationY: 0,
-                    rotationZ: 0,
-                    scale: 1,
-                    ease: 'power2.out'
-                  }
-                );
-              });
-
-              if (bottomCards.length > 0 && titleCol && typeof ScrollTrigger !== 'undefined') {
-                const calcTitleOriginOffset = (shell, idx) => {
-                  const titleRect = titleCol.getBoundingClientRect();
-                  const cardRect = shell.getBoundingClientRect();
-                  const targetCenterX = titleRect.left + titleRect.width * 0.5 + (idx - 1) * 14;
-                  const targetTopY = titleRect.bottom + 14 + idx * 12;
-                  const currentCenterX = cardRect.left + cardRect.width * 0.5;
-                  const currentTopY = cardRect.top;
-                  return {
-                    dx: targetCenterX - currentCenterX,
-                    dy: targetTopY - currentTopY
-                  };
-                };
-
-                bottomCards.forEach((shell, idx) => {
-                  gsap.fromTo(shell,
-                    {
-                      x: () => calcTitleOriginOffset(shell, idx).dx,
-                      y: () => calcTitleOriginOffset(shell, idx).dy,
-                      scale: 0.88,
-                      rotationZ: (idx - 1) * 2.8,
-                      rotationY: -10,
-                      opacity: 0.25,
-                      transformPerspective: 1500,
-                      zIndex: 20 - idx
-                    },
-                    {
-                      scrollTrigger: {
-                        trigger: '#bento-privileges-grid',
-                        start: '42% 84%',
-                        end: 'bottom 56%',
-                        scrub: 1.0,
-                        invalidateOnRefresh: true
-                      },
-                      x: 0,
-                      y: 0,
-                      scale: 1,
-                      rotationZ: 0,
-                      rotationY: 0,
-                      opacity: 1,
-                      zIndex: 1,
-                      ease: 'power2.out'
-                    }
-                  );
-                });
+          if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+          allPrivCards.forEach((shell, index) => {
+            gsap.fromTo(shell,
+              { opacity: 0, y: 26 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.85,
+                delay: (index % 3) * 0.07,
+                ease: 'power2.out',
+                scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
+                  trigger: shell,
+                  start: 'top 88%',
+                  once: true
+                } : undefined
               }
-            });
-
-            mm.add('(max-width: 1023px)', () => {
-              allPrivCards.forEach((shell) => {
-                gsap.fromTo(shell,
-                  {
-                    opacity: 0,
-                    y: 22,
-                    x: 0,
-                    scale: 0.985,
-                    rotationX: 0,
-                    rotationY: 0,
-                    rotationZ: 0
-                  },
-                  {
-                    opacity: 1,
-                    y: 0,
-                    x: 0,
-                    scale: 1,
-                    duration: 0.75,
-                    ease: 'power2.out',
-                    scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
-                      trigger: shell,
-                      start: 'top 88%',
-                      once: true
-                    } : undefined
-                  }
-                );
-              });
-            });
-          }
+            );
+          });
         }
 
         // 5. 全カード共通：ポインター追従の3Dチルト
         if (!reducedMotion && window.matchMedia('(pointer:fine)').matches) {
           const allCards = Array.from(document.querySelectorAll(
-            '.priv-3d-card, .flow-step-3d, .swatch-sample-card'
+            '.flow-step-3d, .swatch-sample-card'
           ));
 
           const cardStates = allCards.map((card) => {
@@ -3017,38 +3478,68 @@
                 const escapeMaterialText = value => String(value ?? '').replace(/[&<>"']/g, char => ({
                     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
                 }[char]));
+                const imageUrlFor = image => image && image.id
+                    ? `https://api.atelier-katsura.com/material-images/${encodeURIComponent(image.id)}`
+                    : '';
+
+                // ファーストビュー写真は固定画像。素材APIからは変更しない。
+
                 if (!materials.length) {
-                    list.innerHTML = '<p class=\"font-serif-jp text-sm text-stone-500\">現在掲載中の素材はありません。素材についてはお問い合わせください。</p>';
+                    list.innerHTML = '<p class="editorial-material-empty">現在掲載中の素材はありません。素材についてはお問い合わせください。</p>';
                     return;
                 }
-                list.innerHTML = materials.map((material, index) => {
-                    const images = Array.isArray(material.images) ? material.images : [];
+
+                // ランダムに上限10種類をピックアップ
+                const validMaterials = materials.filter(m => Array.isArray(m.images) && m.images.some(img => img && img.id));
+                for (let i = validMaterials.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [validMaterials[i], validMaterials[j]] = [validMaterials[j], validMaterials[i]];
+                }
+                const pickedMaterials = validMaterials.slice(0, 10);
+
+                const entries = pickedMaterials.map((material, index) => {
+                    const images = Array.isArray(material.images) ? material.images.filter(image => image && image.id) : [];
                     const cover = images.find(image => Number(image.is_cover) === 1) || images[0];
                     if (!cover) return '';
-                    const imageUrl = `https://api.atelier-katsura.com/material-images/${encodeURIComponent(cover.id)}`;
-                    const alt = cover.alt_text || material.name || 'アンティーク正絹';
-                    const extraImages = images.filter(image => image.id !== cover.id).slice(0, 3);
-                    return `
-                        <article class=\"bg-white/80 border border-[#A98A5B]/30 p-3 shadow-[0_10px_28px_rgba(10,22,44,0.05)]\">
-                            <div class=\"grid grid-cols-5 gap-2 items-stretch\">
-                                <div class=\"col-span-4 overflow-hidden bg-[#F3EEE5]\">
-                                    <img src=\"${imageUrl}\" alt=\"${escapeMaterialText(alt)}\" loading=\"lazy\" class=\"w-full aspect-[5/4] object-cover\">
-                                </div>
-                                <div class=\"col-span-1 flex flex-col gap-2\">
-                                    ${extraImages.map(image => `
-                                        <img src=\"https://api.atelier-katsura.com${image.url}\" alt=\"\" loading=\"lazy\" class=\"w-full flex-1 min-h-0 aspect-square object-cover\">
-                                    `).join('')}
-                                </div>
-                            </div>
-                            <div class=\"flex items-center justify-between gap-3 pt-3\">
-                                <h4 class=\"font-serif-jp text-sm md:text-base tracking-[0.08em] text-navy\">${escapeMaterialText(material.name || 'アンティーク正絹')}</h4>
-                                <span class=\"shrink-0 text-[10px] tracking-[0.12em] text-bordeaux border border-[#A98A5B]/50 px-2 py-1\">選択可能</span>
-                            </div>
-                        </article>`;
-                }).join('') || '<p class=\"font-serif-jp text-sm text-stone-500\">現在掲載中の素材はありません。</p>';
+                    const subs = images.filter(image => image.id !== cover.id);
+                    const thumb = subs[1] || subs[0] || cover; // 非中央時はサブ写真2を表示
+                    const sequence = [cover, ...subs.filter(image => image.id !== thumb.id), thumb];
+                    const name = escapeMaterialText(material.name || 'アンティーク正絹');
+                    const data = sequence.map(image => ({
+                        url: imageUrlFor(image),
+                        alt: escapeMaterialText(image.alt_text || name),
+                        isGif: String(image.content_type || '').toLowerCase() === 'image/gif' || /\.gif(?:$|\?)/i.test(image.file_name || '')
+                    }));
+                    return `<article class="fabric-carousel-item" data-fabric-item data-index="${index}" data-sequence='${JSON.stringify(data).replace(/'/g, '&#39;')}' data-thumb="${imageUrlFor(thumb)}" data-thumb-alt="${escapeMaterialText(thumb.alt_text || name)}">
+                        <div class="fabric-carousel-media">
+                            <img class="fabric-slide-img is-active-slide" src="${imageUrlFor(thumb)}" data-src="${imageUrlFor(thumb)}" alt="${escapeMaterialText(thumb.alt_text || name)}" loading="eager" decoding="async" draggable="false">
+                            <img class="fabric-slide-img" alt="" loading="lazy" decoding="async" draggable="false" aria-hidden="true">
+                        </div>
+                        <div class="fabric-carousel-meta"><h4>${name}</h4></div>
+                    </article>`;
+                }).filter(Boolean);
+                list.innerHTML = entries.length
+                    ? `<div class="fabric-slot-collection"><div class="fabric-carousel" role="region" aria-label="反物サンプル一覧" tabindex="0"><div class="fabric-carousel-track">${entries.join('')}</div></div><p class="fabric-carousel-caption">ドラッグまたはスワイプで左右に移動できます</p></div>`
+                    : '<p class="editorial-material-empty">現在掲載中の素材はありません。素材についてはお問い合わせください。</p>';
+                initFabricCarousels(list);
+
+                // 後から追加された素材展示にも既存のスクロール出現演出を適用。
+                if ('IntersectionObserver' in window) {
+                    const materialRevealObserver = new IntersectionObserver((observations, observer) => {
+                        observations.forEach(observation => {
+                            if (observation.isIntersecting) {
+                                observation.target.classList.add('revealed');
+                                observer.unobserve(observation.target);
+                            }
+                        });
+                    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+                    list.querySelectorAll('[data-reveal]').forEach(element => materialRevealObserver.observe(element));
+                } else {
+                    list.querySelectorAll('[data-reveal]').forEach(element => element.classList.add('revealed'));
+                }
             } catch (error) {
                 console.error('アンティーク正絹の取得に失敗:', error);
-                list.innerHTML = '<p class=\"font-serif-jp text-sm text-stone-500\">素材情報を読み込めませんでした。素材についてはお問い合わせください。</p>';
+                list.innerHTML = '<p class="editorial-material-empty">素材情報を読み込めませんでした。素材についてはお問い合わせください。</p>';
             }
         }
         loadAvailableMaterials();
@@ -3095,9 +3586,11 @@
             'measure-neck-to-hip'
         ].map(id => document.getElementById(id)).filter(Boolean);
 
+        const photoSizingGuide = document.getElementById('photo-sizing-guide');
         function updateManualSizingFields() {
             const isManual = document.querySelector('input[name="sizing_method"]:checked')?.value === 'manual';
             manualSizingFields.classList.toggle('hidden', !isManual);
+            if (photoSizingGuide) photoSizingGuide.classList.toggle('hidden', isManual);
             manualMeasurementInputs.forEach(input => {
                 input.required = isManual;
             });
@@ -3394,5 +3887,986 @@
         });
     });
     </script>
+
+<style id="editorial-refinement-v2">
+/* 本文の可読性：フッターの法定表記などを除き、本文文字を16px未満にしない */
+main p, main li, main label, main input, main select, main textarea,
+main button, main .tempo-faq-q, main .tempo-faq-a, main figcaption,
+main .editorial-note-number, main .material-exhibit-copy, main .fabric-slot-card {
+  font-size: max(16px, 1em);
+}
+main p { line-height: 1.95; }
+main input, main select, main textarea { font-size: 16px !important; }
+@media (max-width: 767px) {
+  body { overflow-x: clip; }
+  #site-header { width: 100%; max-width: 100vw; left: 0; right: 0; }
+  #site-header nav, #site-header .header-inner { min-width: 0; max-width: 100%; }
+  #site-header a, #site-header button { white-space: nowrap; }
+  main .w-\[92\%\], main .w-\[9\%\] { width: 100%; }
+  main section { overflow-x: clip; }
+  main h1 { font-size: clamp(2rem, 8vw, 3.2rem); }
+}
+/* ファーストビューは固定写真。透かしは「絹」。 */
+.hero-watermark, .hero-kanji, .chapter-watermark { content: "絹"; }
+/* ANTIQUE SILK：画像を抑え、文章を独立した読みやすいレイヤーに */
+.editorial-story { align-items: start; }
+.editorial-story-visual, .editorial-story figure { max-width: min(54vw, 650px); }
+.editorial-story-copy { position: relative; z-index: 5; width: min(44%, 520px); margin-left: auto; margin-top: -4rem; padding: clamp(1.25rem,3vw,2.5rem); background: rgba(251,249,245,.97); box-shadow: 0 18px 50px rgba(10,22,44,.08); }
+.editorial-story-image-inset { max-width: 38%; }
+@media(max-width:767px) {
+ .editorial-story { display:flex !important; flex-direction:column; gap:1.5rem; }
+ .editorial-story-visual, .editorial-story figure { width:100%; max-width:100%; }
+ .editorial-story-copy { width:94%; margin:-2rem auto 0; }
+}
+/* 反物カルーセル：小さめのカードを横並びにして中央吸着 */
+.fabric-slot-collection { display:grid; gap:2.5rem; }
+.fabric-slot-card { padding:1.25rem 0 1.5rem; border-top:1px solid rgba(169,138,91,.35); }
+.fabric-slot-heading { display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; color:#0A162C; }
+.fabric-slot-heading span,.fabric-slot-heading small { color:#A98A5B; letter-spacing:.18em; font:12px 'Cinzel',serif; }
+.fabric-slot-heading h4 { font:500 clamp(1.1rem,2vw,1.45rem) 'Noto Serif JP',serif; }
+.fabric-carousel { overflow:hidden; width:100%; cursor:grab; touch-action:pan-y; user-select:none; padding:1.2rem 0 1.6rem; }
+.fabric-carousel.is-dragging { cursor:grabbing; }
+.fabric-carousel-track { display:flex; align-items:center; gap:clamp(12px,2vw,26px); width:max-content; padding:0 calc(50% - clamp(110px,17vw,190px)); }
+.fabric-carousel-item { flex:0 0 clamp(220px,34vw,380px); height:clamp(170px,25vw,260px); display:grid; place-items:center; opacity:.48; transform:scale(.78); filter:saturate(.75); transition:opacity .35s,transform .35s,filter .35s; }
+.fabric-carousel-item img { width:100%; height:100%; object-fit:contain; background:#f2eee7; pointer-events:none; }
+.fabric-carousel-item.is-active { opacity:1; transform:scale(1); filter:none; }
+.fabric-carousel-caption { text-align:center; color:#8b806f; font:12px 'Noto Serif JP',serif; letter-spacing:.12em; }
+@media(max-width:767px) {
+ .fabric-carousel-track { padding:0 calc(50% - 125px); gap:12px; }
+ .fabric-carousel-item { flex-basis:250px; height:190px; }
+}
+/* Bento：4列×3行、明確なグリッドで余白を統一 */
+#privileges .bento-stage { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(190px,auto)); gap:16px; perspective:none; }
+#privileges .card-motion-shell { min-width:0; min-height:0; }
+#privileges .card-motion-shell:nth-child(1) { grid-column:1 / span 2; grid-row:1 / span 2; }
+#privileges .card-motion-shell:nth-child(2) { grid-column:3; grid-row:1; }
+#privileges .card-motion-shell:nth-child(3) { grid-column:4; grid-row:1; }
+#privileges .card-motion-shell:nth-child(4) { grid-column:3 / span 2; grid-row:2; }
+#privileges .card-motion-shell:nth-child(5) { grid-column:1; grid-row:3; }
+#privileges .card-motion-shell:nth-child(6) { grid-column:2 / span 2; grid-row:3; }
+#privileges .card-motion-shell:nth-child(7) { grid-column:4; grid-row:3; }
+#privileges .priv-3d-card { height:100%; border-radius:3px; transform:none !important; }
+#privileges .priv-3d-card img { object-fit:cover; }
+@media(max-width:767px) {
+ #privileges .bento-stage { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:minmax(190px,auto); gap:10px; }
+ #privileges .card-motion-shell:nth-child(n) { grid-column:auto; grid-row:auto; }
+ #privileges .card-motion-shell:nth-child(1),#privileges .card-motion-shell:nth-child(4),#privileges .card-motion-shell:nth-child(6) { grid-column:span 2; }
+}
+/* Q&A sticky見出し */
+@media(min-width:1024px) { .faq-sticky-heading { position:sticky; top:110px; align-self:start; } }
+.faq-other-link { display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem; padding:1.15rem 1.25rem; border:1px solid rgba(169,138,91,.45); color:#0A162C; font:500 16px 'Noto Serif JP',serif; letter-spacing:.12em; text-decoration:none; }
+.contact-address-wrap { display:none; }
+.contact-address-wrap.is-visible { display:block; }
+#finalCta .tempo-btn { min-height:52px; }
+/* スクロール方向に応じてヘッダーを格納 */
+#site-header { transition:transform .32s ease,background-color .3s ease; }
+#site-header.header-hidden { transform:translateY(-110%); }
+@media(prefers-reduced-motion:reduce) { .fabric-carousel-item { transition:none; } }
+</style>
+<script id="editorial-refinement-behavior">
+function initFabricCarousels(root) {
+  root.querySelectorAll('.fabric-carousel').forEach(viewport => {
+    const track = viewport.querySelector('.fabric-carousel-track');
+    const origItems = [...viewport.querySelectorAll('[data-fabric-item]')];
+    if (!track || origItems.length < 1) return;
+
+    const origCount = origItems.length;
+    const shouldLoop = origCount > 1;
+
+    // 無限ループ用クローン（前後に1セットずつ複製）
+    if (shouldLoop) {
+      const beforeFrag = document.createDocumentFragment();
+      const afterFrag = document.createDocumentFragment();
+      origItems.forEach(item => {
+        const c1 = item.cloneNode(true);
+        c1.dataset.isClone = '1';
+        beforeFrag.appendChild(c1);
+        const c2 = item.cloneNode(true);
+        c2.dataset.isClone = '1';
+        afterFrag.appendChild(c2);
+      });
+      track.insertBefore(beforeFrag, track.firstChild);
+      track.appendChild(afterFrag);
+    }
+
+    const items = [...viewport.querySelectorAll('[data-fabric-item]')];
+    let active = -1;
+    let dragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let velocity = 0;
+    let momentumRaf = null;
+    let slideshowTimer = null;
+    let isInView = false;
+
+    const lazyLoadImg = (img) => {
+      if (!img) return;
+      if (img.dataset.src && !img.getAttribute('src')) {
+        img.src = img.dataset.src;
+      }
+    };
+
+    const loadNearbyImages = (centerIdx) => {
+      // サムネイルはあらかじめ全件読み込み済み。ここでは念のため未ロード分も即時読み込み
+      items.forEach(it => lazyLoadImg(it.querySelector('.fabric-slide-img')));
+    };
+
+    const stopShow = () => {
+      if (slideshowTimer) {
+        clearTimeout(slideshowTimer);
+        slideshowTimer = null;
+      }
+    };
+
+    const stopMomentum = () => {
+      if (momentumRaf) {
+        cancelAnimationFrame(momentumRaf);
+        momentumRaf = null;
+      }
+    };
+
+    const crossfadeTo = (item, url, alt) => {
+      const imgs = item.querySelectorAll('.fabric-slide-img');
+      if (imgs.length < 2) return;
+      const currentImg = item.querySelector('.fabric-slide-img.is-active-slide') || imgs[0];
+      const nextImg = currentImg === imgs[0] ? imgs[1] : imgs[0];
+      if (currentImg.getAttribute('src') === url && currentImg.classList.contains('is-active-slide')) return;
+
+      const applySwap = () => {
+        nextImg.alt = alt || '';
+        nextImg.classList.add('is-active-slide');
+        nextImg.setAttribute('aria-hidden', 'false');
+        currentImg.classList.remove('is-active-slide');
+        currentImg.setAttribute('aria-hidden', 'true');
+      };
+
+      if (nextImg.getAttribute('src') === url && nextImg.complete) {
+        applySwap();
+      } else {
+        const temp = new Image();
+        temp.onload = () => {
+          nextImg.src = url;
+          applySwap();
+        };
+        temp.src = url;
+      }
+    };
+
+    const startShow = (item) => {
+      stopShow();
+      if (!isInView) return;
+      const seq = JSON.parse(item.dataset.sequence || '[]');
+      if (seq.length === 0) return;
+      const mediaEl = item.querySelector('.fabric-carousel-media');
+      if (mediaEl) mediaEl.classList.remove('is-dimming');
+
+      let frame = 0;
+      crossfadeTo(item, seq[0].url, seq[0].alt);
+      if (seq.length < 2) return;
+
+      const fadeDuration = 600;
+      const blackHold = 1000;
+
+      const transitionViaBlack = (nextFrame, afterCallback) => {
+        if (mediaEl) mediaEl.classList.add('is-dimming');
+        slideshowTimer = setTimeout(() => {
+          frame = nextFrame;
+          crossfadeTo(item, seq[frame].url, seq[frame].alt);
+          if (mediaEl) mediaEl.classList.remove('is-dimming');
+          afterCallback();
+        }, fadeDuration + blackHold);
+      };
+
+      const scheduleNext = () => {
+        if (frame === 0) {
+          // メイン画像7秒表示 → 真っ暗にフェードアウト → 真っ暗1秒 → サブ写真へ
+          slideshowTimer = setTimeout(() => {
+            transitionViaBlack(1, scheduleNext);
+          }, 7000);
+        } else if (frame < seq.length - 1) {
+          // サブ写真（4秒間隔）→ 次のサブ写真またはサムネイルへ
+          slideshowTimer = setTimeout(() => {
+            frame += 1;
+            crossfadeTo(item, seq[frame].url, seq[frame].alt);
+            scheduleNext();
+          }, 4000);
+        } else {
+          // サムネイル4秒表示 → 真っ暗にフェードアウト → 真っ暗1秒 → メイン写真へループ
+          slideshowTimer = setTimeout(() => {
+            transitionViaBlack(0, scheduleNext);
+          }, 4000);
+        }
+      };
+      scheduleNext();
+    };
+
+    const getSetWidth = () => {
+      if (!shouldLoop) return 0;
+      const firstOrig = items[origCount];
+      const firstAfter = items[origCount * 2];
+      return firstAfter.offsetLeft - firstOrig.offsetLeft;
+    };
+
+    const normalizeScrollLoop = () => {
+      if (!shouldLoop) return;
+      const setWidth = getSetWidth();
+      if (setWidth <= 0) return;
+      const firstOrigCenter = items[origCount].offsetLeft + items[origCount].offsetWidth / 2;
+      const firstAfterCenter = items[origCount * 2].offsetLeft + items[origCount * 2].offsetWidth / 2;
+      const currentCenter = viewport.scrollLeft + viewport.clientWidth / 2;
+
+      if (currentCenter < firstOrigCenter - setWidth * 0.1) {
+        viewport.scrollLeft += setWidth;
+        startScroll += setWidth;
+        if (active >= 0) active += origCount;
+      } else if (currentCenter >= firstAfterCenter - setWidth * 0.1) {
+        viewport.scrollLeft -= setWidth;
+        startScroll -= setWidth;
+        if (active >= 0) active -= origCount;
+      }
+    };
+
+    const setActive = (idx, smooth = true) => {
+      let next = Math.max(0, Math.min(items.length - 1, idx));
+      if (active !== next) {
+        stopShow();
+        if (active >= 0 && items[active]) {
+          const old = items[active];
+          const oldMedia = old.querySelector('.fabric-carousel-media');
+          if (oldMedia) oldMedia.classList.remove('is-dimming');
+          crossfadeTo(old, old.dataset.thumb, old.dataset.thumbAlt || '');
+        }
+        active = next;
+        items.forEach((el, i) => el.classList.toggle('is-active', i === active));
+        loadNearbyImages(active);
+        startShow(items[active]);
+      }
+      const item = items[active];
+      const target = item.offsetLeft + item.offsetWidth / 2 - viewport.clientWidth / 2;
+      viewport.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
+
+      if (shouldLoop && (active < origCount || active >= origCount * 2)) {
+        setTimeout(() => {
+          normalizeScrollLoop();
+          items.forEach((el, i) => el.classList.toggle('is-active', i === active));
+        }, smooth ? 420 : 0);
+      }
+    };
+
+    const nearest = () => {
+      const center = viewport.scrollLeft + viewport.clientWidth / 2;
+      let best = 0;
+      let dist = Infinity;
+      items.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center);
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      });
+      setActive(best, true);
+    };
+
+    // 慣性スクロール付きのドラッグ操作
+    viewport.addEventListener('pointerdown', e => {
+      dragging = true;
+      stopMomentum();
+      stopShow();
+      startX = e.clientX;
+      lastX = e.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+      startScroll = viewport.scrollLeft;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTime);
+      const dx = e.clientX - lastX;
+      velocity = -dx / dt; // px/ms
+      lastX = e.clientX;
+      lastTime = now;
+      viewport.scrollLeft = startScroll - (e.clientX - startX);
+      normalizeScrollLoop();
+    });
+
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('is-dragging');
+
+      // 慣性アニメーション
+      let v = velocity * 16; // px per frame (~60fps)
+      const friction = 0.92;
+      const step = () => {
+        if (Math.abs(v) < 0.6) {
+          stopMomentum();
+          nearest();
+          return;
+        }
+        viewport.scrollLeft += v;
+        normalizeScrollLoop();
+        v *= friction;
+        momentumRaf = requestAnimationFrame(step);
+      };
+      if (Math.abs(v) > 1.2) {
+        momentumRaf = requestAnimationFrame(step);
+      } else {
+        nearest();
+      }
+    };
+
+    const updateCardFalloff = () => {
+      const center = viewport.scrollLeft + viewport.clientWidth / 2;
+      const step = Math.max(1, (items[0]?.offsetWidth || 300) + 12);
+      items.forEach(el => {
+        const ec = el.offsetLeft + el.offsetWidth / 2;
+        const dist = Math.abs(ec - center) / step;
+        const clamped = Math.min(dist, 2.5);
+        const scale = Math.max(0.64, 1.06 - clamped * 0.16);
+        const opacity = Math.max(0.28, 1 - clamped * 0.28);
+        el.style.transform = `scale(${scale.toFixed(3)})`;
+        el.style.opacity = `${opacity.toFixed(3)}`;
+      });
+    };
+    viewport.addEventListener('scroll', updateCardFalloff, { passive: true });
+    window.addEventListener('resize', updateCardFalloff, { passive: true });
+    requestAnimationFrame(updateCardFalloff);
+
+    viewport.addEventListener('pointerup', release);
+    viewport.addEventListener('pointercancel', release);
+    viewport.addEventListener('lostpointercapture', release);
+    viewport.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActive(active + 1);
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActive(active - 1);
+      }
+    });
+
+    // 画面に映ったタイミングで画像を読み込み、スライドショーを開始（lazy load）
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            const startIdx = shouldLoop ? origCount + Math.floor(Math.random() * origCount) : (origCount > 1 ? Math.floor(Math.random() * origCount) : 0);
+            if (active === -1) {
+              setActive(startIdx, false);
+            } else {
+              loadNearbyImages(active);
+              startShow(items[active]);
+            }
+          } else {
+            stopShow();
+          }
+        });
+      }, { threshold: 0.1 });
+      io.observe(viewport);
+    } else {
+      isInView = true;
+      setActive(shouldLoop ? origCount + Math.floor(Math.random() * origCount) : (origCount > 1 ? Math.floor(Math.random() * origCount) : 0), false);
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  // 質問フォーム：LINEを初期選択。メール選択時だけメール欄を表示。
+  const radios=[...document.querySelectorAll('input[name="contactTool"]')], wrap=document.getElementById('contact-address-wrap'), input=document.getElementById('contact-address');
+  const syncContact=()=>{const email=radios.some(r=>r.checked&&r.value==='メール');if(wrap)wrap.classList.toggle('is-visible',email);if(input){input.required=email;input.placeholder=email?'メールアドレスを入力してください':'LINEでのご連絡は公式LINEから承ります';if(!email)input.value='';}};
+  radios.forEach(r=>r.addEventListener('change',syncContact));syncContact();
+  // 下スクロールでヘッダーを隠し、上スクロールで再表示。
+  const header=document.getElementById('site-header');let lastY=window.scrollY;
+  window.addEventListener('scroll',()=>{const y=window.scrollY;if(header){if(y>lastY+6&&y>140)header.classList.add('header-hidden');else if(y<lastY-6)header.classList.remove('header-hidden');}lastY=y;},{passive:true});
+});
+</script>
+
+
+<style id="fabric-slot-carousel-correction">
+.fabric-carousel { overflow:hidden; width:100%; cursor:grab; touch-action:pan-y; user-select:none; }
+.fabric-carousel-track { display:flex; align-items:center; gap:clamp(14px,2.2vw,30px); width:max-content; padding:1.2rem calc(50% - clamp(125px,19vw,220px)) 1.6rem; }
+.fabric-carousel-item { flex:0 0 clamp(250px,38vw,420px); display:flex; flex-direction:column; gap:.8rem; height:auto; opacity:.42; transform:scale(.78); filter:saturate(.72); transition:opacity .4s,transform .4s,filter .4s; }
+.fabric-carousel-item.is-active { opacity:1; transform:scale(1); filter:none; }
+.fabric-carousel-media { width:100%; height:clamp(170px,24vw,250px); background:#f0ece5; display:grid; place-items:center; }
+.fabric-carousel-media img { width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.fabric-carousel-meta { display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap; color:#0A162C; }
+.fabric-carousel-meta span,.fabric-carousel-meta small { color:#A98A5B; font:12px 'Cinzel',serif; letter-spacing:.14em; }
+.fabric-carousel-meta h4 { font:500 16px 'Noto Serif JP',serif; }
+.fabric-carousel-caption { text-align:center; font:13px 'Noto Serif JP',serif; color:#817665; letter-spacing:.1em; }
+@media(max-width:767px) {
+ .fabric-carousel-track { padding-left:calc(50% - 135px); padding-right:calc(50% - 135px); gap:12px; }
+ .fabric-carousel-item { flex-basis:270px; }
+ .fabric-carousel-media { height:190px; }
+}
+</style>
+
+
+<style id="editorial-story-layout-fix">
+.editorial-material-story {
+ display:grid !important;
+ grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+ align-items:center;
+ column-gap:clamp(2rem,4vw,4.5rem);
+ row-gap:2.5rem;
+}
+.editorial-story-image-main { width:100% !important; max-width:100% !important; margin:0 !important; }
+.editorial-story-copy {
+ position:relative; z-index:2; width:100% !important; max-width:100%;
+ margin:0 !important; padding:clamp(1.5rem,3vw,2.6rem);
+ background:rgba(251,249,245,.98); border-left:1px solid rgba(169,138,91,.45);
+ box-shadow:0 16px 45px rgba(10,22,44,.07);
+}
+.editorial-story-image-inset { max-width:34%; }
+.editorial-material-afterword { grid-column:1 / -1; }
+@media(max-width:767px) {
+ .editorial-material-story { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+ .editorial-story-copy { width:94% !important; margin:-1.25rem auto 0 !important; }
+ .editorial-story-image-main { width:100% !important; }
+}
+</style>
+
+
+<style id="atelier-custom-fixes-2026">
+/* 1. モバイル版：ページ幅・左右のはみ出し防止 */
+@media (max-width: 1023px) {
+  html, body, main, #page-bounce-wrapper,
+  #page-title, #material, #available-materials {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  .editorial-hero-watermark {
+    right: 0 !important;
+    overflow: hidden;
+  }
+  .editorial-hero-preview {
+    right: 4% !important;
+    max-width: 92% !important;
+  }
+  .editorial-story-image-inset {
+    right: 0 !important;
+    bottom: -16px !important;
+    max-width: 42% !important;
+  }
+  /* 01 / ANTIQUE SILK モバイル版：カード重なり解消＆揃えて読みやすく表示 */
+  .editorial-material-story {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  .editorial-story-image-main {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .editorial-story-copy {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1.5rem 1.25rem !important;
+    background: rgba(251, 249, 245, 0.98) !important;
+    border-left: 2px solid rgba(169, 138, 91, 0.55) !important;
+    box-shadow: 0 8px 24px rgba(10, 22, 44, 0.06) !important;
+  }
+  .editorial-story-note-offset {
+    margin-top: 1.25rem !important;
+    margin-left: 0 !important;
+  }
+  .editorial-material-afterword {
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    margin-top: 2rem !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* 2. モバイル版：7つの特典を1列表示 */
+@media (max-width: 767px) {
+  #privileges .bento-stage {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+    gap: 12px !important;
+  }
+  #privileges .card-motion-shell:nth-child(n) {
+    grid-column: span 1 !important;
+    grid-row: auto !important;
+  }
+}
+
+/* 3. PC版：01 / ANTIQUE SILK のタイトルブロックに sticky 付与 */
+@media (min-width: 1024px) {
+  .editorial-material-heading {
+    align-items: start !important;
+  }
+  .editorial-material-heading > .lg\:col-span-7 {
+    position: sticky !important;
+    top: 110px !important;
+    align-self: start !important;
+    z-index: 10;
+  }
+}
+
+/* 4. AVAILABLE COLLECTION / 01 カルーセル：角丸・フェード切り替え・中央のみ名前を画像下辺の下に表示 */
+.fabric-carousel-item {
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease !important;
+}
+.fabric-carousel-media {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: #f0ece5 !important;
+  box-shadow: 0 12px 32px rgba(10, 22, 44, 0.08);
+}
+.fabric-slide-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 16px !important;
+  opacity: 0;
+  transition: opacity 0.85s ease !important;
+  pointer-events: none;
+}
+.fabric-slide-img.is-active-slide {
+  opacity: 1 !important;
+}
+.fabric-carousel-meta {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 2.2rem !important;
+  margin-top: 0.55rem !important;
+  opacity: 0 !important;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease !important;
+  pointer-events: none;
+}
+.fabric-carousel-item.is-active .fabric-carousel-meta {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.fabric-carousel-meta h4 {
+  font-family: 'Noto Serif JP', serif !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  color: #0A162C !important;
+  text-align: center !important;
+}
+
+/* 5. 7つの特典：カードの縦幅を約2/3に縮小＆写真付きカードをクリック可能に */
+#privileges .bento-stage {
+  grid-template-rows: repeat(3, minmax(125px, auto)) !important;
+}
+#privileges .priv-media {
+  aspect-ratio: 16 / 4 !important;
+}
+#privileges .priv-body-3d {
+  padding-top: 10px !important;
+  padding-bottom: 12px !important;
+}
+#privileges .priv-3d-card {
+  min-height: auto !important;
+}
+#privileges .priv-3d-card.is-photo-card {
+  cursor: pointer;
+}
+#privileges .priv-3d-card.is-photo-card:hover .priv-media img {
+  transform: scale(1.06);
+}
+#priv-detail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 22, 44, 0.78);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+#priv-detail-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.priv-detail-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #FBF9F5;
+  border: 1px solid rgba(169, 138, 91, 0.55);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.priv-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 22, 44, 0.75);
+  color: #FFFFFF;
+  border: 1px solid rgba(230, 207, 156, 0.6);
+  border-radius: 9999px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+</style>
+
+<!-- 7つの特典：写真付きカード詳細ポップアップ -->
+<div id="priv-detail-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="priv-detail-dialog">
+    <button type="button" id="priv-detail-close" class="priv-detail-close" aria-label="閉じる">×</button>
+    <div id="priv-detail-image-wrap" class="w-full overflow-hidden bg-stone-200">
+      <img id="priv-detail-img" src="" alt="" class="w-full max-h-[52vh] object-cover block">
+    </div>
+    <div class="p-6 md:p-8">
+      <h3 id="priv-detail-title" class="font-serif-jp text-xl md:text-2xl font-medium text-navy tracking-[0.12em]"></h3>
+      <p id="priv-detail-desc" class="font-serif-jp text-sm md:text-base text-navy/80 leading-[1.9] mt-3"></p>
+    </div>
+  </div>
+</div>
+
+<script id="priv-detail-modal-script">
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('priv-detail-modal');
+  const closeBtn = document.getElementById('priv-detail-close');
+  const modalImg = document.getElementById('priv-detail-img');
+  const modalTitle = document.getElementById('priv-detail-title');
+  const modalDesc = document.getElementById('priv-detail-desc');
+  if (!modal) return;
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    const siteHeader = document.getElementById('site-header');
+    if (siteHeader) siteHeader.style.paddingRight = '';
+  };
+
+  document.querySelectorAll('#privileges .priv-3d-card').forEach(card => {
+    const img = card.querySelector('.priv-media img');
+    if (!img) return;
+    card.classList.add('is-photo-card');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    const openCard = () => {
+      modalImg.src = img.currentSrc || img.src;
+      modalImg.alt = img.alt || '';
+      modalTitle.textContent = card.querySelector('h3')?.textContent.trim() || '';
+      modalDesc.textContent = card.querySelector('p')?.textContent.trim() || '';
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = scrollbarWidth + 'px';
+        const siteHeader = document.getElementById('site-header');
+        if (siteHeader) siteHeader.style.paddingRight = scrollbarWidth + 'px';
+      }
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    card.addEventListener('click', openCard);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard();
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+});
+</script>
+
+
+<style id="subpage-26-design-updates">
+/* 1. モバイル版：ファーストビュー〜選べる反物まで左右のはみ出し完全防止 */
+@media (max-width: 1023px) {
+  html, body, #page-bounce-wrapper, main,
+  #page-title, #material, #available-materials,
+  .editorial-hero, .editorial-material-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+  .editorial-hero-inner,
+  #material > div,
+  #available-materials {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+  }
+  .editorial-hero-watermark {
+    right: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .editorial-hero-preview {
+    right: 16px !important;
+    left: 16px !important;
+    width: auto !important;
+    max-width: calc(100% - 32px) !important;
+    transform: none !important;
+  }
+  .editorial-material-watermark {
+    right: 0 !important;
+    max-width: 160px !important;
+  }
+  .editorial-story-image-inset {
+    right: 0 !important;
+    bottom: -12px !important;
+    max-width: 40% !important;
+  }
+}
+
+/* 2. PC版：01 / ANTIQUE SILK タイトルブロックに確実に sticky を効かせる */
+@media (min-width: 1024px) {
+  .editorial-material-section {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+  .editorial-material-heading {
+    align-items: start !important;
+  }
+  .editorial-material-heading > .lg\:col-span-7 {
+    position: sticky !important;
+    top: 110px !important;
+    align-self: start !important;
+    z-index: 20 !important;
+  }
+}
+
+/* 3. 選べる反物セクション：濃いベージュ背景・中央タイトル・カルーセル両端フェードアウト・間隔狭め・2秒暗転 */
+#available-materials {
+  background-color: #E3D6C3 !important;
+  margin-top: clamp(72px, 10vw, 130px) !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 48px) !important;
+  border-top: 1px solid rgba(139, 115, 85, 0.35) !important;
+  border-bottom: 1px solid rgba(139, 115, 85, 0.35) !important;
+  box-sizing: border-box !important;
+  overflow-x: clip !important;
+}
+#available-materials .editorial-collection-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  max-width: 720px !important;
+  margin: 0 auto clamp(28px, 4vw, 48px) !important;
+}
+#available-materials .fabric-carousel {
+  position: relative !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  padding: 2rem 0 2.2rem !important;
+}
+#available-materials .fabric-carousel-track {
+  gap: clamp(6px, 1vw, 12px) !important;
+  padding-left: calc(50% - clamp(130px, 21vw, 230px)) !important;
+  padding-right: calc(50% - clamp(130px, 21vw, 230px)) !important;
+}
+#available-materials .fabric-carousel-item {
+  flex: 0 0 clamp(260px, 42vw, 460px) !important;
+  transition: transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease !important;
+}
+#available-materials .fabric-carousel-item:not(.is-active) {
+  filter: blur(4px) saturate(0.6) !important;
+}
+#available-materials .fabric-carousel-item.is-active {
+  z-index: 3 !important;
+  filter: none !important;
+}
+#available-materials .fabric-carousel-media {
+  height: clamp(200px, 29vw, 320px) !important;
+  position: relative !important;
+  background: #2b241c !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+#available-materials .fabric-carousel-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 4;
+}
+#available-materials .fabric-carousel-media.is-dimming::after {
+  opacity: 1;
+}
+
+/* 4. 7つの特典：写真メイン＆テキスト下部配置・角を少し丸く（全カード） */
+#privileges .priv-3d-card,
+#privileges .priv-3d-card.priv-relief-light,
+#privileges .priv-3d-card.priv-hero-bordeaux {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+#privileges .priv-3d-card.is-photo-card {
+  position: relative !important;
+  display: block !important;
+}
+#privileges .priv-3d-card.is-photo-card .priv-media {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 200px !important;
+  aspect-ratio: auto !important;
+}
+#privileges .priv-3d-card.is-photo-card .priv-veil {
+  background: linear-gradient(180deg, rgba(10,22,44,0.02) 0%, rgba(10,22,44,0.18) 45%, rgba(10,22,44,0.82) 100%) !important;
+}
+#privileges .priv-3d-card.is-photo-card .priv-body-3d {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 4 !important;
+  padding: 16px 18px !important;
+  background: transparent !important;
+}
+#privileges .priv-3d-card.is-photo-card .priv-body-3d h3,
+#privileges .priv-3d-card.is-photo-card .priv-body-3d p {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+#privileges .priv-3d-card.priv-relief-light {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 18px 20px !important;
+}
+
+/* 5. Webフォーム：テキストを通常の太さ（font-weight: 400）に */
+#order-form,
+#order-form label,
+#order-form input,
+#order-form select,
+#order-form textarea,
+#order-form span,
+#order-form p,
+#order-form h3,
+#order-form strong,
+#order-form button {
+  font-weight: 400 !important;
+}
+#order-form .swatch-sample-card {
+  border-radius: 10px !important;
+}
+</style>
+
+
+<style id="subpage-30-updates">
+/* 1. ファーストビューの斜め写真をもう少しだけ縦長に */
+.editorial-hero-preview {
+  height: clamp(240px, 29vw, 400px) !important;
+}
+@media (max-width: 1023px) {
+  .editorial-hero-preview {
+    height: clamp(190px, 32vw, 280px) !important;
+  }
+}
+@media (max-width: 640px) {
+  .editorial-hero-preview {
+    height: 185px !important;
+  }
+}
+
+/* 2. PC版 01 / ANTIQUE SILK：左側にタイトルブロックをstickyで固定し、選べる反物の手前で止める */
+@media (min-width: 1024px) {
+  #material .editorial-material-main {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 28%) minmax(0, 1fr) !important;
+    column-gap: clamp(2rem, 4vw, 4.5rem) !important;
+    align-items: start !important;
+  }
+  #material .editorial-material-heading {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 / 2 !important;
+    position: sticky !important;
+    top: 116px !important;
+    display: block !important;
+    align-self: start !important;
+    z-index: 10 !important;
+  }
+  #material .editorial-material-heading > div {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  #material .editorial-material-intro {
+    margin-top: 1.5rem !important;
+    padding-bottom: 0 !important;
+  }
+  #material .editorial-material-story {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 / 2 !important;
+    margin-top: 0 !important;
+  }
+  #available-materials {
+    position: relative !important;
+    z-index: 30 !important;
+  }
+}
+```[cite: 33]
+
+/* 3. カルーセル暗転を真っ暗（#000に近い）に */
+#available-materials .fabric-carousel-media::after {
+  background: rgba(0, 0, 0, 1) !important;
+  transition: opacity 0.6s ease !important;
+}
+
+/* 4. お見積りセクション（#estimate）のaside・フォームの太字をなくし柔らかい印象に */
+#estimate aside,
+#estimate aside h2,
+#estimate aside h3,
+#estimate aside p,
+#estimate aside span,
+#estimate aside strong,
+#order-form,
+#order-form label,
+#order-form span,
+#order-form p,
+#order-form h3,
+#order-form strong,
+#order-form button {
+  font-weight: 400 !important;
+}
+</style>
+
 </body>
 </html>
