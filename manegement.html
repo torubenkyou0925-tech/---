@@ -1,1954 +1,1535 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6B1D2F">
-<title>Atelier Katsura｜制作・オーダー管理</title>
-<style>
-:root {
-  --navy: #0A162C;
-  --bordeaux: #6B1D2F;
-  --gold: #C5A880;
-  --ivory: #FBF9F5;
-  --ink: #182235;
-  --muted: #646E7E;
-  --line: #E7E3DC;
-  --card: #ffffff;
-  --soft: #F3F1EC;
-  --green: #2E7D62;
-  --amber: #B7791F;
-  --red: #A63D40;
-  --blue: #2B6CB0;
-  --shadow: 0 8px 28px rgba(10,22,44,.07);
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>アトリエ桂 制作管理</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#EFEAE1',
+            silk: '#F9F6F0',
+            ink: '#2A2322',
+            enji: {
+              DEFAULT: '#6B1D2F',
+              mid: '#8C3346',
+              light: '#9E4A5C',
+              pale: '#F3E9EC',
+              deep: '#4D1422'
+            },
+            ai: {
+              DEFAULT: '#1F3552',
+              pale: '#E8EDF3'
+            },
+            kincha: {
+              DEFAULT: '#A88754',
+              pale: '#F4EFE5'
+            }
+          },
+          fontFamily: {
+            serif: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            sans: ['"Hiragino Sans"', '"Yu Gothic"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-washi: #EFEAE1;
+      --surface-silk: #F9F6F0;
+      --ink: #2A2322;
+      --enji: #6B1D2F;
+      --enji-mid: #8C3346;
+      --enji-light: #9E4A5C;
+      --ai: #1F3552;
+      --kincha: #A88754;
+      --border-soft: rgba(42, 35, 34, 0.10);
+      --border-enji: rgba(107, 29, 47, 0.16);
+    }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--ivory);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Yu Gothic", sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.app { min-height: 100vh; padding-bottom: 60px; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-washi);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* ヘッダー (#6B1D2F) */
-.topbar {
-  position: sticky; top: 0; z-index: 40;
-  height: 64px; background: var(--bordeaux);
-  color: #fff; border-bottom: 1px solid rgba(0,0,0,.1);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 16px; box-shadow: 0 2px 10px rgba(0,0,0,.15);
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { font-family: Georgia, serif; font-size: 16px; letter-spacing: .08em; color: #fff; font-weight: 700; }
-.brand-sub { font-size: 11px; color: rgba(255,255,255,.8); letter-spacing: .12em; }
-.ext-link-btn {
-  border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.1); border-radius: 8px;
-  padding: 6px 10px; font-size: 11px; font-weight: 700; color: #fff; text-decoration: none;
-}
+    /* Subtle washi paper texture gradient */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(168, 135, 84, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(107, 29, 47, 0.07), transparent 45%);
+      z-index: -1;
+    }
 
-.screen { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
-.page-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
-.page-title { font-family: Georgia, "Noto Serif JP", serif; font-size: 24px; margin: 0; color: var(--navy); }
+    .enji-grad {
+      background: linear-gradient(135deg, #6B1D2F 0%, #8C3346 58%, #9E4A5C 100%);
+    }
 
-/* 検索・ソート フィルターバー */
-.filter-bar {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
-  padding: 12px; margin-bottom: 20px; box-shadow: var(--shadow);
-  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
-}
-.search-input-wrap { flex: 1; min-width: 200px; position: relative; }
-.search-input {
-  width: 100%; border: 1px solid var(--line); border-radius: 8px;
-  padding: 8px 12px 8px 32px; font-size: 13px; background: var(--ivory); outline: none;
-}
-.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
-.sort-select-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--navy); }
-.sort-select { border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 12px; background: #fff; outline: none; }
+    .progress-grad {
+      background: linear-gradient(90deg, #A88754 0%, #8C3346 55%, #6B1D2F 100%);
+    }
 
-/* 一覧グループ */
-.status-group-section { margin-bottom: 32px; }
-.status-group-title {
-  font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 8px; margin-bottom: 12px;
-  display: flex; align-items: center; justify-content: space-between; letter-spacing: .04em;
-}
-.group-active { background: #FFF4DD; color: var(--amber); border-left: 4px solid var(--amber); }
-.group-todo { background: #E2E8F0; color: #4A5568; border-left: 4px solid #718096; }
-.group-completed { background: #EAF4EF; color: var(--green); border-left: 4px solid var(--green); }
-.group-delivered { background: #EBF8FF; color: var(--blue); border-left: 4px solid var(--blue); }
-.group-canceled { background: #FFF5F5; color: var(--red); border-left: 4px solid var(--red); }
+    .card-surface {
+      background: rgba(249, 246, 240, 0.88);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 20px rgba(42, 35, 34, 0.045);
+      backdrop-filter: blur(10px);
+    }
 
-/* 作品カード */
-.work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.work-card {
-  text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 16px; box-shadow: var(--shadow); transition: transform .15s;
-  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; min-height: 175px;
-}
-.work-card:active { transform: scale(.98); }
-.work-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-.work-name { font-weight: 700; font-size: 16px; color: var(--navy); }
-.work-owner { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .card-surface:hover {
+      border-color: var(--border-enji);
+    }
 
-/* 商品タイプタグ */
-.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; white-space: nowrap; }
-.badge.kimono { background: #FBE8E8; color: var(--bordeaux); border: 1px solid #F5C6C6; }
-.badge.cafemat { background: #EBF8FF; color: var(--blue); border: 1px solid #BEE3F8; }
+    .card-solid {
+      background: #FBF9F5;
+      border: 1px solid rgba(42, 35, 34, 0.12);
+    }
 
-.work-event { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink); min-height: 20px; }
-.work-event-placeholder { min-height: 20px; margin-top: 8px; }
+    .modal-backdrop {
+      background: rgba(42, 20, 26, 0.48);
+      backdrop-filter: blur(5px);
+    }
 
-.progress-bar-bg { height: 6px; background: #EDEAE4; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
-.progress-bar-fill { display: block; height: 100%; background: var(--navy); border-radius: inherit; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-.work-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; margin-top: 4px; }
-.consult-code-text { font-family: monospace; font-size: 10px; color: #94A3B8; }
+    /* Desktop sidebar active state */
+    .sidebar-btn.active {
+      background: linear-gradient(135deg, #6B1D2F 0%, #8C3346 100%);
+      color: #F9F6F0;
+      box-shadow: 0 4px 14px rgba(107, 29, 47, 0.22);
+    }
 
-/* ナビゲーションサブヘッダー */
-.detail-head {
-  position: sticky; top: 64px; z-index: 30; background: rgba(251,249,245,.97);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  margin: -20px -16px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.back-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; color: var(--navy); font-weight: 700; font-size: 12px; }
+    /* Mobile layout & pager */
+    @media (max-width: 1023px) {
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #pager-viewport {
+        width: 100%;
+        height: calc(100dvh - 58px);
+        overflow: hidden;
+        position: relative;
+        touch-action: pan-y;
+      }
+      #pager-track {
+        display: flex;
+        width: 500%;
+        height: 100%;
+        transform: translate3d(-40%, 0, 0);
+        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      #pager-track.dragging {
+        transition: none;
+      }
+      .tab-pane {
+        width: 20%;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 14px 16px 118px 16px;
+      }
+      #bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: rgba(249, 246, 240, 0.94);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border-enji);
+        box-shadow: 0 -8px 24px rgba(42, 35, 34, 0.06);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      }
+      #bottom-nav.compact {
+        transform: translateY(44%);
+        opacity: 0.92;
+      }
+      #bottom-nav.compact .nav-label {
+        opacity: 0;
+      }
+      .nav-label {
+        transition: opacity 0.2s ease;
+      }
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+    }
 
-.nav-switch-lg-btn {
-  border: 2px solid var(--gold); background: #FFFDF9; border-radius: 12px;
-  padding: 10px 18px; color: var(--bordeaux); font-weight: 800; font-size: 14px;
-  display: inline-flex; align-items: center; gap: 6px;
-  box-shadow: 0 4px 12px rgba(197,168,128,.3); transition: transform .1s;
-}
-.nav-switch-lg-btn:active { transform: scale(.97); }
-
-.hero-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 16px; }
-.detail-dog { font-family: Georgia, "Noto Serif JP", serif; font-size: 26px; color: var(--navy); margin: 0; }
-.detail-owner { color: var(--muted); font-size: 13px; margin-top: 2px; }
-
-.section { margin-top: 20px; }
-.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
-.section-title { font-family: Georgia, "Noto Serif JP", serif; font-size: 17px; color: var(--navy); margin: 0; }
-.section-action {
-  border: 1px solid #C9BBA8; background: #fff; color: var(--navy); border-radius: 8px;
-  padding: 6px 10px; font-size: 12px; font-weight: 700;
-}
-
-/* 工程カード */
-.process-list { display: flex; flex-direction: column; gap: 10px; }
-.process-card {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
-  transition: all .15s ease; position: relative;
-}
-.process-card.active { border: 2px solid var(--gold); background: #FFFDF9; }
-.process-card.done { background: #FAF9F6; opacity: .9; }
-
-.process-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.process-info-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
-.process-badge-num {
-  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 12px; font-weight: 800; background: #F0EEE9; color: var(--muted); flex-shrink: 0;
-}
-.process-card.done .process-badge-num { background: #EAF4EF; color: var(--green); }
-.process-card.active .process-badge-num { background: #C5A880; color: #fff; }
-
-.process-name { font-size: 14px; font-weight: 700; color: var(--navy); }
-.process-time { font-size: 11px; color: var(--muted); margin-top: 1px; }
-
-.process-actions-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-.toggle-btn-inline {
-  border: 1px solid #C9BBA8; background: #FAF7F2; color: var(--navy);
-  border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 700;
-  display: inline-flex; align-items: center; gap: 4px;
-}
-
-.status-display-btn {
-  font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 8px;
-  border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-}
-.status-display-btn.todo { background: #EDF2F7; color: #4A5568; border-color: #CBD5E0; }
-.status-display-btn.active { background: #FFF0D4; color: var(--amber); border-color: #E8D2A7; }
-.status-display-btn.done { background: #EAF4EF; color: var(--green); border-color: #A3D9C9; }
-
-.process-photos-container { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
-.process-photos-container.open { display: block; }
-
-.toggle-inner-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 640px) {
-  .toggle-inner-grid { grid-template-columns: 2fr 1.2fr; }
-}
-
-.photo-3col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.photo-item-card { background: #FAF9F6; border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-.photo-thumb { aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #EEEAE2; border: 1px solid var(--line); position: relative; cursor: pointer; width: 100%; }
-.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* 写真下のメモ表示部分（最初2行まで、タップでプレビュー＆編集モーダルへ） */
-.photo-memo-preview-box {
-  background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
-  font-size: 11px; color: var(--ink); cursor: pointer; min-height: 38px; max-height: 44px;
-  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3;
-}
-.photo-memo-preview-box:hover { background: #FFFDF9; border-color: var(--gold); }
-.photo-memo-preview-box.empty { color: #94A3B8; font-style: italic; }
-
-.photo-del-btn {
-  position: absolute; top: 4px; right: 4px; z-index: 10;
-  width: 22px; height: 22px; border-radius: 50%; background: rgba(166,61,64,.85);
-  color: #fff; border: none; font-size: 12px; font-weight: bold;
-  display: grid; place-items: center; cursor: pointer; line-height: 1;
-  box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform .1s;
-}
-.photo-del-btn:active { transform: scale(.9); background: var(--red); }
-
-.add-photo-btn-square {
-  aspect-ratio: 1; border: 1px dashed #C8BDAE; background: #FCFAF6; border-radius: 8px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--navy); font-size: 11px; font-weight: 700; cursor: pointer; width: 100%;
-}
-.add-photo-btn-square:active { background: #F0ECE6; }
-
-.step-right-col { display: flex; flex-direction: column; gap: 8px; justify-content: space-between; height: 100%; }
-.step-memo-input {
-  width: 100%; height: 72px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
-  padding: 8px; font-size: 12px; line-height: 1.4; resize: vertical; color: var(--ink);
-}
-
-.step-related-info {
-  background: #FAF7F2; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
-  font-size: 11px; color: var(--ink); line-height: 1.4; flex: 1; display: flex; flex-direction: column; justify-content: center;
-}
-.step-related-title { font-weight: 700; color: var(--bordeaux); margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
-.step-related-item { margin-top: 2px; }
-
-.memo-area {
-  width: 100%; min-height: 90px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
-  padding: 10px; font-size: 13px; line-height: 1.6; resize: vertical; color: var(--ink);
-}
-
-/* オーダー情報ページ */
-.order-sec-card {
-  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 20px; box-shadow: var(--shadow);
-}
-.order-sec-title {
-  font-family: Georgia, "Noto Serif JP", serif; font-size: 16px; color: var(--navy); margin: 0 0 16px;
-  padding-bottom: 8px; border-bottom: 2px solid var(--soft); display: flex; justify-content: space-between; align-items: center;
-}
-
-.dog-profile-row-lg { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; }
-.dog-avatar-wrap {
-  position: relative; width: 140px; height: 140px; border-radius: 14px; border: 2px solid var(--gold); overflow: hidden; background: #EEEAE2; flex-shrink: 0;
-}
-.dog-avatar-lg { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dog-avatar-overlay-btn {
-  position: absolute; inset: 0; background: rgba(10,22,44,.5); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700; opacity: 0; transition: opacity .15s; cursor: pointer;
-}
-.dog-avatar-wrap:hover .dog-avatar-overlay-btn { opacity: 1; }
-
-.info-cell-view { background: var(--soft); padding: 10px 12px; border-radius: 10px; }
-.info-cell-view .lbl { font-size: 11px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
-.info-cell-view .val { font-size: 14px; font-weight: 700; color: var(--ink); }
-
-.info-grid-spacious { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-
-.info-grid-edit { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.info-cell-edit { background: var(--soft); padding: 10px 12px; border-radius: 8px; }
-.info-cell-edit label { font-size: 11px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 4px; }
-
-.input-with-unit { display: flex; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding-right: 8px; }
-.input-with-unit input { width: 100%; border: none; padding: 6px 8px; font-size: 13px; font-weight: 700; background: transparent; outline: none; }
-.input-with-unit .unit { font-size: 12px; font-weight: 700; color: var(--muted); user-select: none; }
-
-/* 詳細オーダー表 */
-.detail-order-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.detail-order-table th, .detail-order-table td {
-  padding: 10px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--line); vertical-align: middle;
-}
-.detail-order-table th { width: 32%; color: var(--navy); font-weight: 700; background: #FAF9F6; }
-
-.detail-edit-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-.detail-edit-row input { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
-.detail-edit-key { width: 35%; font-weight: 700; }
-.detail-edit-val { flex: 1; }
-
-.tsv-textarea {
-  width: 100%; height: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 8px;
-  font-size: 12px; font-family: monospace; line-height: 1.4; white-space: pre; margin-top: 6px;
-}
-
-/* モーダル共通 */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 100; background: rgba(10,22,44,.6);
-  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
-}
-.modal-overlay.open { display: flex; }
-.modal-card {
-  background: #fff; width: 100%; max-width: 500px; max-height: 85vh; border-radius: 16px;
-  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.2);
-}
-.modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-.modal-title { font-weight: 700; font-size: 15px; color: var(--navy); margin: 0; }
-.modal-body { padding: 16px; overflow-y: auto; flex: 1; }
-.modal-foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: #FAF9F6; }
-
-/* 画像プレビュー＆メモ編集モーダル */
-.image-modal-card {
-  background: #111; width: 100%; max-width: 560px; max-height: 90vh; border-radius: 16px; overflow: hidden;
-  display: flex; flex-direction: column; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.6);
-}
-.image-modal-body {
-  position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 220px; padding: 20px; background: #000;
-}
-.image-modal-body img { max-width: 100%; max-height: 50vh; object-fit: contain; display: block; }
-.image-modal-close {
-  position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.7); color: #fff;
-  border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px;
-  display: grid; place-items: center; cursor: pointer; z-index: 101;
-}
-.image-modal-footer {
-  background: #1e1e1e; color: #fff; padding: 16px 20px; border-top: 1px solid #333; display: flex; flex-direction: column; gap: 6px;
-}
-.image-modal-footer label { font-size: 11px; font-weight: 700; color: var(--gold); }
-.image-modal-textarea {
-  width: 100%; height: 76px; background: #2a2a2a; border: 1px solid #444; border-radius: 8px;
-  color: #fff; padding: 8px; font-size: 13px; resize: vertical; outline: none;
-}
-.image-modal-textarea:focus { border-color: var(--gold); }
-
-/* ボタン立体スタイル */
-.btn-sec {
-  border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 9px 16px;
-  font-size: 12px; font-weight: 700; color: var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,.06);
-  transition: all .1s ease;
-}
-.btn-sec:active { transform: translateY(1px); box-shadow: none; }
-
-.btn-pri {
-  border: 0; background: var(--navy); border-radius: 8px; padding: 9px 18px;
-  font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 3px 8px rgba(10,22,44,.2);
-  transition: all .1s ease;
-}
-.btn-pri:active { transform: translateY(1px); box-shadow: none; }
-
-.btn-danger {
-  border: 0; background: var(--red); border-radius: 8px; padding: 9px 16px;
-  font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 3px 8px rgba(166,61,64,.2);
-  transition: all .1s ease;
-}
-.btn-danger:active { transform: translateY(1px); box-shadow: none; }
-
-.btn-success {
-  border: 0; background: var(--green); border-radius: 8px; padding: 9px 16px;
-  font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 3px 8px rgba(46,125,98,.2);
-  transition: all .1s ease;
-}
-.btn-success:active { transform: translateY(1px); box-shadow: none; }
-
-.btn-blue {
-  border: 0; background: var(--blue); border-radius: 8px; padding: 9px 16px;
-  font-size: 12px; font-weight: 700; color: #fff; box-shadow: 0 3px 8px rgba(43,108,176,.2);
-  transition: all .1s ease;
-}
-.btn-blue:active { transform: translateY(1px); box-shadow: none; }
-.btn-blue:disabled, .btn-blue.disabled {
-  background: #CBD5E0 !important; color: #718096 !important; box-shadow: none !important;
-  cursor: not-allowed !important; opacity: 0.7;
-}
-
-/* ドラッグ＆ドロップ */
-.edit-step-item {
-  display: flex; align-items: center; gap: 8px; padding: 8px; background: #FAF9F6;
-  border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px;
-  position: relative; transition: border-color .1s, transform .1s;
-}
-.edit-step-item.dragging { opacity: 0.3; background: #E2E8F0; }
-.drag-handle {
-  cursor: grab; color: var(--muted); font-size: 18px; padding: 4px 8px; user-select: none;
-  background: #EFECE6; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
-}
-.drag-handle:active { cursor: grabbing; background: var(--gold); color: #fff; }
-.edit-step-item input { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
-
-.edit-step-item.drop-above::before {
-  content: ""; position: absolute; top: -5px; left: 0; right: 0; height: 4px;
-  background: var(--blue); border-radius: 2px; box-shadow: 0 0 6px rgba(43,108,176,.5); z-index: 10;
-}
-.edit-step-item.drop-below::after {
-  content: ""; position: absolute; bottom: -5px; left: 0; right: 0; height: 4px;
-  background: var(--blue); border-radius: 2px; box-shadow: 0 0 6px rgba(43,108,176,.5); z-index: 10;
-}
-
-.file-input { display: none; }
-.form-group { margin-bottom: 12px; }
-.form-group label { font-size: 11px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 4px; }
-.form-group input, .form-group select { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; }
-
-.warning-box {
-  background: #FFF5F5; border-left: 4px solid var(--red); padding: 10px 12px;
-  border-radius: 4px; font-size: 12px; color: #9B2C2C; margin-bottom: 12px; font-weight: 600;
-}
-</style>
+    /* Desktop layout: show only active pane cleanly */
+    @media (min-width: 1024px) {
+      #pager-viewport {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      #pager-track {
+        display: block;
+        width: 100%;
+        transform: none !important;
+      }
+      .tab-pane {
+        display: none;
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 30px 36px 64px 36px;
+      }
+      .tab-pane.desktop-active {
+        display: block;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen lg:flex">
 
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">Atelier Katsura</div>
-      <div class="brand-sub">制作管理</div>
-    </div>
-    <a href="https://torubenkyou0925-tech.github.io/---/" onclick="goToMainPage()" class="ext-link-btn">メインページへ </a>
-  </header>
-
-  <main id="app"></main>
-</div>
-
-<!-- アップローダー -->
-<input id="photoPicker" class="file-input" type="file" accept="image/*" capture="environment" multiple>
-<input id="clientPhotoPicker" class="file-input" type="file" accept="image/*" capture="environment" multiple>
-<input id="dogAvatarPicker" class="file-input" type="file" accept="image/*" capture="environment">
-
-<!-- 画像プレビュー＆メモ編集モーダル -->
-<div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
-  <div class="image-modal-card" onclick="event.stopPropagation()">
-    <div class="image-modal-body">
-      <button class="image-modal-close" onclick="closeImageModal()">✕</button>
-      <img id="imageModalTarget" src="" alt="拡大プレビュー">
-    </div>
-    <div class="image-modal-footer">
-      <label>📌 この写真のメモ (編集可能)</label>
-      <textarea id="imageModalMemoInput" class="image-modal-textarea" oninput="onActiveModalMemoInput(this.value)" placeholder="この写真に関するメモを入力..."></textarea>
-    </div>
-  </div>
-</div>
-
-<!-- 工程完了確認モーダル -->
-<div id="doneConfirmModal" class="modal-overlay">
-  <div class="modal-card">
-    <div class="modal-head"><h3 class="modal-title">工程の完了確認</h3></div>
-    <div class="modal-body">
-      <p style="margin:0 0 10px; font-size:13px;">以下の工程を<strong>「完了」</strong>にしますか？</p>
-      <div id="doneTargetName" style="font-weight:700; font-size:15px; color:var(--navy); background:var(--soft); padding:8px 10px; border-radius:6px; margin-bottom:12px;"></div>
-      <textarea id="doneModalMemo" class="step-memo-input" style="height:90px;" placeholder="この工程でのこだわり・気付きを入力..."></textarea>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-sec" onclick="closeDoneModal()">キャンセル</button>
-      <button class="btn-pri" onclick="confirmDoneProcess()">完了にする</button>
-    </div>
-  </div>
-</div>
-
-<!-- 作品ステータス確認モーダル -->
-<div id="workStatusConfirmModal" class="modal-overlay">
-  <div class="modal-card">
-    <div class="modal-head"><h3 class="modal-title" id="workModalTitle">作品ステータスの変更確認</h3></div>
-    <div class="modal-body">
-      <p id="workModalMessage" style="margin:0 0 12px; font-size:14px; font-weight:700; color:var(--navy);"></p>
-      <div id="workModalWarning" class="warning-box" style="display:none;"></div>
-      <p id="workModalSubText" style="font-size:12px; color:var(--muted); margin:0;"></p>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-sec" onclick="closeWorkStatusModal()">キャンセル</button>
-      <button id="workModalConfirmBtn" class="btn-pri" onclick="executeWorkStatusChange()">変更を確定する</button>
-    </div>
-  </div>
-</div>
-
-<!-- 管理者モード切替モーダル -->
-<div id="adminModeConfirmModal" class="modal-overlay">
-  <div class="modal-card">
-    <div class="modal-head"><h3 class="modal-title">⚙ 管理者編集モードの切り替え</h3></div>
-    <div class="modal-body">
-      <div class="warning-box" style="margin-bottom:10px;">⚠️ 重要な設定情報が含まれます。</div>
-      <p style="margin:0; font-size:13px; color:var(--ink); line-height:1.5;">
-        基本情報や採寸データ、詳細オーダー情報を編集可能な状態にします。<br>編集を行いますか？
-      </p>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-sec" onclick="closeAdminModeModal()">キャンセル</button>
-      <button class="btn-danger" onclick="confirmAdminModeChange()">編集モードに入る</button>
-    </div>
-  </div>
-</div>
-
-<!-- 工程編集モーダル -->
-<div id="stepEditModal" class="modal-overlay">
-  <div class="modal-card">
-    <div class="modal-head"><h3 class="modal-title">⚙ 制作工程の編集</h3></div>
-    <div class="modal-body">
-      <p style="font-size:11px; color:var(--muted); margin:0 0 10px;">☷ 部分を掴んで移動すると工程順を並べ替えられます。</p>
-      <div id="editStepList"></div>
-      <button class="btn-sec" style="width:100%; margin-top:6px; border-style:dashed;" onclick="addModalStep()">＋ 新しい工程を追加</button>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-sec" onclick="closeStepEditModal()">キャンセル</button>
-      <button class="btn-pri" onclick="saveStepEditModal()">変更を保存</button>
-    </div>
-  </div>
-</div>
-
-<!-- 手動作品追加モーダル -->
-<div id="addWorkModal" class="modal-overlay">
-  <div class="modal-card">
-    <div class="modal-head"><h3 class="modal-title">＋ 新しい作品の追加</h3></div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label>商品タイプ</label>
-        <select id="newWorkProductType">
-          <option value="着物">犬用着物</option>
-          <option value="カフェマット">カフェマット</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>ワンちゃんのお名前 (「くん」「ちゃん」自動補完)</label>
-        <input type="text" id="newWorkDog" placeholder="例: モモ">
-      </div>
-      <div class="form-group">
-        <label>性別</label>
-        <select id="newWorkSex">
-          <option value="女の子">女の子 (「ちゃん」)</option>
-          <option value="男の子">男の子 (「くん」)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>犬種</label>
-        <input type="text" id="newWorkBreed" placeholder="例: トイプードル">
-      </div>
-      <div class="form-group">
-        <label>飼い主様のお名前</label>
-        <input type="text" id="newWorkOwner" placeholder="例: 山田">
-      </div>
-      <div class="form-group">
-        <label>着用予定のイベント (着物の場合のみ入力)</label>
-        <input type="text" id="newWorkEvent" placeholder="例: お正月の初詣、七五三撮影">
-      </div>
-      <div class="form-group">
-        <label>納期</label>
-        <input type="date" id="newWorkDue">
-      </div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn-sec" onclick="closeAddWorkModal()">キャンセル</button>
-      <button class="btn-pri" onclick="saveNewWork()">追加する</button>
-    </div>
-  </div>
-</div>
-
-<script>
-
-function cleanDogName(rawName) {
-  return String(rawName || "").replace(/(ちゃん|くん)$/, "").trim();
-}
-
-function getFormattedDogName(rawName, sex) {
-  const base = cleanDogName(rawName);
-  if (!base) return "";
-  const suffix = (sex === "男の子") ? "くん" : "ちゃん";
-  return base + suffix;
-}
-
-function parseOrderDateFromCode(code) {
-  if (!code) return "0000-00-00";
-  const m = code.match(/S_(\d{4})(\d{2})(\d{2})_/);
-  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  return "0000-00-00";
-}
-
-const DEFAULT_STEPS = [
-  { id: "s1", name: "型紙・布を決める", time: "—", status: "todo", memo: "" },
-  { id: "s2", name: "布の準備・印付け", time: "約1〜1.5時間", status: "todo", memo: "" },
-  { id: "s3", name: "裁断・パーツ整理", time: "約1時間10分", status: "todo", memo: "" },
-  { id: "s4", name: "袖を仕立てる", time: "約3時間40分", status: "todo", memo: "" },
-  { id: "s5", name: "見頃を仕立てる", time: "約3時間20分", status: "todo", memo: "" },
-  { id: "s6", name: "裾を仕立てる", time: "約3時間30分", status: "todo", memo: "" },
-  { id: "s7", name: "全体を仕立てる", time: "約5時間", status: "todo", memo: "" },
-  { id: "s8", name: "半襟を付ける", time: "約2時間", status: "todo", memo: "" }
-];
-
-const sampleDogNames = ["モモ", "チョコ", "ココ", "マロン", "ハナ", "レオ", "ソラ", "ポチ", "フク", "ムギ", "ベル", "モカ", "サクラ", "ルーク", "ルナ", "マル", "ユキ", "カイ", "コテツ", "ナナ"];
-const sampleBreeds = ["トイプードル", "ミニチュアダックス", "チワワ", "柴犬", "ポメラニアン", "マルチーズ", "フレンチブルドッグ", "シーズー", "パグ", "ヨークシャーテリア"];
-const sampleOwners = ["山田", "木村", "佐藤", "田中", "鈴木", "高橋", "渡辺", "伊藤", "中村", "小林", "加藤", "吉田", "山本", "松本", "井上"];
-const sampleEvents = ["お正月の初詣で着用", "七五三の記念撮影", "成人式記念撮影", "親戚の結婚式出席", "年賀状用写真撮影", "1歳のバースデー記念", "桜ロケーション撮影", "お雛祭り撮影"];
-const sampleColors = ["赤・ゴールド系（華やか）", "紫・シック系", "ブラウン・ベージュ系", "ピンク・可愛い系", "紺・凛とした雰囲気", "抹茶・伝統和風", "白・清楚", "黒・豪華金らん"];
-const sampleStatuses = ["active", "todo", "completed", "delivered", "canceled"];
-
-function generateBulkWorks(count = 97) {
-  const list = [
-    {
-      id: "momo", consultCode: "S_20260526_A819X2", workStatus: "active", productType: "着物",
-      dogBaseName: "モモ", dogSex: "女の子", dogBreed: "トイプードル", owner: "山田", event: "成人式記念撮影", contactTool: "LINE", weight: "3.2kg", due: "2026-12-25", deliveredAt: null,
-      basicOrder: { photo: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=400&q=80", neck: "22", chest: "35", length: "28", neckToHip: "26", preferredColor: "赤・ゴールド系", avoidPattern: "大ぶりの髑髏柄" },
-      clientPhotos: [
-        { id: "cp1", src: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=400&q=80", memo: "正面からの全身写真です。お尻周りのボリューム感もこちらで確認できます。" }
-      ],
-      detailOrder: [{ key: "使用する生地", val: "正絹 雲取り花菱文様（赤）" }, { key: "帯仕様", val: "金襴織 扇面重ね" }],
-      steps: DEFAULT_STEPS.map((s, i) => i < 3 ? { ...s, status: "done" } : i === 3 ? { ...s, status: "active" } : { ...s }),
-      photos: [{ id: "p1", stepId: "s4", src: "https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=500&q=80", memo: "袖の縫い合わせ途中。裏地の柄合わせを入念に行いました。" }], 
-      manualOpenStepIds: [], workMemo: "柄合わせをしっかり確認。"
-    },
-    {
-      id: "choko", consultCode: "S_20260601_B231Y9", workStatus: "active", productType: "カフェマット",
-      dogBaseName: "チョコ", dogSex: "男の子", dogBreed: "ミニチュアダックス", owner: "木村", event: "", contactTool: "メール", weight: "4.8kg", due: "2026-11-15", deliveredAt: null,
-      basicOrder: { photo: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80", neck: "24", chest: "38", length: "32", neckToHip: "30", preferredColor: "ブラウン・ベージュ系", avoidPattern: "原色チェック" },
-      clientPhotos: [], detailOrder: [{ key: "マットサイズ", val: "50cm × 40cm" }],
-      steps: DEFAULT_STEPS.map((s, i) => i < 2 ? { ...s, status: "done" } : i === 2 ? { ...s, status: "active" } : { ...s }),
-      photos: [], manualOpenStepIds: [], workMemo: "滑り止め加工生地向き確認。"
-    },
-    {
-      id: "coco", consultCode: "S_20260610_C782Z4", workStatus: "todo", productType: "着物",
-      dogBaseName: "ココ", dogSex: "男の子", dogBreed: "チワワ", owner: "佐藤", event: "七五三の記念撮影", contactTool: "LINE", weight: "2.1kg", due: "2027-01-18", deliveredAt: null,
-      basicOrder: { neck: "19", chest: "30", length: "22", neckToHip: "20", preferredColor: "紫・シック系", avoidPattern: "ピンク系" },
-      clientPhotos: [], detailOrder: [], steps: DEFAULT_STEPS.map(s => ({ ...s })), photos: [], manualOpenStepIds: [], workMemo: "古布裁断前チェック。"
-    }
-  ];
-
-  for (let i = 1; i <= count; i++) {
-    const pType = (i % 3 === 0) ? "カフェマット" : "着物";
-    const status = sampleStatuses[i % sampleStatuses.length];
-    const sex = (i % 2 === 0) ? "女の子" : "男の子";
-    const name = sampleDogNames[i % sampleDogNames.length] + (i > 20 ? i : "");
-    const breed = sampleBreeds[i % sampleBreeds.length];
-    const owner = sampleOwners[i % sampleOwners.length];
-    const event = (pType === "着物") ? sampleEvents[i % sampleEvents.length] : "";
-    const color = sampleColors[i % sampleColors.length];
-    
-    const month = String((i % 12) + 1).padStart(2, '0');
-    const day = String((i % 28) + 1).padStart(2, '0');
-    const dueYear = (i % 2 === 0) ? "2026" : "2027";
-    const dueStr = `${dueYear}-${month}-${day}`;
-
-    const codeDateStr = `2026${String((i%6)+5).padStart(2,'0')}${String((i%25)+1).padStart(2,'0')}`;
-    const randStr = Math.random().toString(36).substring(2, 8).toUpperCase();
-    const consultCode = `S_${codeDateStr}_${randStr}`;
-
-    const neckVal = 18 + (i % 15);
-    const chestVal = neckVal + 10 + (i % 8);
-    const lengthVal = 20 + (i % 12);
-    const neckToHipVal = lengthVal + 2 + (i % 5);
-
-    let steps = DEFAULT_STEPS.map(s => ({ ...s }));
-    if (status === "completed" || status === "delivered") {
-      steps = steps.map(s => ({ ...s, status: "done" }));
-    } else if (status === "active") {
-      const activeIdx = i % 6;
-      steps = steps.map((s, idx) => idx < activeIdx ? { ...s, status: "done" } : idx === activeIdx ? { ...s, status: "active" } : { ...s });
-    }
-
-    list.push({
-      id: `w_auto_${i}`,
-      consultCode: consultCode,
-      workStatus: status,
-      productType: pType,
-      dogBaseName: name,
-      dogSex: sex,
-      dogBreed: breed,
-      owner: owner,
-      event: event,
-      contactTool: (i % 2 === 0) ? "LINE" : "メール",
-      weight: `${(2.0 + (i % 8) * 0.5).toFixed(1)}kg`,
-      due: dueStr,
-      deliveredAt: status === "delivered" ? `${dueStr} 14:00` : null,
-      basicOrder: { photo: "", neck: String(neckVal), chest: String(chestVal), length: String(lengthVal), neckToHip: String(neckToHipVal), preferredColor: color, avoidPattern: "特になし" },
-      clientPhotos: [],
-      detailOrder: [{ key: "裏地仕様", val: "正絹 羽二重（白）" }],
-      steps: steps,
-      photos: [],
-      manualOpenStepIds: [],
-      workMemo: `サンプル作品 #${i} の注意事項メモ`
-    });
-  }
-  return list;
-}
-
-const works = generateBulkWorks(97);
-
-let activeWorkId = null;
-let currentTab = "production";
-let pendingPhotoStepId = null;
-let pendingDoneStepId = null;
-let pendingTargetWorkStatus = null;
-let editingStepsTemp = [];
-let isOrderAdminEditMode = false;
-
-let searchQuery = "";
-let currentSortMode = "default";
-
-// 現在プレビュー・編集中の写真オブジェクトへの参照
-let activeModalPhotoRef = null;
-
-const app = document.getElementById("app");
-const picker = document.getElementById("photoPicker");
-const clientPicker = document.getElementById("clientPhotoPicker");
-const dogAvatarPicker = document.getElementById("dogAvatarPicker");
-
-function getWork() { return works.find(w => w.id === activeWorkId); }
-function completedCount(w) { return w.steps.filter(s => s.status === "done").length; }
-function progressPct(w) { return Math.round((completedCount(w) / w.steps.length) * 100) || 0; }
-function escapeHtml(v) { return String(v ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-
-function openImageModal(photoObj) {
-  activeModalPhotoRef = photoObj;
-  document.getElementById("imageModalTarget").src = photoObj.src;
-  document.getElementById("imageModalMemoInput").value = photoObj.memo || "";
-  document.getElementById("imageModal").classList.add("open");
-}
-
-function closeImageModal() {
-  document.getElementById("imageModal").classList.remove("open");
-  activeModalPhotoRef = null;
-  renderScreen(); // 画面側のプレビュー表示も即時更新
-}
-
-function onActiveModalMemoInput(val) {
-  if (activeModalPhotoRef) {
-    activeModalPhotoRef.memo = val;
-  }
-}
-
-// ---- 1. ホーム画面 ----
-function renderList() {
-  activeWorkId = null;
-  isOrderAdminEditMode = false;
-
-  const existingFilterBar = document.getElementById("filterBarContainer");
-
-  if (!existingFilterBar) {
-    app.innerHTML = `
-      <section class="screen">
-        <!-- 納期カレンダー & 1ヶ月以内一覧セクション -->
-        <div class="order-sec-card" style="margin-bottom: 24px;">
-          <div class="order-sec-title">
-            <span>📅 納期スケジュール</span>
-          </div>
-          <!-- カレンダー本体 (簡易月別グリッド) -->
-          <div id="deliveryCalendarWidget" style="margin-bottom: 20px;"></div>
-
-          <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; border-top: 1px dashed var(--line); padding-top: 14px;">
-            📌 1ヶ月以内の納期一覧
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <div>
-              <div style="font-size: 12px; font-weight: 700; color: var(--bordeaux); margin-bottom: 6px;">👘 着物</div>
-              <div id="nearDueKimonoList" style="display: flex; flex-direction: column; gap: 4px;"></div>
-            </div>
-            <div>
-              <div style="font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 6px;">☕ カフェマット</div>
-              <div id="nearDueCafematList" style="display: flex; flex-direction: column; gap: 4px;"></div>
-            </div>
-          </div>
+  <!-- ================= DESKTOP LEFT SIDEBAR ================= -->
+  <aside class="hidden lg:flex w-[252px] shrink-0 border-r border-ink/10 bg-silk/90 backdrop-blur-md flex-col justify-between p-5 sticky top-0 h-screen z-30">
+    <div class="space-y-7">
+      <div class="flex items-center gap-3 px-1">
+        <div class="w-10 h-10 rounded-full enji-grad flex items-center justify-center text-silk font-serif text-lg shrink-0 shadow-sm">桂</div>
+        <div>
+          <h1 class="font-serif text-[18px] tracking-[0.16em] text-enji leading-none">アトリエ桂</h1>
+          <p class="text-[11px] tracking-[0.14em] text-ink/55 mt-1">制作管理ワークスペース</p>
         </div>
-
-        <div class="page-header-flex">
-          <h1 class="page-title">制作中の作品一覧 (${works.length}件)</h1>
-          <button class="btn-pri" onclick="openAddWorkModal()">＋ 手動で作品を追加</button>
-        </div>
-
-        <div id="filterBarContainer"></div>
-        <div id="groupsContainer"></div>
-      </section>
-    `;
-    renderFilterBar();
-  }
-
-  // カレンダーと納期一覧を描画する関数を呼び出し
-  renderDeliveryCalendarAndNearDueLists();
-  renderGroupsContent();
-}
-
-function renderFilterBar() {
-  const container = document.getElementById("filterBarContainer");
-  if (!container) return;
-
-  container.innerHTML = `
-    <div class="filter-bar">
-      <div class="search-input-wrap">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="愛犬名、飼い主名、イベント、コード等で検索...">
       </div>
-      
-      <div class="sort-select-wrap">
-        <span>並び替え:</span>
-        <select id="sortSelect" class="sort-select">
-          <option value="default" ${currentSortMode === 'default' ? 'selected' : ''}>グループ標準順</option>
-          <option value="due" ${currentSortMode === 'due' ? 'selected' : ''}>納期が近い順</option>
-          <option value="neckToHip" ${currentSortMode === 'neckToHip' ? 'selected' : ''}>首〜お尻の長さ順 (長い順)</option>
-          <option value="orderDate" ${currentSortMode === 'orderDate' ? 'selected' : ''}>受注日時順 (新しい順)</option>
-        </select>
-      </div>
-    </div>
-  `;
 
-  const searchInput = document.getElementById("searchInput");
-  searchInput.addEventListener("input", (e) => {
-    searchQuery = e.target.value;
-    renderGroupsContent();
-  });
-
-  const sortSelect = document.getElementById("sortSelect");
-  sortSelect.addEventListener("change", (e) => {
-    currentSortMode = e.target.value;
-    renderList();
-  });
-}
-
-function renderGroupsContent() {
-  const groupsContainer = document.getElementById("groupsContainer");
-  if (!groupsContainer) return;
-
-  const q = searchQuery.trim().toLowerCase();
-
-  function sortWorksList(list) {
-    if (currentSortMode === "due") {
-      return [...list].sort((a, b) => (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99"));
-    } else if (currentSortMode === "neckToHip") {
-      return [...list].sort((a, b) => (parseFloat(b.basicOrder?.neckToHip || 0) - parseFloat(a.basicOrder?.neckToHip || 0)));
-    } else if (currentSortMode === "orderDate") {
-      return [...list].sort((a, b) => parseOrderDateFromCode(b.consultCode).localeCompare(parseOrderDateFromCode(a.consultCode)));
-    }
-    return list;
-  }
-
-  function filterWorksList(list) {
-    if (!q) return list;
-    return list.filter(w => {
-      const dogFormatted = getFormattedDogName(w.dogBaseName, w.dogSex).toLowerCase();
-      const owner = (w.owner || "").toLowerCase();
-      const event = (w.event || "").toLowerCase();
-      const code = (w.consultCode || "").toLowerCase();
-      const breed = (w.dogBreed || "").toLowerCase();
-      const ptype = (w.productType || "").toLowerCase();
-      return dogFormatted.includes(q) || owner.includes(q) || event.includes(q) || code.includes(q) || breed.includes(q) || ptype.includes(q);
-    });
-  }
-
-  const groups = [
-    { key: "active", title: "進行中の作品", class: "group-active" },
-    { key: "todo", title: "未着手の作品", class: "group-todo" },
-    { key: "completed", title: "完成した作品", class: "group-completed" },
-    { key: "delivered", title: "納品済みの作品", class: "group-delivered" },
-    { key: "canceled", title: "キャンセル済みの作品", class: "group-canceled" }
-  ];
-
-  groupsContainer.innerHTML = groups.map(g => {
-    const rawGroupList = works.filter(w => w.workStatus === g.key);
-    const filteredGroupList = filterWorksList(rawGroupList);
-    const finalGroupList = sortWorksList(filteredGroupList);
-
-    return `
-      <div class="status-group-section">
-        <div class="status-group-title ${g.class}">
-          <span>${g.title}</span>
-          <span style="font-size:12px; font-weight:normal;">${finalGroupList.length} / ${rawGroupList.length} 件</span>
-        </div>
-        ${finalGroupList.length === 0 ? `<p style="font-size:12px; color:var(--muted); padding-left:8px;">該当する作品はありません。</p>` : `
-          <div class="work-grid">
-            ${finalGroupList.map(w => renderWorkCardHtml(w)).join("")}
-          </div>
-        `}
-      </div>
-    `;
-  }).join("");
-}
-
-function renderWorkCardHtml(w) {
-  const dogFormatted = getFormattedDogName(w.dogBaseName, w.dogSex);
-  const isKimono = w.productType === "着物";
-  const pct = progressPct(w);
-  const orderDateStr = parseOrderDateFromCode(w.consultCode);
-
-  return `
-    <div class="work-card" onclick="openWork('${w.id}', 'production')">
-      <div>
-        <div class="work-top">
-          <div>
-            <div class="work-name">${escapeHtml(dogFormatted)}</div>
-            <div class="work-owner">${escapeHtml(w.owner)}様</div>
-          </div>
-          <span class="badge ${isKimono ? 'kimono' : 'cafemat'}">
-            ${w.productType}
+      <nav class="space-y-1.5" aria-label="サイドナビゲーション">
+        <button data-nav="2" class="sidebar-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] tracking-wider text-ink/80 hover:bg-enji-pale/70 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span>ホーム</span>
+        </button>
+        <button data-nav="0" class="sidebar-btn w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-[13px] tracking-wider text-ink/80 hover:bg-enji-pale/70 transition">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>制作待ち</span>
           </span>
-        </div>
-        
-        ${isKimono ? `
-          <div class="work-event">${escapeHtml(w.event || "着用イベント未設定")}</div>
-        ` : `
-          <div class="work-event-placeholder"></div>
-        `}
-      </div>
+          <span id="desk-badge-waiting" class="text-[11px] opacity-80"></span>
+        </button>
+        <button data-nav="1" class="sidebar-btn w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-[13px] tracking-wider text-ink/80 hover:bg-enji-pale/70 transition">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 14.536 8 16l1-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16"/></svg>
+            <span>制作中</span>
+          </span>
+          <span id="desk-badge-progress" class="text-[11px] opacity-80"></span>
+        </button>
+        <button data-nav="3" class="sidebar-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] tracking-wider text-ink/80 hover:bg-enji-pale/70 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.2"/></svg>
+          <span>反物一覧</span>
+        </button>
+        <button data-nav="4" class="sidebar-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13px] tracking-wider text-ink/80 hover:bg-enji-pale/70 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span>納期カレンダー</span>
+        </button>
+      </nav>
 
-      <div>
-        <div style="font-size:13px; color:var(--ink); margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
-          <span>納期: <strong style="color:var(--bordeaux); font-size:15px;">${escapeHtml(w.due || "未設定")}</strong></span>
-          <span style="font-size:11px; color:var(--muted);">首~尻: ${escapeHtml(w.basicOrder?.neckToHip || '—')}cm</span>
-        </div>
-        ${w.deliveredAt ? `<div style="font-size:10px; color:var(--blue); margin-top:2px;">納品日時: ${w.deliveredAt}</div>` : ""}
-        
-        <div class="progress-bar-bg"><span class="progress-bar-fill" style="width:${pct}%"></span></div>
-
-        <div class="work-meta">
-          <span class="consult-code-text">${escapeHtml(w.consultCode || "")}</span>
-          <span style="font-size:10px; color:var(--muted);">受注: ${orderDateStr}</span>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function openWork(id, tab = "production") {
-  activeWorkId = id;
-  currentTab = tab;
-  renderScreen();
-  window.scrollTo({ top: 0, behavior: "auto" });
-}
-
-function renderScreen() {
-  const w = getWork();
-  if (!w) return renderList();
-  if (currentTab === "production") {
-    renderProductionScreen(w);
-  } else {
-    renderOrderScreen(w);
-  }
-}
-
-// ---- 2. 制作管理画面 ----
-function renderProductionScreen(w) {
-  const dogFormatted = getFormattedDogName(w.dogBaseName, w.dogSex);
-  const isCompleted = w.workStatus === "completed";
-  const isKimono = w.productType === "着物";
-  
-  app.innerHTML = `
-    <section class="screen">
-      <div class="detail-head">
-        <button class="back-btn" onclick="renderList()">← ホーム</button>
-        <div style="font-weight:700; font-size:14px; color:var(--navy);">${escapeHtml(dogFormatted)}の制作管理</div>
-        <div></div>
-      </div>
-
-      <div class="hero-row" style="margin-top:8px;">
-        <div>
-          <h1 class="detail-dog">${escapeHtml(dogFormatted)}</h1>
-          <div class="detail-owner">${escapeHtml(w.owner)}様 ${isKimono ? `｜ ${escapeHtml(w.event || "イベント未設定")}` : ''}</div>
-        </div>
-        <button class="nav-switch-lg-btn" onclick="switchTab('order')">
-          📄 オーダー情報へ ➔
+      <div class="pt-4 border-t border-ink/10 space-y-2.5">
+        <button onclick="window.__app.openNewOrder()" class="w-full py-2.5 rounded-xl enji-grad text-silk text-[12px] tracking-wider shadow-sm hover:opacity-95 transition">
+          ＋ 案件を登録
+        </button>
+        <button onclick="window.__app.openNewFabric()" class="w-full py-2.5 rounded-xl border border-enji/25 text-enji text-[12px] tracking-wider hover:bg-enji-pale/70 transition">
+          ＋ 反物を追加
         </button>
       </div>
+    </div>
 
-      <section class="section" style="margin-top:12px;">
-        <div class="section-head">
-          <h2 class="section-title">作品全体の制作メモ</h2>
-        </div>
-        <textarea class="memo-area" oninput="saveWorkMemo(this.value)" placeholder="制作して気づいたこと、次回のための注意点、引き継ぎ事項など">${escapeHtml(w.workMemo || "")}</textarea>
-      </section>
+    <div class="space-y-2.5">
+      <a href="https://example.com" target="_blank" rel="noopener"
+         class="w-full py-2 px-3 rounded-xl border border-ink/15 text-ink/80 text-[12px] tracking-wider hover:bg-washi transition flex items-center justify-center gap-1.5">
+        <span>メインページへ</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </aside>
 
-      <section class="section">
-        <div class="section-head">
-          <h2 class="section-title">制作工程</h2>
-          <button class="section-action" onclick="openStepEditModal()">⚙ 工程を編集</button>
-        </div>
-        
-        <div class="process-list">
-          ${w.steps.map((s, index) => renderProcessCard(w, s, index)).join("")}
-        </div>
-      </section>
-
-      <section class="section" style="margin-top:32px; padding-top:16px; border-top:1px solid var(--line);">
-        <div style="background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
-          <div>
-            <span style="font-size:13px; font-weight:700; color:var(--navy);">作品全体のステータス操作:</span>
-            <div style="font-size:10px; color:var(--muted); margin-top:2px;">現在の状態: <strong>${w.workStatus}</strong></div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn-sec" onclick="promptWorkStatusChange('todo')" style="font-size:11px; padding:6px 10px;">未着手にする</button>
-            <button class="btn-sec" onclick="promptWorkStatusChange('active')" style="font-size:11px; padding:6px 10px; color:var(--amber); border-color:var(--amber);">進行中にする</button>
-            <button class="btn-success" onclick="promptWorkStatusChange('completed')" style="font-size:11px; padding:6px 10px;">✨ 完成にする</button>
-            <button class="btn-blue ${!isCompleted && w.workStatus !== 'completed' && w.workStatus !== 'delivered' ? 'disabled' : ''}" onclick="promptWorkStatusChange('delivered')" style="font-size:11px; padding:6px 10px;">📦 納品済み</button>
-            <button class="btn-danger" onclick="promptWorkStatusChange('canceled')" style="font-size:11px; padding:6px 10px;">キャンセル</button>
-          </div>
-        </div>
-      </section>
-    </section>
-  `;
-}
-
-function renderProcessCard(w, s, index) {
-  const isDone = s.status === "done";
-  const isActive = s.status === "active";
-  const photoList = w.photos.filter(p => p.stepId === s.id);
-  
-  if (!w.manualOpenStepIds) w.manualOpenStepIds = [];
-  const isPhotoOpen = isActive || w.manualOpenStepIds.includes(s.id);
-
-  const bo = w.basicOrder || {};
-  let relatedInfoHtml = "";
-  if (s.name.includes("型紙") || s.name.includes("布を決める")) {
-    relatedInfoHtml = `
-      <div class="step-related-info">
-        <div class="step-related-title">📌 オーダー基本情報 (デザイン関連)</div>
-        <div class="step-related-item"><strong>色の系統:</strong> ${escapeHtml(bo.preferredColor || '未設定')}</div>
-        <div class="step-related-item"><strong>避けてほしい絵柄:</strong> ${escapeHtml(bo.avoidPattern || 'なし')}</div>
-      </div>
-    `;
-  } else if (s.name.includes("布の準備") || s.name.includes("印付け") || s.name.includes("裁断") || s.name.includes("パーツ整理")) {
-    relatedInfoHtml = `
-      <div class="step-related-info">
-        <div class="step-related-title">📏 採寸データ</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:2px;">
-          <div>首周り: <strong>${escapeHtml(bo.neck || '—')} cm</strong></div>
-          <div>胴回り: <strong>${escapeHtml(bo.chest || '—')} cm</strong></div>
-          <div>背丈: <strong>${escapeHtml(bo.length || '—')} cm</strong></div>
-          <div>首〜お尻: <strong>${escapeHtml(bo.neckToHip || '—')} cm</strong></div>
+  <!-- ================= MAIN AREA ================= -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden h-[58px] px-4 flex items-center justify-between border-b border-enji/12 bg-silk/92 backdrop-blur-md sticky top-0 z-30 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full enji-grad flex items-center justify-center text-silk text-xs font-serif shrink-0 shadow-sm">桂</div>
+        <div class="truncate">
+          <h1 class="font-serif text-[15px] tracking-[0.14em] text-enji leading-none">アトリエ桂</h1>
+          <p class="text-[10px] tracking-[0.12em] text-ink/55 mt-0.5 leading-none">制作管理</p>
         </div>
       </div>
-    `;
-  }
+      <a href="https://example.com" target="_blank" rel="noopener"
+         class="px-3 py-1.5 rounded-full text-[11px] tracking-wider border border-enji/20 text-enji bg-washi/60 hover:bg-enji-pale transition flex items-center gap-1 shrink-0">
+        <span>メインページへ</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </header>
 
-  return `
-    <div class="process-card ${s.status} ${isActive ? 'active' : ''}">
-      <div class="process-top-bar">
-        <div class="process-info-group" onclick="handleStepStatusNext('${s.id}')">
-          <div class="process-badge-num">${isDone ? "✓" : isActive ? "▶" : index + 1}</div>
-          <div>
-            <div class="process-name">${escapeHtml(s.name)}</div>
-            <div class="process-time">目安: ${escapeHtml(s.time)}</div>
-          </div>
-        </div>
-
-        <div class="process-actions-right">
-          <button class="toggle-btn-inline" onclick="togglePhotoArea(event, '${s.id}')">
-            📷 写真・メモ (${photoList.length}) ${isPhotoOpen ? "▲" : "▼"}
-          </button>
-
-          <button class="status-display-btn ${s.status}" onclick="handleStepStatusNext('${s.id}')">
-            ${isDone ? "✓ 完了" : isActive ? "▶ 進行中" : "未着手"}
-          </button>
-        </div>
+    <!-- Unified Pager (Horizontal swipe on Mobile / Tabbed workspace on Desktop) -->
+    <main id="pager-viewport" class="flex-1">
+      <div id="pager-track">
+        <!-- Pane 0: 制作待ち -->
+        <section class="tab-pane no-scrollbar" data-pane="0" id="pane-waiting"></section>
+        <!-- Pane 1: 制作中 -->
+        <section class="tab-pane no-scrollbar" data-pane="1" id="pane-progress"></section>
+        <!-- Pane 2: ホーム (Default) -->
+        <section class="tab-pane no-scrollbar desktop-active" data-pane="2" id="pane-home"></section>
+        <!-- Pane 3: 反物 -->
+        <section class="tab-pane no-scrollbar" data-pane="3" id="pane-fabrics"></section>
+        <!-- Pane 4: カレンダー -->
+        <section class="tab-pane no-scrollbar" data-pane="4" id="pane-calendar"></section>
       </div>
+    </main>
+  </div>
 
-      <div class="process-photos-container ${isPhotoOpen ? 'open' : ''}">
-        <div class="toggle-inner-grid">
-          <div>
-            <div style="font-size:11px; font-weight:700; color:var(--navy); margin-bottom:6px;">顧客共有用 写真 (タップして拡大・メモ編集)</div>
-            <div class="photo-3col-grid">
-              ${photoList.map(p => {
-                const memoTrim = String(p.memo || "").trim();
-                return `
-                  <div class="photo-item-card">
-                    <div class="photo-thumb" onclick="openImageModal(works.find(x => x.id === '${w.id}').photos.find(item => item.id === '${p.id}'))">
-                      <button class="photo-del-btn" title="写真を削除" onclick="deleteStepPhoto(event, '${p.id}')">✕</button>
-                      <img src="${escapeHtml(p.src)}" alt="工程写真">
-                    </div>
-                    <div class="photo-memo-preview-box ${memoTrim ? '' : 'empty'}" onclick="openImageModal(works.find(x => x.id === '${w.id}').photos.find(item => item.id === '${p.id}'))" title="タップしてメモを編集">
-                      ${memoTrim ? escapeHtml(memoTrim) : '写真メモを追加...'}
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-              <button class="add-photo-btn-square" onclick="triggerAddPhoto(event, '${s.id}')">
-                <span style="font-size:16px;">＋</span><span>写真追加</span>
+  <!-- ================= MOBILE BOTTOM NAV (Home Centered) ================= -->
+  <nav id="bottom-nav" class="lg:hidden" aria-label="モバイルナビゲーション">
+    <div class="grid grid-cols-5 items-end h-[66px] px-1 pt-1">
+      <button data-nav="0" class="mobile-nav-btn flex flex-col items-center justify-center pb-2 text-ink/55 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="nav-label text-[10px] mt-1 tracking-wide">制作待ち</span>
+      </button>
+      <button data-nav="1" class="mobile-nav-btn flex flex-col items-center justify-center pb-2 text-ink/55 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 14.536 8 16l1-5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16"/></svg>
+        <span class="nav-label text-[10px] mt-1 tracking-wide">制作中</span>
+      </button>
+      <button data-nav="2" class="mobile-nav-btn flex flex-col items-center justify-center pb-1.5 -mt-2 transition">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center enji-grad text-silk shadow-md border-2 border-silk">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        </div>
+        <span class="nav-label text-[10px] mt-0.5 font-medium tracking-wider text-enji">ホーム</span>
+      </button>
+      <button data-nav="3" class="mobile-nav-btn flex flex-col items-center justify-center pb-2 text-ink/55 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.2"/></svg>
+        <span class="nav-label text-[10px] mt-1 tracking-wide">反物</span>
+      </button>
+      <button data-nav="4" class="mobile-nav-btn flex flex-col items-center justify-center pb-2 text-ink/55 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span class="nav-label text-[10px] mt-1 tracking-wide">カレンダー</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modals & Custom Confirm Dialog Root -->
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-[72px] lg:top-auto lg:bottom-7 left-1/2 lg:left-auto lg:right-7 -translate-x-1/2 lg:translate-x-0 z-[70] px-5 py-2.5 rounded-full enji-grad text-silk text-xs tracking-wider shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'atelier_katsura_unified_v3';
+      const STATUS_FLOW = ['打ち合わせ中', '制作待ち', '制作中', '完成', '納品済み'];
+      const COLOR_GROUPS = ['全正絹', '臙脂・赤系', '藍・紺系', '生成り・金茶系', '黒・墨系', 'その他'];
+
+      const svgPlaceholder = (bg, fg, label) => {
+        const s = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${fg}"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/><text x="240" y="168" text-anchor="middle" fill="#F9F6F0" font-family="serif" font-size="24" letter-spacing="4">${label}</text></svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(s);
+      };
+
+      const defaultState = {
+        activeTab: 2,
+        searchQuery: '',
+        selectedColorGroup: null, // 通信節約のため初期未選択を維持
+        calendarMonth: '2026-12',
+        selectedDate: null,
+        orders: [
+          {
+            id: 'ORD-101',
+            customerName: '佐藤 凛様',
+            petName: 'こむぎ（チワワ）',
+            productType: '着物',
+            fabricId: 'FAB-01',
+            fabricName: '正絹・絞り臙脂（花紋）',
+            status: '制作中',
+            dueDate: '2027-01-08',
+            price: 68000,
+            paymentStatus: '入金済み',
+            paulowniaBox: true,
+            hanger: true,
+            measurements: '首回り 19cm / 胴回り 31cm / 着丈 24cm',
+            notes: 'お正月・成人式フォト撮影用。襟元の重ねを少し深めに仕立てる。',
+            photos: [
+              { id: 'P-1', url: svgPlaceholder('#6B1D2F', '#9E4A5C', '仮縫い正面'), memo: '首回りのゆとりは指1本分で確定。' },
+              { id: 'P-2', url: svgPlaceholder('#4D1422', '#A88754', '帯合わせ案'), memo: '金茶の帯留め候補。光の当たり方で確認済み。' }
+            ]
+          },
+          {
+            id: 'ORD-102',
+            customerName: '高橋 健一様',
+            petName: 'ゆず（トイプードル）',
+            productType: '着物',
+            fabricId: 'FAB-02',
+            fabricName: 'アンティーク正絹・藍流水',
+            status: '制作待ち',
+            dueDate: '2027-01-18',
+            price: 72000,
+            paymentStatus: '未入金',
+            paulowniaBox: true,
+            hanger: false,
+            measurements: '首回り 22cm / 胴回り 36cm / 着丈 28cm',
+            notes: '春先の家族写真用。立体ドレープ部分は柔らかめの芯地を使用。',
+            photos: [
+              { id: 'P-3', url: svgPlaceholder('#1F3552', '#6B1D2F', '反物裁断前'), memo: '右肩側に流水のメイン柄を配置予定。' }
+            ]
+          },
+          {
+            id: 'ORD-103',
+            customerName: '中村 美咲様',
+            petName: 'まる（マルチーズ）',
+            productType: 'カフェマット',
+            fabricId: 'FAB-03',
+            fabricName: '正絹・生成り金茶紋',
+            status: '打ち合わせ中',
+            dueDate: '2027-01-25',
+            price: 18500,
+            paymentStatus: '未入金',
+            paulowniaBox: false,
+            hanger: false,
+            measurements: '幅 45cm × 奥行 38cm（セミカスタム）',
+            notes: '裏地は滑りにくい生成り系。持ち運び用の紐を付けるか確認中。',
+            photos: []
+          },
+          {
+            id: 'ORD-104',
+            customerName: '伊藤 彩乃様',
+            petName: 'あんこ（チワマル）',
+            productType: '着物',
+            fabricId: 'FAB-01',
+            fabricName: '正絹・絞り臙脂（花紋）',
+            status: '完成',
+            dueDate: '2026-12-30',
+            price: 65000,
+            paymentStatus: '入金済み',
+            paulowniaBox: true,
+            hanger: true,
+            measurements: '首回り 20cm / 胴回り 33cm / 着丈 25cm',
+            notes: '最終検品・撮影完了。特注桐箱へ収めて発送準備中。',
+            photos: [
+              { id: 'P-4', url: svgPlaceholder('#6B1D2F', '#A88754', '完成正面'), memo: '発送前最終確認ショット。桐箱梱包OK。' }
+            ]
+          },
+          {
+            id: 'ORD-105',
+            customerName: '渡辺 陽子様',
+            petName: 'ぽてと（ポメラニアン）',
+            productType: '着物',
+            fabricId: 'FAB-04',
+            fabricName: '正絹・墨桜文様',
+            status: '納品済み',
+            dueDate: '2026-12-10',
+            price: 70000,
+            paymentStatus: '入金済み',
+            paulowniaBox: true,
+            hanger: true,
+            measurements: '首回り 24cm / 胴回り 39cm / 着丈 27cm',
+            notes: 'ご満足の連絡あり。春の撮影写真をご提供予定。',
+            photos: []
+          },
+          {
+            id: 'ORD-106',
+            customerName: '小林 誠様',
+            petName: 'そら（ミニチュアダックス）',
+            productType: '着物',
+            fabricId: 'FAB-02',
+            fabricName: 'アンティーク正絹・藍流水',
+            status: 'キャンセル',
+            dueDate: '2027-02-02',
+            price: 66000,
+            paymentStatus: '未入金',
+            paulowniaBox: false,
+            hanger: false,
+            measurements: '首回り 25cm / 胴回り 40cm / 着丈 34cm',
+            notes: 'ご都合によりキャンセル（36着カウント対象外）。',
+            photos: []
+          }
+        ],
+        fabrics: [
+          {
+            id: 'FAB-01',
+            name: '正絹・絞り臙脂（花紋）',
+            colorGroup: '臙脂・赤系',
+            stockStatus: '残りわずか',
+            lengthCm: 240,
+            widthCm: 36,
+            memo: '艶のある深い臙脂。小型犬着物あと1〜2着分。',
+            photos: [
+              { id: 'FP-1', url: svgPlaceholder('#6B1D2F', '#9E4A5C', '絞り臙脂'), memo: '自然光下での発色。実際の色味に最も近い。' }
+            ]
+          },
+          {
+            id: 'FAB-02',
+            name: 'アンティーク正絹・藍流水',
+            colorGroup: '藍・紺系',
+            stockStatus: '在庫あり',
+            lengthCm: 480,
+            widthCm: 37,
+            memo: '繊細な流水柄。着物・帯飾りどちらも映える。',
+            photos: [
+              { id: 'FP-2', url: svgPlaceholder('#1F3552', '#4D1422', '藍流水'), memo: '端にわずかな経年折れあり（裁断時に回避可能）。' }
+            ]
+          },
+          {
+            id: 'FAB-03',
+            name: '正絹・生成り金茶紋',
+            colorGroup: '生成り・金茶系',
+            stockStatus: '在庫あり',
+            lengthCm: 360,
+            widthCm: 36,
+            memo: 'カフェマットにも好相性の落ち着いた織り。',
+            photos: [
+              { id: 'FP-3', url: svgPlaceholder('#A88754', '#6B1D2F', '生成り金茶'), memo: '裏地と合わせた際の厚みチェック済み。' }
+            ]
+          },
+          {
+            id: 'FAB-04',
+            name: '正絹・墨桜文様',
+            colorGroup: '黒・墨系',
+            stockStatus: '予約済み',
+            lengthCm: 210,
+            widthCm: 36,
+            memo: '引き締まった黒地に淡い桜の織り出し。',
+            photos: []
+          }
+        ]
+      };
+
+      const loadState = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return { ...structuredClone(defaultState), ...parsed, activeTab: 2 };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      };
+
+      let state = loadState();
+      const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+      const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const formatYen = (n) => '¥' + Number(n || 0).toLocaleString('ja-JP');
+
+      const showToast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.opacity = '0'; }, 2400);
+      };
+
+      // In-app styled confirmation dialog (replaces harsh native confirm)
+      const askConfirm = ({ title, message, confirmText = '変更する', cancelText = 'やめる', danger = false }) => {
+        return new Promise((resolve) => {
+          const root = document.getElementById('confirm-root');
+          root.innerHTML = `
+            <div class="fixed inset-0 z-[80] modal-backdrop flex items-center justify-center p-5">
+              <div class="w-full max-w-sm rounded-3xl bg-silk border border-enji/20 p-6 shadow-2xl space-y-4">
+                <h4 class="font-serif text-[18px] text-enji">${esc(title)}</h4>
+                <p class="text-[13px] text-ink/80 leading-relaxed whitespace-pre-line">${esc(message)}</p>
+                <div class="flex gap-2.5 pt-2">
+                  <button id="cfm-cancel" class="flex-1 py-2.5 rounded-xl border border-ink/15 text-ink/75 text-[13px] hover:bg-washi transition">${esc(cancelText)}</button>
+                  <button id="cfm-ok" class="flex-1 py-2.5 rounded-xl text-silk text-[13px] tracking-wider shadow-sm transition ${danger ? 'bg-enji-deep hover:bg-enji' : 'enji-grad hover:opacity-95'}">${esc(confirmText)}</button>
+                </div>
+              </div>
+            </div>
+          `;
+          const cleanup = (val) => { root.innerHTML = ''; resolve(val); };
+          document.getElementById('cfm-cancel').onclick = () => cleanup(false);
+          document.getElementById('cfm-ok').onclick = () => cleanup(true);
+        });
+      };
+
+      const getStatusBadgeStyle = (status) => {
+        switch (status) {
+          case '打ち合わせ中': return 'bg-enji-pale text-enji-light border border-enji-light/30';
+          case '制作待ち': return 'bg-enji-pale text-enji border border-enji/30';
+          case '制作中': return 'bg-kincha-pale text-ink border border-kincha/60';
+          case '完成': return 'enji-grad text-silk border border-transparent';
+          case '納品済み': return 'bg-ai-pale text-ai border border-ai/30';
+          case 'キャンセル': return 'bg-ink/8 text-ink/50 border border-ink/15 line-through';
+          default: return 'bg-enji-pale text-enji';
+        }
+      };
+
+      const getProductBadge = (type) => type === '着物'
+        ? `<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-enji/10 text-enji border border-enji/25 tracking-wider">着物</span>`
+        : `<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-ai/10 text-ai border border-ai/25 tracking-wider">${esc(type)}</span>`;
+
+      const computeAnnualProgress = () => {
+        const kimonoActive = state.orders.filter(o => o.productType === '着物' && o.status !== 'キャンセル');
+        const otherActive = state.orders.filter(o => o.productType !== '着物' && o.status !== 'キャンセル');
+        const completed = kimonoActive.filter(o => o.status === '完成' || o.status === '納品済み').length;
+        return {
+          totalKimono: kimonoActive.length,
+          completedKimono: completed,
+          otherCount: otherActive.length,
+          limit: 36,
+          pct: Math.min(100, Math.round((kimonoActive.length / 36) * 100))
+        };
+      };
+
+      const renderOrderCard = (o) => {
+        const photoCount = (o.photos || []).length;
+        const memoCount = (o.photos || []).filter(p => (p.memo || '').trim()).length;
+        return `
+          <article onclick="window.__app.openOrderDetail('${o.id}')" class="card-surface rounded-2xl p-4 cursor-pointer active:scale-[0.99] lg:hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${getProductBadge(o.productType)}
+                  <span class="text-[10px] px-2.5 py-0.5 rounded-full ${getStatusBadgeStyle(o.status)}">${esc(o.status)}</span>
+                  ${o.paymentStatus === '入金済み'
+                    ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-ai-pale text-ai border border-ai/20">入金済</span>`
+                    : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-enji/8 text-enji-light border border-enji/15">未入金</span>`
+                  }
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-[10px] text-ink/50 leading-none">納期</p>
+                  <p class="text-[12px] font-medium text-ai mt-0.5">${esc(o.dueDate || '未設定')}</p>
+                </div>
+              </div>
+              <h3 class="font-serif text-[16px] text-ink mt-2.5 truncate">${esc(o.customerName)}</h3>
+              <p class="text-[12px] text-ink/65 mt-0.5 truncate">${esc(o.petName || '愛犬名未登録')} ・ ${esc(o.fabricName || '反物未定')}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-ink/8 flex items-center justify-between text-[11px] text-ink/60">
+              <div class="flex items-center gap-3">
+                <span>写真 ${photoCount}件</span>
+                <span>写真メモ ${memoCount}件</span>
+                <span>${o.paulowniaBox ? '桐箱' : '箱なし'}</span>
+              </div>
+              <span class="text-enji font-medium">${formatYen(o.price)}</span>
+            </div>
+          </article>
+        `;
+      };
+
+      const renderHome = () => {
+        const p = computeAnnualProgress();
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        const meetingCount = state.orders.filter(o => o.status === '打ち合わせ中').length;
+        const waitingCount = state.orders.filter(o => o.status === '制作待ち').length;
+        const progressCount = state.orders.filter(o => o.status === '制作中').length;
+        const doneCount = state.orders.filter(o => o.status === '完成').length;
+
+        const filtered = state.orders.filter(o => {
+          if (!q) return true;
+          return [o.customerName, o.petName, o.fabricName, o.status, o.notes, o.id, o.productType, o.measurements]
+            .some(v => (v || '').toLowerCase().includes(q));
+        }).sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
+
+        document.getElementById('pane-home').innerHTML = `
+          <div class="space-y-5">
+            <div class="hidden lg:flex items-end justify-between">
+              <div>
+                <p class="text-[11px] tracking-[0.18em] text-ink/50">DASHBOARD</p>
+                <h2 class="font-serif text-[26px] text-enji tracking-wider mt-0.5">ホーム</h2>
+              </div>
+              <button onclick="window.__app.openNewOrder()" class="px-4 py-2 rounded-full enji-grad text-silk text-[12px] tracking-wider shadow-sm hover:opacity-95 transition">
+                ＋ 案件を登録
               </button>
             </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <!-- Annual 36 Kimono Progress -->
+              <div class="lg:col-span-2 card-surface rounded-2xl p-4 lg:p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-[10px] tracking-[0.18em] text-kincha font-medium">ANNUAL EDITION</p>
+                    <h2 class="font-serif text-[16px] lg:text-[17px] text-enji mt-0.5">年間制作枠（着物限定）</h2>
+                  </div>
+                  <button onclick="window.__app.openNewOrder()" class="lg:hidden px-3 py-1.5 rounded-full enji-grad text-silk text-[11px] tracking-wider shadow-sm active:scale-95 transition shrink-0">
+                    ＋ 案件を登録
+                  </button>
+                  <span class="hidden lg:inline text-[12px] text-ai">完成・納品 ${p.completedKimono}着</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-3">
+                  <span class="font-serif text-[34px] lg:text-[38px] leading-none text-enji">${p.totalKimono}</span>
+                  <span class="text-[13px] text-ink/55">/ ${p.limit} 着</span>
+                  <span class="ml-auto text-[11px] text-ai lg:hidden">完成・納品 ${p.completedKimono}着</span>
+                </div>
+                <div class="w-full h-2.5 lg:h-3 rounded-full bg-ink/8 overflow-hidden mt-3">
+                  <div class="h-full rounded-full progress-grad transition-all duration-500" style="width:${p.pct}%"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] text-ink/55">
+                  <span>※ キャンセル除外・着物のみ集計</span>
+                  <span>他製品（カフェマット等） ${p.otherCount}件</span>
+                </div>
+              </div>
+
+              <!-- Status Summary -->
+              <div class="grid grid-cols-4 lg:grid-cols-2 gap-2.5">
+                <div class="card-surface rounded-xl lg:rounded-2xl py-2.5 lg:py-3.5 px-1 text-center">
+                  <p class="text-[10px] lg:text-[11px] text-ink/55">打合せ</p>
+                  <p class="font-serif text-[19px] lg:text-[24px] text-enji-light mt-0.5">${meetingCount}</p>
+                </div>
+                <button onclick="window.__app.goTab(0)" class="card-surface rounded-xl lg:rounded-2xl py-2.5 lg:py-3.5 px-1 text-center active:scale-95 lg:hover:shadow-md transition">
+                  <p class="text-[10px] lg:text-[11px] text-enji">制作待ち</p>
+                  <p class="font-serif text-[19px] lg:text-[24px] text-enji mt-0.5">${waitingCount}</p>
+                </button>
+                <button onclick="window.__app.goTab(1)" class="card-surface rounded-xl lg:rounded-2xl py-2.5 lg:py-3.5 px-1 text-center active:scale-95 lg:hover:shadow-md transition">
+                  <p class="text-[10px] lg:text-[11px] text-kincha font-medium">制作中</p>
+                  <p class="font-serif text-[19px] lg:text-[24px] text-ink mt-0.5">${progressCount}</p>
+                </button>
+                <div class="card-surface rounded-xl lg:rounded-2xl py-2.5 lg:py-3.5 px-1 text-center">
+                  <p class="text-[10px] lg:text-[11px] text-ai">完成</p>
+                  <p class="font-serif text-[19px] lg:text-[24px] text-ai mt-0.5">${doneCount}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Bar (Moved to Home) -->
+            <div class="flex items-center gap-3">
+              <div class="relative flex-1 max-w-2xl">
+                <svg class="w-4 h-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                <input id="home-search-input" type="search" value="${esc(state.searchQuery)}"
+                  placeholder="顧客名・愛犬名・反物・採寸・メモで検索"
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl card-solid text-[14px] text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-enji/25" />
+              </div>
+              ${q ? `<button onclick="window.__app.clearSearch()" class="text-[12px] text-enji-light underline shrink-0">クリア</button>` : ''}
+            </div>
+
+            <!-- Orders Grid / List -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between px-0.5">
+                <h3 class="font-serif text-[15px] text-enji tracking-wider">${q ? `検索結果（${filtered.length}件）` : `全案件一覧（${filtered.length}件）`}</h3>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                ${filtered.length
+                  ? filtered.map(renderOrderCard).join('')
+                  : `<div class="col-span-full card-surface rounded-2xl p-8 text-center text-[13px] text-ink/55">該当する案件はありません。</div>`
+                }
+              </div>
+            </div>
           </div>
-          <div class="step-right-col">
-            <textarea class="step-memo-input" oninput="saveStepMemo('${s.id}', this.value)" placeholder="この工程でのこだわり・気付きを入力...">${escapeHtml(s.memo || "")}</textarea>
-            ${relatedInfoHtml}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
+        `;
 
-function handleStepStatusNext(stepId) {
-  const w = getWork();
-  if (!w) return;
-  const step = w.steps.find(s => s.id === stepId);
-  if (!step) return;
+        const input = document.getElementById('home-search-input');
+        input.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderHome();
+          const ni = document.getElementById('home-search-input');
+          ni.focus();
+          ni.setSelectionRange(pos, pos);
+        });
+      };
 
-  if (step.status === "todo") {
-    step.status = "active";
-    renderScreen();
-  } else if (step.status === "active") {
-    pendingDoneStepId = stepId;
-    document.getElementById("doneTargetName").innerText = step.name;
-    document.getElementById("doneModalMemo").value = step.memo || "";
-    document.getElementById("doneConfirmModal").classList.add("open");
-  } else if (step.status === "done") {
-    if (confirm(`「${step.name}」を未着手に戻しますか？`)) {
-      step.status = "todo";
-      renderScreen();
-    }
-  }
-}
-
-function closeDoneModal() {
-  document.getElementById("doneConfirmModal").classList.remove("open");
-  pendingDoneStepId = null;
-}
-
-function confirmDoneProcess() {
-  const w = getWork();
-  if (!w || !pendingDoneStepId) return;
-  const step = w.steps.find(s => s.id === pendingDoneStepId);
-  if (step) {
-    step.status = "done";
-    step.memo = document.getElementById("doneModalMemo").value;
-  }
-  closeDoneModal();
-  renderScreen();
-}
-
-function togglePhotoArea(e, stepId) {
-  e.stopPropagation();
-  const w = getWork();
-  if (!w) return;
-  if (!w.manualOpenStepIds) w.manualOpenStepIds = [];
-
-  const idx = w.manualOpenStepIds.indexOf(stepId);
-  if (idx >= 0) {
-    w.manualOpenStepIds.splice(idx, 1);
-  } else {
-    w.manualOpenStepIds.push(stepId);
-  }
-  renderScreen();
-}
-
-function deleteStepPhoto(e, photoId) {
-  e.stopPropagation();
-  const w = getWork();
-  if (!w) return;
-  if (confirm("この工程写真を削除しますか？")) {
-    w.photos = w.photos.filter(p => p.id !== photoId);
-    renderScreen();
-  }
-}
-
-function deleteClientPhoto(e, photoId) {
-  e.stopPropagation();
-  const w = getWork();
-  if (!w) return;
-  if (confirm("この顧客送付写真を削除しますか？")) {
-    w.clientPhotos = w.clientPhotos.filter(p => p.id !== photoId);
-    renderScreen();
-  }
-}
-
-function saveStepMemo(stepId, val) {
-  const w = getWork();
-  if (!w) return;
-  const step = w.steps.find(s => s.id === stepId);
-  if (step) step.memo = val;
-}
-
-function saveWorkMemo(val) {
-  const w = getWork();
-  if (w) w.workMemo = val;
-}
-
-function promptWorkStatusChange(targetStatus) {
-  const w = getWork();
-  if (!w) return;
-  const dogFormatted = getFormattedDogName(w.dogBaseName, w.dogSex);
-
-  pendingTargetWorkStatus = targetStatus;
-  
-  const titleEl = document.getElementById("workModalTitle");
-  const msgEl = document.getElementById("workModalMessage");
-  const warnEl = document.getElementById("workModalWarning");
-  const subEl = document.getElementById("workModalSubText");
-  const confirmBtn = document.getElementById("workModalConfirmBtn");
-
-  warnEl.style.display = "none";
-  warnEl.innerHTML = "";
-
-  if (targetStatus === "todo") {
-    titleEl.innerText = "📌 未着手への変更確認";
-    msgEl.innerText = `「${dogFormatted}」の作品を『未着手』に戻しますか？`;
-    subEl.innerText = "変更後、ホーム画面の未着手グループに移動します。";
-    confirmBtn.className = "btn-sec";
-    confirmBtn.innerText = "未着手にする";
-  } else if (targetStatus === "active") {
-    titleEl.innerText = "▶ 進行中への変更確認";
-    msgEl.innerText = `「${dogFormatted}」の作品を『進行中』にしますか？`;
-    subEl.innerText = "変更後、ホーム画面の進行中グループに移動します。";
-    confirmBtn.className = "btn-sec";
-    confirmBtn.innerText = "進行中にする";
-    confirmBtn.style.color = "var(--amber)";
-  } else if (targetStatus === "completed") {
-    titleEl.innerText = "✨ 作品の完成確認";
-    msgEl.innerText = `「${dogFormatted}」の作品を『完成』にしますか？`;
-    subEl.innerText = "完成に変更後、自動的に作品一覧（ホーム）に戻ります。";
-    confirmBtn.className = "btn-success";
-    confirmBtn.innerText = "完成にする";
-
-    const uncompleted = w.steps.filter(s => s.status !== "done");
-    if (uncompleted.length > 0) {
-      warnEl.style.display = "block";
-      warnEl.innerHTML = `⚠️ 未完了の工程が ${uncompleted.length} 件残っています：<br>・` + 
-        uncompleted.map(s => `${s.name} (${s.status === 'active' ? '進行中' : '未着手'})`).join("<br>・");
-    }
-
-  } else if (targetStatus === "delivered") {
-    titleEl.innerText = "📦 納品の確認";
-    msgEl.innerText = `「${dogFormatted}」の作品を『納品済み』にしますか？`;
-    subEl.innerText = "納品済みに変更後、自動的に作品一覧（ホーム）に戻ります。";
-    confirmBtn.className = "btn-blue";
-    confirmBtn.innerText = "納品済みにする";
-
-  } else if (targetStatus === "canceled") {
-    titleEl.innerText = "⚠️ キャンセル確認";
-    msgEl.innerText = `「${dogFormatted}」の注文を『キャンセル済み』にしますか？`;
-    subEl.innerText = "キャンセル変更後、自動的に作品一覧（ホーム）に戻ります。";
-    confirmBtn.className = "btn-danger";
-    confirmBtn.innerText = "キャンセル済みにする";
-  }
-
-  document.getElementById("workStatusConfirmModal").classList.add("open");
-}
-
-function closeWorkStatusModal() {
-  document.getElementById("workStatusConfirmModal").classList.remove("open");
-  pendingTargetWorkStatus = null;
-}
-
-function executeWorkStatusChange() {
-  const w = getWork();
-  if (!w || !pendingTargetWorkStatus) return;
-
-  w.workStatus = pendingTargetWorkStatus;
-  
-  if (pendingTargetWorkStatus === "delivered") {
-    const now = new Date();
-    w.deliveredAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  }
-
-  closeWorkStatusModal();
-  renderList();
-}
-
-function triggerAddPhoto(e, stepId) {
-  e.stopPropagation();
-  pendingPhotoStepId = stepId;
-  picker.value = "";
-  picker.click();
-}
-
-picker.addEventListener("change", (e) => {
-  const w = getWork();
-  if (!w || !pendingPhotoStepId) return;
-  const files = [...e.target.files];
-  files.forEach(file => {
-    w.photos.push({
-      id: "p_" + Date.now() + "_" + Math.random().toString(36).substring(2, 5),
-      stepId: pendingPhotoStepId,
-      src: URL.createObjectURL(file),
-      memo: ""
-    });
-  });
-  if (!w.manualOpenStepIds) w.manualOpenStepIds = [];
-  if (!w.manualOpenStepIds.includes(pendingPhotoStepId)) {
-    w.manualOpenStepIds.push(pendingPhotoStepId);
-  }
-  pendingPhotoStepId = null;
-  renderScreen();
-});
-
-// ---- 3. オーダー情報ページ ----
-function switchTab(tab) {
-  currentTab = tab;
-  renderScreen();
-  window.scrollTo({ top: 0, behavior: "auto" });
-}
-
-function requestAdminModeToggle() {
-  if (isOrderAdminEditMode) {
-    isOrderAdminEditMode = false;
-    renderScreen();
-  } else {
-    document.getElementById("adminModeConfirmModal").classList.add("open");
-  }
-}
-
-function closeAdminModeModal() {
-  document.getElementById("adminModeConfirmModal").classList.remove("open");
-}
-
-function confirmAdminModeChange() {
-  isOrderAdminEditMode = true;
-  closeAdminModeModal();
-  renderScreen();
-}
-
-function renderOrderScreen(w) {
-  const bo = w.basicOrder || {};
-  let clientPhotos = w.clientPhotos || [];
-  clientPhotos = clientPhotos.map((item, idx) => {
-    if (typeof item === 'string') {
-      return { id: "cp_old_" + idx, src: item, memo: "" };
-    }
-    return item;
-  });
-  w.clientPhotos = clientPhotos;
-
-  const dogFormatted = getFormattedDogName(w.dogBaseName, w.dogSex);
-  const isKimono = w.productType === "着物";
-  
-  app.innerHTML = `
-    <section class="screen">
-      <div class="detail-head">
-        <button class="back-btn" onclick="renderList()">← ホーム</button>
-        <div style="font-weight:700; font-size:14px; color:var(--navy);">${escapeHtml(dogFormatted)}のオーダー情報</div>
-        <div></div>
-      </div>
-
-      <div class="hero-row" style="margin-top:8px;">
-        <div>
-          <h1 class="detail-dog">${escapeHtml(dogFormatted)}のオーダー詳細</h1>
-          <div class="detail-owner">注文者: ${escapeHtml(w.owner)}様 ｜ 相談コード: <span style="font-family:monospace; font-weight:700;">${escapeHtml(w.consultCode || "")}</span></div>
-        </div>
-        <button class="nav-switch-lg-btn" onclick="switchTab('production')">
-          ✂ 制作管理画面へ ➔
-        </button>
-      </div>
-
-      <div class="order-sec-card">
-        <div class="order-sec-title">
-          <span>A. 基本情報 (Webフォーム・予約データ)</span>
-          <div style="display:flex; align-items:center; gap:8px;">
-            ${isOrderAdminEditMode ? `
-              <button class="btn-sec" style="padding:4px 10px; font-size:11px;" onclick="duplicateWork('${w.id}')" title="同じワンちゃんで新規オーダーをコピー作成">
-                📋 この注文をコピー
+      const renderStatusPane = (paneId, title, subtitle, statusKey) => {
+        const list = state.orders
+          .filter(o => o.status === statusKey)
+          .sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
+        document.getElementById(paneId).innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <h2 class="font-serif text-[21px] lg:text-[26px] text-enji tracking-wider">${title}</h2>
+                <p class="text-[11px] lg:text-[12px] text-ink/55 mt-0.5">${subtitle}（${list.length}件）</p>
+              </div>
+              <button onclick="window.__app.openNewOrder('${statusKey}')" class="px-3.5 py-2 rounded-full enji-grad text-silk text-[11px] lg:text-[12px] tracking-wider shadow-sm active:scale-95 transition shrink-0">
+                ＋ 新規
               </button>
-              <span style="color:var(--red); font-size:11px; font-weight:bold;">[管理者編集中]</span>
-            ` : '<span style="color:var(--muted); font-size:11px;">[閲覧専用]</span>'}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              ${list.length
+                ? list.map(renderOrderCard).join('')
+                : `<div class="col-span-full card-surface rounded-2xl p-10 text-center text-[13px] text-ink/55">現在「${statusKey}」の案件はありません。</div>`
+              }
+            </div>
           </div>
-        </div>
+        `;
+      };
 
-        <div class="dog-profile-row-lg">
-          <div class="dog-avatar-wrap">
-            <img class="dog-avatar-lg" src="${escapeHtml(bo.photo || 'https://via.placeholder.com/150')}" alt="愛犬写真">
-            ${isOrderAdminEditMode ? `
-              <div class="dog-avatar-overlay-btn" onclick="triggerChangeDogAvatar()">
-                <span>📷</span>
-                <span>写真変更</span>
-              </div>
-            ` : ''}
-          </div>
-          
-          <div style="flex:1; min-width:280px;">
-            ${isOrderAdminEditMode ? `
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">犬の名前 (ベース)</label>
-                  <input type="text" value="${escapeHtml(w.dogBaseName || '')}" onchange="updateDogBaseName(this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px; font-weight:700;">
-                </div>
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">性別 (自動判定)</label>
-                  <select onchange="updateDogSex(this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                    <option value="女の子" ${w.dogSex === '女の子' ? 'selected' : ''}>女の子 (ちゃん)</option>
-                    <option value="男の子" ${w.dogSex === '男の子' ? 'selected' : ''}>男の子 (くん)</option>
-                  </select>
-                </div>
-              </div>
+      const renderFabrics = () => {
+        const selected = state.selectedColorGroup;
+        const filtered = !selected
+          ? []
+          : selected === '全正絹'
+            ? state.fabrics
+            : state.fabrics.filter(f => f.colorGroup === selected);
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">犬種</label>
-                  <input type="text" value="${escapeHtml(w.dogBreed || '')}" onchange="updateWorkField('dogBreed', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">体重</label>
-                  <input type="text" value="${escapeHtml(w.weight || '')}" onchange="updateWorkField('weight', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
+        document.getElementById('pane-fabrics').innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <h2 class="font-serif text-[21px] lg:text-[26px] text-enji tracking-wider">反物一覧</h2>
+                <p class="text-[11px] lg:text-[12px] text-ink/55 mt-0.5">在庫と写真・写真ごとのメモ管理</p>
               </div>
+              <button onclick="window.__app.openNewFabric()" class="px-3.5 py-2 rounded-full enji-grad text-silk text-[11px] lg:text-[12px] tracking-wider shadow-sm active:scale-95 transition shrink-0">
+                ＋ 反物を追加
+              </button>
+            </div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">色の系統</label>
-                  <input type="text" value="${escapeHtml(bo.preferredColor || '')}" onchange="updateBasicOrder('preferredColor', this.value)" placeholder="例: 赤・ゴールド系" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">避けてほしい絵柄</label>
-                  <input type="text" value="${escapeHtml(bo.avoidPattern || '')}" onchange="updateBasicOrder('avoidPattern', this.value)" placeholder="例: 黒地の暗い柄" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-              </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${COLOR_GROUPS.map(g => {
+                const active = selected === g;
+                return `<button onclick="window.__app.selectColorGroup('${g}')"
+                  class="px-3.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-[12px] tracking-wide transition ${active ? 'enji-grad text-silk shadow-sm' : 'card-surface text-ink/80 hover:bg-enji-pale/70'}">
+                  ${g}
+                </button>`;
+              }).join('')}
+              ${selected ? `<button onclick="window.__app.selectColorGroup(null)" class="text-[11px] text-enji-light underline ml-1">選択解除</button>` : ''}
+            </div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">飼い主のお名前</label>
-                  <input type="text" value="${escapeHtml(w.owner || '')}" onchange="updateWorkField('owner', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">連絡ツール</label>
-                  <select onchange="updateWorkField('contactTool', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                    <option value="LINE" ${w.contactTool === 'LINE' ? 'selected' : ''}>LINE</option>
-                    <option value="メール" ${w.contactTool === 'メール' ? 'selected' : ''}>メール</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">着用予定イベント</label>
-                  <input type="text" value="${escapeHtml(w.event || '')}" onchange="updateWorkField('event', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-                <div>
-                  <label style="font-size:11px; font-weight:700; color:var(--navy);">納期</label>
-                  <input type="date" value="${escapeHtml(w.due || '')}" onchange="updateWorkField('due', this.value)" style="width:100%; border:1px solid var(--line); border-radius:6px; padding:6px; font-size:13px;">
-                </div>
-              </div>
-
-              <div style="font-size:12px; font-weight:700; color:var(--navy); margin-top:14px; margin-bottom:6px;">採寸サイズ</div>
-              <div class="info-grid-edit">
-                <div class="info-cell-edit">
-                  <label>首周り</label>
-                  <div class="input-with-unit"><input type="text" value="${escapeHtml(bo.neck||'')}" onchange="updateBasicOrder('neck', this.value)"><span class="unit">cm</span></div>
-                </div>
-                <div class="info-cell-edit">
-                  <label>胴回り</label>
-                  <div class="input-with-unit"><input type="text" value="${escapeHtml(bo.chest||'')}" onchange="updateBasicOrder('chest', this.value)"><span class="unit">cm</span></div>
-                </div>
-                <div class="info-cell-edit">
-                  <label>背丈</label>
-                  <div class="input-with-unit"><input type="text" value="${escapeHtml(bo.length||'')}" onchange="updateBasicOrder('length', this.value)"><span class="unit">cm</span></div>
-                </div>
-                <div class="info-cell-edit">
-                  <label>首〜お尻</label>
-                  <div class="input-with-unit"><input type="text" value="${escapeHtml(bo.neckToHip||'')}" onchange="updateBasicOrder('neckToHip', this.value)"><span class="unit">cm</span></div>
-                </div>
+            ${!selected ? `
+              <div class="card-surface rounded-2xl p-10 text-center space-y-2">
+                <p class="font-serif text-[15px] lg:text-[16px] text-enji">色の系統を選ぶと反物一覧が表示されます</p>
+                <p class="text-[11px] lg:text-[12px] text-ink/55 leading-relaxed">通信回数節約のため、初期状態では未選択にしています。<br/>上のタグから系統を選択してください。</p>
               </div>
             ` : `
-              <div style="font-size:24px; font-weight:800; color:var(--navy); line-height:1.2;">${escapeHtml(dogFormatted)}</div>
-              
-              <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:14px; color:var(--ink); margin-top:8px; font-weight:600;">
-                <span>性別: <strong>${escapeHtml(w.dogSex || "未確認")}</strong></span>
-                <span>犬種: <strong>${escapeHtml(w.dogBreed || "未確認")}</strong></span>
-                <span>体重: <strong>${escapeHtml(w.weight || "未設定")}</strong></span>
-              </div>
-
-              <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);">
-                <span>飼い主: <strong>${escapeHtml(w.owner)}様</strong> (${escapeHtml(w.contactTool || "未設定")})</span>
-                <span>納期: <strong style="color:var(--bordeaux);">${escapeHtml(w.due || "未設定")}</strong></span>
-              </div>
-
-              ${isKimono ? `
-                <div style="font-size:13px; font-weight:700; color:var(--navy); margin-top:8px;">
-                  イベント: ${escapeHtml(w.event || "未設定")}
-                </div>
-              ` : ''}
-
-              <div class="info-grid-spacious">
-                <div class="info-cell-view"><div class="lbl">色の系統</div><div class="val">${escapeHtml(bo.preferredColor || '未指定')}</div></div>
-                <div class="info-cell-view"><div class="lbl">避けてほしい絵柄</div><div class="val">${escapeHtml(bo.avoidPattern || 'なし')}</div></div>
-              </div>
-
-              <div class="info-grid-spacious">
-                <div class="info-cell-view"><div class="lbl">首周り</div><div class="val">${escapeHtml(bo.neck || '—')} cm</div></div>
-                <div class="info-cell-view"><div class="lbl">胴回り</div><div class="val">${escapeHtml(bo.chest || '—')} cm</div></div>
-                <div class="info-cell-view"><div class="lbl">背丈</div><div class="val">${escapeHtml(bo.length || '—')} cm</div></div>
-                <div class="info-cell-view"><div class="lbl">首〜お尻</div><div class="val">${escapeHtml(bo.neckToHip || '—')} cm</div></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                ${filtered.length ? filtered.map(f => {
+                  const thumb = (f.photos && f.photos[0]) ? f.photos[0].url : svgPlaceholder('#6B1D2F', '#9E4A5C', '反物');
+                  const memoCount = (f.photos || []).filter(p => (p.memo || '').trim()).length;
+                  return `
+                    <article onclick="window.__app.openFabricDetail('${f.id}')" class="card-surface rounded-2xl overflow-hidden cursor-pointer active:scale-[0.99] lg:hover:shadow-md transition flex lg:block">
+                      <img src="${thumb}" alt="${esc(f.name)}" class="w-24 h-24 lg:w-full lg:h-44 object-cover shrink-0 border-r lg:border-r-0 lg:border-b border-ink/8" />
+                      <div class="p-3.5 lg:p-4 min-w-0 flex-1 flex flex-col justify-between space-y-1.5">
+                        <div>
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-enji-pale text-enji-light border border-enji/15">${esc(f.colorGroup)}</span>
+                            <span class="text-[10px] text-ai font-medium">${esc(f.stockStatus)}</span>
+                          </div>
+                          <h3 class="font-serif text-[14px] lg:text-[16px] text-ink mt-1.5 truncate">${esc(f.name)}</h3>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-ink/55">
+                          <span>${f.lengthCm}cm × ${f.widthCm}cm</span>
+                          <span>写真 ${(f.photos || []).length} / メモ ${memoCount}</span>
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                }).join('') : `<div class="col-span-full card-surface rounded-2xl p-8 text-center text-[12px] text-ink/55">該当する反物はありません。</div>`}
               </div>
             `}
           </div>
-        </div>
-      </div>
+        `;
+      };
 
-      <div class="order-sec-card">
-        <div class="order-sec-title">
-          <span>📷 顧客送付写真 (タップして拡大・メモ編集)</span>
-        </div>
-        
-        <div class="photo-3col-grid">
-          ${clientPhotos.map((cp) => {
-            const memoTrim = String(cp.memo || "").trim();
-            return `
-              <div class="photo-item-card">
-                <div class="photo-thumb" onclick="openImageModal(works.find(x => x.id === '${w.id}').clientPhotos.find(item => item.id === '${cp.id}'))">
-                  ${isOrderAdminEditMode ? `<button class="photo-del-btn" title="削除" onclick="deleteClientPhoto(event, '${cp.id}')">✕</button>` : ''}
-                  <img src="${escapeHtml(cp.src)}" alt="顧客送付写真">
+      const renderCalendar = () => {
+        const [yr, mo] = state.calendarMonth.split('-').map(Number);
+        const firstDay = new Date(yr, mo - 1, 1).getDay();
+        const daysInMonth = new Date(yr, mo, 0).getDate();
+        const pad = (n) => String(n).padStart(2, '0');
+
+        const dueMap = {};
+        state.orders.forEach(o => {
+          if (!o.dueDate || o.status === 'キャンセル') return;
+          dueMap[o.dueDate] = dueMap[o.dueDate] || [];
+          dueMap[o.dueDate].push(o);
+        });
+
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${yr}-${pad(mo)}-${pad(d)}`;
+          const items = dueMap[ds] || [];
+          const isSelected = state.selectedDate === ds;
+          cells += `
+            <button onclick="window.__app.selectDate('${ds}')"
+              class="h-11 lg:h-16 rounded-xl p-1 lg:p-2 flex flex-col items-center lg:items-start justify-center lg:justify-between transition ${isSelected ? 'enji-grad text-silk shadow-sm' : items.length ? 'bg-ai-pale text-ai border border-ai/25' : 'text-ink/80 hover:bg-enji-pale/60'}">
+              <span class="text-[12px] lg:text-[13px] font-medium leading-none">${d}</span>
+              ${items.length ? `
+                <span class="lg:hidden w-1.5 h-1.5 rounded-full mt-1 ${isSelected ? 'bg-silk' : 'bg-kincha'}"></span>
+                <span class="hidden lg:inline text-[10px] ${isSelected ? 'text-silk' : 'text-kincha font-medium'}">${items.length}件</span>
+              ` : `<span class="h-1.5 mt-1"></span>`}
+            </button>
+          `;
+        }
+
+        const baseDate = new Date('2026-12-29');
+        const nextMonthDate = new Date(baseDate);
+        nextMonthDate.setDate(nextMonthDate.getDate() + 31);
+
+        const listOrders = state.selectedDate
+          ? (dueMap[state.selectedDate] || [])
+          : state.orders.filter(o => {
+              if (!o.dueDate || o.status === 'キャンセル') return false;
+              const dt = new Date(o.dueDate);
+              return dt >= baseDate && dt <= nextMonthDate;
+            }).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+        document.getElementById('pane-calendar').innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-end justify-between">
+              <div>
+                <h2 class="font-serif text-[21px] lg:text-[26px] text-enji tracking-wider">納期カレンダー</h2>
+                <p class="text-[11px] lg:text-[12px] text-ink/55 mt-0.5">月間スケジュールと1ヶ月以内の納期</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="window.__app.shiftMonth(-1)" class="w-8 h-8 lg:w-9 lg:h-9 rounded-full card-surface text-enji">‹</button>
+                <span class="font-serif text-[14px] lg:text-[16px] text-enji min-w-[84px] lg:min-w-[100px] text-center">${yr}年${mo}月</span>
+                <button onclick="window.__app.shiftMonth(1)" class="w-8 h-8 lg:w-9 lg:h-9 rounded-full card-surface text-enji">›</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+              <div class="xl:col-span-2 card-surface rounded-2xl p-3.5 lg:p-5">
+                <div class="grid grid-cols-7 text-center text-[10px] lg:text-[11px] text-ink/50 mb-2.5">
+                  <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
                 </div>
-                <div class="photo-memo-preview-box ${memoTrim ? '' : 'empty'}" onclick="openImageModal(works.find(x => x.id === '${w.id}').clientPhotos.find(item => item.id === '${cp.id}'))" title="タップしてメモを編集">
-                  ${memoTrim ? escapeHtml(memoTrim) : (isOrderAdminEditMode ? '写真メモを追加...' : 'メモなし')}
+                <div class="grid grid-cols-7 gap-1 lg:gap-2">${cells}</div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between px-0.5">
+                  <h3 class="font-serif text-[15px] text-enji">${state.selectedDate ? `${state.selectedDate} の納期（${listOrders.length}件）` : `1ヶ月以内の納期一覧（${listOrders.length}件）`}</h3>
+                  ${state.selectedDate ? `<button onclick="window.__app.selectDate(null)" class="text-[11px] text-enji-light underline">解除</button>` : ''}
+                </div>
+                <div class="space-y-3">
+                  ${listOrders.length
+                    ? listOrders.map(renderOrderCard).join('')
+                    : `<div class="card-surface rounded-2xl p-6 text-center text-[12px] text-ink/55">該当する納期予定はありません。</div>`
+                  }
                 </div>
               </div>
-            `;
-          }).join("")}
-          
-          ${isOrderAdminEditMode ? `
-            <button class="add-photo-btn-square" onclick="triggerAddClientPhoto()">
-              <span style="font-size:16px;">＋</span>
-              <span>写真追加</span>
-            </button>
-          ` : ''}
-        </div>
-      </div>
-
-      <div class="order-sec-card">
-        <div class="order-sec-title">
-          <span>B. 詳細オーダー情報</span>
-        </div>
-
-        ${isOrderAdminEditMode ? `
-          <p style="font-size:11px; color:var(--muted); margin:0 0 6px;">TSV・コピペで一括更新、または下の各項目を直接編集できます。</p>
-          <textarea class="tsv-textarea" id="tsvInput" placeholder="例:&#10;使用する生地	正絹 雲取り花菱文様&#10;帯仕様	金襴織 扇面重ね"></textarea>
-          <button class="btn-pri" style="margin-top:6px; margin-bottom:16px; width:100%;" onclick="applyTsvImport()">📋 テキストから表を一括更新</button>
-
-          <div style="font-weight:700; font-size:13px; color:var(--navy); margin-bottom:8px;">個別項目の編集・追加:</div>
-          ${(w.detailOrder || []).map((item, idx) => `
-            <div class="detail-edit-row">
-              <input type="text" class="detail-edit-key" value="${escapeHtml(item.key)}" onchange="updateDetailOrderKey(${idx}, this.value)" placeholder="項目名">
-              <input type="text" class="detail-edit-val" value="${escapeHtml(item.val)}" onchange="updateDetailOrderVal(${idx}, this.value)" placeholder="内容">
-              <button style="border:none; background:transparent; color:var(--red); font-weight:bold; padding:4px;" onclick="removeDetailOrderItem(${idx})">削除</button>
             </div>
-          `).join("")}
-          <button class="btn-sec" style="width:100%; margin-top:8px; border-style:dashed; font-size:12px;" onclick="addDetailOrderItem()">＋ 項目を追加</button>
-        ` : `
-          <table class="detail-order-table" style="margin-top:10px;">
-            <tbody>
-              ${(w.detailOrder || []).map((item) => `
-                <tr>
-                  <th>${escapeHtml(item.key)}</th>
-                  <td>${escapeHtml(item.val)}</td>
-                </tr>
-              `).join("")}
-              ${(w.detailOrder || []).length === 0 ? `<tr><td colspan="2" style="color:var(--muted);">詳細オーダー情報は登録されていません。</td></tr>` : ''}
-            </tbody>
-          </table>
-        `}
-      </div>
+          </div>
+        `;
+      };
 
-      <div style="margin-top:40px; padding-top:16px; border-top:1px solid var(--line); text-align:center;">
-        <button class="${isOrderAdminEditMode ? 'btn-danger' : 'btn-sec'}" style="font-size:11px; padding:6px 12px;" onclick="requestAdminModeToggle()">
-          ${isOrderAdminEditMode ? '🔒 管理者編集モードを終了する (閲覧専用へ)' : '⚙ 管理者編集モードに切り替える'}
-        </button>
-      </div>
-    </section>
-  `;
-}
+      const updateNavUI = () => {
+        const track = document.getElementById('pager-track');
+        if (window.innerWidth < 1024) {
+          track.style.transform = `translate3d(${-state.activeTab * 20}%, 0, 0)`;
+        }
+        document.querySelectorAll('.tab-pane').forEach(p => {
+          p.classList.toggle('desktop-active', Number(p.dataset.pane) === state.activeTab);
+        });
+        document.querySelectorAll('.sidebar-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.nav) === state.activeTab);
+        });
+        document.querySelectorAll('.mobile-nav-btn').forEach(b => {
+          const idx = Number(b.dataset.nav);
+          if (idx === 2) {
+            const label = b.querySelector('.nav-label');
+            label.classList.toggle('text-enji', state.activeTab === 2);
+            label.classList.toggle('text-ink/55', state.activeTab !== 2);
+            return;
+          }
+          b.classList.toggle('text-enji', idx === state.activeTab);
+          b.classList.toggle('font-medium', idx === state.activeTab);
+          b.classList.toggle('text-ink/55', idx !== state.activeTab);
+        });
+        const wEl = document.getElementById('desk-badge-waiting');
+        const pEl = document.getElementById('desk-badge-progress');
+        if (wEl) wEl.textContent = state.orders.filter(o => o.status === '制作待ち').length;
+        if (pEl) pEl.textContent = state.orders.filter(o => o.status === '制作中').length;
+      };
 
-function updateDogBaseName(val) {
-  const w = getWork();
-  if (w) {
-    w.dogBaseName = cleanDogName(val);
-    renderOrderScreen(w);
-  }
-}
+      const renderAll = () => {
+        renderStatusPane('pane-waiting', '制作待ち', '生地確認・採寸済みで着手前', '制作待ち');
+        renderStatusPane('pane-progress', '制作中', '現在お仕立て進行中', '制作中');
+        renderHome();
+        renderFabrics();
+        renderCalendar();
+        updateNavUI();
+      };
 
-function updateDogSex(val) {
-  const w = getWork();
-  if (w) {
-    w.dogSex = val;
-    renderOrderScreen(w);
-  }
-}
+      const renderPhotoBlock = (type, id, photos) => {
+        const list = photos || [];
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-[14px] text-enji">写真・写真ごとのメモ（${list.length}枚）</h4>
+              <label class="px-3.5 py-1.5 rounded-full enji-grad text-silk text-[11px] cursor-pointer active:scale-95 transition">
+                ＋ 写真を追加
+                <input type="file" accept="image/*" multiple class="hidden" onchange="window.__app.addPhotos(event, '${type}', '${id}')" />
+              </label>
+            </div>
+            ${list.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${list.map(p => `
+                  <div class="rounded-xl p-2.5 bg-washi/80 border border-ink/10 space-y-2">
+                    <div class="relative">
+                      <img src="${p.url}" alt="添付写真" class="w-full h-44 object-cover rounded-lg border border-ink/10" />
+                      <button type="button" onclick="window.__app.deletePhoto('${type}', '${id}', '${p.id}')"
+                        class="absolute top-2 right-2 px-2.5 py-1 rounded-full bg-enji-deep/90 text-silk text-[10px]">
+                        削除
+                      </button>
+                    </div>
+                    <textarea rows="2" placeholder="この写真に対するメモを入力..."
+                      onchange="window.__app.updatePhotoMemo('${type}', '${id}', '${p.id}', this.value)"
+                      class="w-full px-3 py-2 rounded-lg bg-silk border border-ink/12 text-ink text-[13px] placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-enji/25">${esc(p.memo || '')}</textarea>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="rounded-xl p-5 text-center text-[12px] text-ink/50 border border-dashed border-ink/20">
+                写真はまだ登録されていません。「＋ 写真を追加」から撮影または選択できます。
+              </div>
+            `}
+          </div>
+        `;
+      };
 
-function updateWorkField(field, val) {
-  const w = getWork();
-  if (w) {
-    w[field] = val;
-  }
-}
+      let modalDirty = false;
+      const closeModal = async (force = false) => {
+        if (!force && modalDirty) {
+          const ok = await askConfirm({
+            title: '未保存の変更があります',
+            message: '入力中の変更が保存されていません。\nこのまま閉じますか？',
+            confirmText: '保存せず閉じる',
+            cancelText: '編集を続ける',
+            danger: true
+          });
+          if (!ok) return;
+        }
+        modalDirty = false;
+        document.getElementById('modal-root').innerHTML = '';
+      };
 
-function updateBasicOrder(key, val) {
-  const w = getWork();
-  if (w) {
-    if (!w.basicOrder) w.basicOrder = {};
-    w.basicOrder[key] = val;
-  }
-}
+      const openOrderDetail = (id) => {
+        const o = state.orders.find(x => x.id === id);
+        if (!o) return;
+        modalDirty = false;
+        const stepIdx = STATUS_FLOW.indexOf(o.status);
+        const isCancelled = o.status === 'キャンセル';
+        const nextStatus = (!isCancelled && stepIdx >= 0 && stepIdx < STATUS_FLOW.length - 1) ? STATUS_FLOW[stepIdx + 1] : null;
 
-function updateDetailOrderKey(idx, val) {
-  const w = getWork();
-  if (w && w.detailOrder && w.detailOrder[idx]) {
-    w.detailOrder[idx].key = val;
-  }
-}
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 modal-backdrop flex items-end lg:items-center justify-center lg:p-6" onclick="if(event.target===this) window.__app.closeModal()">
+            <div class="w-full lg:max-w-3xl max-h-[92dvh] overflow-y-auto no-scrollbar rounded-t-3xl lg:rounded-3xl bg-silk border border-enji/15 p-5 lg:p-7 space-y-5 shadow-2xl">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">${getProductBadge(o.productType)} <span class="text-[11px] text-ink/50">${esc(o.id)}</span></div>
+                  <h3 class="font-serif text-[21px] lg:text-[24px] text-enji mt-1">${esc(o.customerName)}</h3>
+                  <p class="text-[12px] text-ink/60">${esc(o.petName)}</p>
+                </div>
+                <button onclick="window.__app.closeModal()" class="w-9 h-9 rounded-full bg-washi text-ink/70 hover:text-enji flex items-center justify-center text-lg">×</button>
+              </div>
 
-function updateDetailOrderVal(idx, val) {
-  const w = getWork();
-  if (w && w.detailOrder && w.detailOrder[idx]) {
-    w.detailOrder[idx].val = val;
-  }
-}
+              <!-- 1-direction Stepper + Confirmed Actions -->
+              <div class="card-surface rounded-2xl p-4 space-y-4">
+                <div class="flex items-center justify-between text-[10px] lg:text-[12px]">
+                  ${STATUS_FLOW.map((s, i) => {
+                    const reached = !isCancelled && i <= stepIdx;
+                    const active = !isCancelled && i === stepIdx;
+                    return `
+                      <div class="flex flex-col items-center flex-1">
+                        <div class="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-full ${active ? 'bg-kincha ring-4 ring-kincha/25' : reached ? 'bg-enji' : 'bg-ink/15'}"></div>
+                        <span class="mt-1.5 ${active ? 'text-enji font-medium' : reached ? 'text-ink/80' : 'text-ink/40'}">${s.replace('打ち合わせ中', '打合せ')}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+                ${isCancelled ? `
+                  <p class="text-center text-[12px] text-ink/60 py-1">この案件はキャンセル済みです（36着カウント対象外）</p>
+                ` : `
+                  <div class="flex gap-2.5 pt-1">
+                    ${nextStatus ? `
+                      <button onclick="window.__app.advanceOrder('${o.id}')" class="flex-1 py-2.5 rounded-xl enji-grad text-silk text-[12px] lg:text-[13px] tracking-wider shadow-sm active:scale-[0.99] transition">
+                        次の段階へ進める（${nextStatus}）
+                      </button>
+                    ` : `<div class="flex-1 py-2.5 text-center text-[12px] text-ai font-medium">納品完了</div>`}
+                    <button onclick="window.__app.cancelOrder('${o.id}')" class="px-4 py-2.5 rounded-xl border border-enji/25 text-enji-light text-[12px] lg:text-[13px] hover:bg-enji-pale/60 transition">
+                      キャンセル
+                    </button>
+                  </div>
+                `}
+              </div>
 
-function removeDetailOrderItem(idx) {
-  const w = getWork();
-  if (w && w.detailOrder && w.detailOrder[idx]) {
-    const keyName = w.detailOrder[idx].key || "この";
-    if (confirm(`詳細オーダー項目「${keyName}」を削除しますか？`)) {
-      w.detailOrder.splice(idx, 1);
-      renderOrderScreen(w);
-    }
-  }
-}
+              <!-- Editable Order Info (Explicit Save with Change Warning) -->
+              <form id="order-edit-form" onsubmit="window.__app.saveOrderEdits(event, '${o.id}')" class="space-y-3.5 text-[13px]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="card-solid rounded-xl p-3 block">
+                    <span class="text-[10px] text-ink/50">顧客名</span>
+                    <input name="customerName" value="${esc(o.customerName)}" oninput="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-0.5 focus:outline-none" />
+                  </label>
+                  <label class="card-solid rounded-xl p-3 block">
+                    <span class="text-[10px] text-ink/50">愛犬名・犬種</span>
+                    <input name="petName" value="${esc(o.petName)}" oninput="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-0.5 focus:outline-none" />
+                  </label>
+                  <label class="card-solid rounded-xl p-3 block">
+                    <span class="text-[10px] text-ink/50">製品種別</span>
+                    <select name="productType" onchange="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-0.5 focus:outline-none">
+                      <option value="着物" ${o.productType === '着物' ? 'selected' : ''}>着物（年間36着枠対象）</option>
+                      <option value="カフェマット" ${o.productType === 'カフェマット' ? 'selected' : ''}>カフェマット（別枠）</option>
+                    </select>
+                  </label>
+                  <label class="card-solid rounded-xl p-3 block">
+                    <span class="text-[10px] text-ink/50">使用反物</span>
+                    <select name="fabricName" onchange="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-0.5 focus:outline-none">
+                      <option value="未定">未定</option>
+                      ${state.fabrics.map(f => `<option value="${esc(f.name)}" ${o.fabricName === f.name ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="card-solid rounded-xl p-3 block">
+                    <span class="text-[10px] text-ink/50">納期</span>
+                    <input name="dueDate" type="date" value="${esc(o.dueDate || '')}" onchange="window.__app.markDirty()" class="w-full bg-transparent text-ai mt-0.5 focus:outline-none" />
+                  </label>
+                  <div class="card-solid rounded-xl p-3 flex items-center justify-between gap-2">
+                    <label class="flex-1">
+                      <span class="text-[10px] text-ink/50">金額（円）</span>
+                      <input name="price" type="number" value="${o.price}" oninput="window.__app.markDirty()" class="w-full bg-transparent text-enji font-medium mt-0.5 focus:outline-none" />
+                    </label>
+                    <button type="button" onclick="window.__app.togglePayment('${o.id}')" class="px-2.5 py-1 rounded-full text-[11px] shrink-0 ${o.paymentStatus === '入金済み' ? 'bg-ai-pale text-ai border border-ai/25' : 'bg-enji-pale text-enji border border-enji/20'}">
+                      ${esc(o.paymentStatus)}
+                    </button>
+                  </div>
+                </div>
 
-function addDetailOrderItem() {
-  const w = getWork();
-  if (w) {
-    if (!w.detailOrder) w.detailOrder = [];
-    w.detailOrder.push({ key: "新しい項目", val: "" });
-    renderOrderScreen(w);
-  }
-}
+                <div class="flex flex-wrap gap-5 px-1 text-[12px] text-ink/80">
+                  <label class="flex items-center gap-2"><input type="checkbox" name="paulowniaBox" ${o.paulowniaBox ? 'checked' : ''} onchange="window.__app.markDirty()" class="accent-enji" /> 特注桐箱あり</label>
+                  <label class="flex items-center gap-2"><input type="checkbox" name="hanger" ${o.hanger ? 'checked' : ''} onchange="window.__app.markDirty()" class="accent-enji" /> 木製えもんかけあり</label>
+                </div>
 
-function triggerChangeDogAvatar() {
-  dogAvatarPicker.value = "";
-  dogAvatarPicker.click();
-}
+                <label class="card-solid rounded-xl p-3 block">
+                  <span class="text-[10px] text-ink/50">採寸メモ</span>
+                  <textarea name="measurements" rows="2" oninput="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-1 focus:outline-none">${esc(o.measurements || '')}</textarea>
+                </label>
 
-dogAvatarPicker.addEventListener("change", (e) => {
-  const w = getWork();
-  if (!w) return;
-  const file = e.target.files[0];
-  if (file) {
-    if (!w.basicOrder) w.basicOrder = {};
-    w.basicOrder.photo = URL.createObjectURL(file);
-    renderOrderScreen(w);
-  }
-});
+                <label class="card-solid rounded-xl p-3 block">
+                  <span class="text-[10px] text-ink/50">全体メモ・備考</span>
+                  <textarea name="notes" rows="2" oninput="window.__app.markDirty()" class="w-full bg-transparent text-ink mt-1 focus:outline-none">${esc(o.notes || '')}</textarea>
+                </label>
 
-function triggerAddClientPhoto() {
-  clientPicker.value = "";
-  clientPicker.click();
-}
+                <button type="submit" class="w-full py-2.5 rounded-xl border border-enji/30 bg-enji-pale/70 text-enji text-[12px] tracking-wider hover:bg-enji hover:text-silk transition">
+                  オーダー情報を保存する（変更確認あり）
+                </button>
+              </form>
 
-clientPicker.addEventListener("change", (e) => {
-  const w = getWork();
-  if (!w) return;
-  if (!w.clientPhotos) w.clientPhotos = [];
-  [...e.target.files].forEach(file => {
-    w.clientPhotos.push({
-      id: "cp_" + Date.now() + "_" + Math.random().toString(36).substring(2, 5),
-      src: URL.createObjectURL(file),
-      memo: ""
-    });
-  });
-  renderOrderScreen(w);
-});
+              <!-- Photos & Per-Photo Memos -->
+              <div class="card-surface rounded-2xl p-4">
+                ${renderPhotoBlock('order', o.id, o.photos)}
+              </div>
 
-function applyTsvImport() {
-  const w = getWork();
-  if (!w) return;
-  const text = document.getElementById("tsvInput").value.trim();
-  if (!text) return alert("テキストが入力されていません。");
+              <div class="flex justify-between items-center pt-1 pb-2">
+                <button onclick="window.__app.deleteOrder('${o.id}')" class="text-[12px] text-enji-light underline">この案件を削除</button>
+                <button onclick="window.__app.closeModal()" class="px-6 py-2 rounded-full border border-ink/15 text-ink/75 text-[12px] hover:bg-washi">閉じる</button>
+              </div>
+            </div>
+          </div>
+        `;
+      };
 
-  const lines = text.split("\n");
-  const newDetails = [];
-  lines.forEach(line => {
-    const parts = line.split("\t");
-    if (parts.length >= 2) {
-      newDetails.push({ key: parts[0].trim(), val: parts[1].trim() });
-    } else if (parts.length === 1 && parts[0].trim()) {
-      newDetails.push({ key: "メモ", val: parts[0].trim() });
-    }
-  });
+      const openNewOrder = (defaultStatus = '打ち合わせ中') => {
+        modalDirty = false;
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 modal-backdrop flex items-end lg:items-center justify-center lg:p-6" onclick="if(event.target===this) window.__app.closeModal()">
+            <form onsubmit="window.__app.submitNewOrder(event)" class="w-full lg:max-w-xl max-h-[92dvh] overflow-y-auto no-scrollbar rounded-t-3xl lg:rounded-3xl bg-silk border border-enji/15 p-5 lg:p-6 space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-[20px] text-enji">新規案件を登録</h3>
+                <button type="button" onclick="window.__app.closeModal()" class="w-8 h-8 rounded-full bg-washi text-ink/70">×</button>
+              </div>
+              <div class="space-y-3 text-[13px]">
+                <input name="customerName" required oninput="window.__app.markDirty()" placeholder="顧客名（例：山田 花子様）" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink" />
+                <input name="petName" oninput="window.__app.markDirty()" placeholder="愛犬名・犬種" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <select name="productType" class="px-3 py-2.5 rounded-xl card-solid text-ink">
+                    <option value="着物">着物（36着枠対象）</option>
+                    <option value="カフェマット">カフェマット（別枠）</option>
+                  </select>
+                  <select name="status" class="px-3 py-2.5 rounded-xl card-solid text-ink">
+                    ${STATUS_FLOW.map(s => `<option value="${s}" ${s === defaultStatus ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <select name="fabricName" class="w-full px-3 py-2.5 rounded-xl card-solid text-ink">
+                  <option value="未定">反物を選択（未定可）</option>
+                  ${state.fabrics.map(f => `<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('')}
+                </select>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input name="dueDate" type="date" class="px-3 py-2.5 rounded-xl card-solid text-ai" />
+                  <input name="price" type="number" placeholder="金額（円）" value="68000" class="px-3 py-2.5 rounded-xl card-solid text-enji" />
+                </div>
+                <div class="flex flex-wrap gap-5 text-[12px] text-ink/80 px-1">
+                  <label class="flex items-center gap-2"><input type="checkbox" name="paulowniaBox" checked class="accent-enji" /> 特注桐箱あり</label>
+                  <label class="flex items-center gap-2"><input type="checkbox" name="hanger" class="accent-enji" /> 木製えもんかけあり</label>
+                </div>
+                <textarea name="measurements" rows="2" placeholder="採寸メモ（首回り・胴回り・着丈）" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink"></textarea>
+                <textarea name="notes" rows="2" placeholder="備考・打ち合わせメモ" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl enji-grad text-silk text-[13px] tracking-wider shadow-sm">案件を登録する</button>
+            </form>
+          </div>
+        `;
+      };
 
-  w.detailOrder = newDetails;
-  renderOrderScreen(w);
-  alert("詳細オーダー表を一括更新しました。");
-}
+      const openFabricDetail = (id) => {
+        const f = state.fabrics.find(x => x.id === id);
+        if (!f) return;
+        modalDirty = false;
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 modal-backdrop flex items-end lg:items-center justify-center lg:p-6" onclick="if(event.target===this) window.__app.closeModal()">
+            <div class="w-full lg:max-w-3xl max-h-[92dvh] overflow-y-auto no-scrollbar rounded-t-3xl lg:rounded-3xl bg-silk border border-enji/15 p-5 lg:p-7 space-y-5 shadow-2xl">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-enji-pale text-enji-light border border-enji/15">${esc(f.colorGroup)}</span>
+                  <h3 class="font-serif text-[20px] lg:text-[23px] text-enji mt-1.5">${esc(f.name)}</h3>
+                </div>
+                <button onclick="window.__app.closeModal()" class="w-9 h-9 rounded-full bg-washi text-ink/70 text-lg">×</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="card-solid rounded-xl p-3"><p class="text-[10px] text-ink/50">長さ</p><p class="text-[14px] text-ink mt-0.5">${f.lengthCm}cm</p></div>
+                <div class="card-solid rounded-xl p-3"><p class="text-[10px] text-ink/50">幅</p><p class="text-[14px] text-ink mt-0.5">${f.widthCm}cm</p></div>
+                <div class="card-solid rounded-xl p-3"><p class="text-[10px] text-ink/50">在庫状態</p><p class="text-[13px] text-ai font-medium mt-0.5">${esc(f.stockStatus)}</p></div>
+              </div>
+              <div class="card-solid rounded-xl p-3.5">
+                <p class="text-[10px] text-ink/50">反物メモ</p>
+                <textarea rows="2" onchange="window.__app.updateFabricMemo('${f.id}', this.value)"
+                  class="w-full bg-transparent text-ink text-[13px] mt-1 focus:outline-none">${esc(f.memo || '')}</textarea>
+              </div>
+              <div class="card-surface rounded-2xl p-4">
+                ${renderPhotoBlock('fabric', f.id, f.photos)}
+              </div>
+              <div class="flex justify-between items-center pt-1 pb-2">
+                <button onclick="window.__app.deleteFabric('${f.id}')" class="text-[12px] text-enji-light underline">この反物を削除</button>
+                <button onclick="window.__app.closeModal()" class="px-6 py-2 rounded-full border border-ink/15 text-ink/75 text-[12px] hover:bg-washi">閉じる</button>
+              </div>
+            </div>
+          </div>
+        `;
+      };
 
-// ---- 4. 工程編集モーダル ----
-function openStepEditModal() {
-  const w = getWork();
-  if (!w) return;
-  editingStepsTemp = JSON.parse(JSON.stringify(w.steps));
-  renderStepEditModalList();
-  document.getElementById("stepEditModal").classList.add("open");
-}
+      const openNewFabric = () => {
+        modalDirty = false;
+        document.getElementById('modal-root').innerHTML = `
+          <div class="fixed inset-0 z-50 modal-backdrop flex items-end lg:items-center justify-center lg:p-6" onclick="if(event.target===this) window.__app.closeModal()">
+            <form onsubmit="window.__app.submitNewFabric(event)" class="w-full lg:max-w-lg rounded-t-3xl lg:rounded-3xl bg-silk border border-enji/15 p-5 lg:p-6 space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-[20px] text-enji">反物を追加</h3>
+                <button type="button" onclick="window.__app.closeModal()" class="w-8 h-8 rounded-full bg-washi text-ink/70">×</button>
+              </div>
+              <div class="space-y-3 text-[13px]">
+                <input name="name" required oninput="window.__app.markDirty()" placeholder="反物名（例：アンティーク正絹・茜絞り）" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <select name="colorGroup" class="px-3 py-2.5 rounded-xl card-solid text-ink">
+                    ${COLOR_GROUPS.filter(g => g !== '全正絹').map(g => `<option value="${g}">${g}</option>`).join('')}
+                  </select>
+                  <select name="stockStatus" class="px-3 py-2.5 rounded-xl card-solid text-ink">
+                    <option value="在庫あり">在庫あり</option>
+                    <option value="残りわずか">残りわずか</option>
+                    <option value="予約済み">予約済み</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input name="lengthCm" type="number" placeholder="長さ（cm）" value="300" class="px-3 py-2.5 rounded-xl card-solid text-ink" />
+                  <input name="widthCm" type="number" placeholder="幅（cm）" value="36" class="px-3 py-2.5 rounded-xl card-solid text-ink" />
+                </div>
+                <textarea name="memo" rows="2" placeholder="特徴・状態メモ" class="w-full px-4 py-2.5 rounded-xl card-solid text-ink"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl enji-grad text-silk text-[13px] tracking-wider shadow-sm">反物を登録する</button>
+            </form>
+          </div>
+        `;
+      };
 
-function closeStepEditModal() {
-  document.getElementById("stepEditModal").classList.remove("open");
-  editingStepsTemp = [];
-}
+      const findEntity = (type, id) => (type === 'order' ? state.orders : state.fabrics).find(x => x.id === id);
 
-function renderStepEditModalList() {
-  const container = document.getElementById("editStepList");
-  container.innerHTML = editingStepsTemp.map((s, idx) => `
-    <div class="edit-step-item" data-index="${idx}">
-      <span class="drag-handle" draggable="true">☷</span>
-      <input type="text" value="${escapeHtml(s.name)}" onchange="editingStepsTemp[${idx}].name = this.value">
-      <button style="border:none; background:transparent; color:var(--red); font-weight:700;" onclick="removeModalStep(${idx})">削除</button>
-    </div>
-  `).join("");
+      window.__app = {
+        markDirty() { modalDirty = true; },
+        goTab(idx) {
+          state.activeTab = Math.max(0, Math.min(4, idx));
+          document.getElementById('bottom-nav')?.classList.remove('compact');
+          updateNavUI();
+        },
+        clearSearch() { state.searchQuery = ''; renderHome(); },
+        selectColorGroup(g) { state.selectedColorGroup = g; renderFabrics(); },
+        selectDate(ds) { state.selectedDate = ds; renderCalendar(); },
+        shiftMonth(delta) {
+          const [y, m] = state.calendarMonth.split('-').map(Number);
+          const d = new Date(y, m - 1 + delta, 1);
+          state.calendarMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          renderCalendar();
+        },
+        openOrderDetail, openNewOrder, openFabricDetail, openNewFabric, closeModal,
 
-  const items = container.querySelectorAll('.edit-step-item');
-  let dragSrcIndex = null;
+        async advanceOrder(id) {
+          const o = state.orders.find(x => x.id === id);
+          if (!o) return;
+          const idx = STATUS_FLOW.indexOf(o.status);
+          if (idx < 0 || idx >= STATUS_FLOW.length - 1) return;
+          const next = STATUS_FLOW[idx + 1];
+          const ok = await askConfirm({
+            title: 'ステータスの変更確認',
+            message: `「${o.customerName}」のステータスを\n「${o.status}」から「${next}」へ進めますか？`,
+            confirmText: `${next}へ進める`,
+            cancelText: 'キャンセル'
+          });
+          if (!ok) return;
+          o.status = next;
+          saveState(); renderAll(); openOrderDetail(id);
+          showToast(`「${next}」へ更新しました`);
+        },
 
-  items.forEach(item => {
-    const handle = item.querySelector('.drag-handle');
+        async cancelOrder(id) {
+          const o = state.orders.find(x => x.id === id);
+          if (!o) return;
+          const ok = await askConfirm({
+            title: '案件キャンセルの確認',
+            message: `「${o.customerName}」をキャンセル扱いにします。\n年間36着の集計枠から除外されます。よろしいですか？`,
+            confirmText: 'キャンセルにする',
+            cancelText: '戻る',
+            danger: true
+          });
+          if (!ok) return;
+          o.status = 'キャンセル';
+          saveState(); renderAll(); openOrderDetail(id);
+          showToast('キャンセル扱いにしました');
+        },
 
-    handle.addEventListener('dragstart', (e) => {
-      dragSrcIndex = Number(item.getAttribute('data-index'));
-      item.classList.add('dragging');
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', dragSrcIndex);
-    });
+        async togglePayment(id) {
+          const o = state.orders.find(x => x.id === id);
+          if (!o) return;
+          const next = o.paymentStatus === '入金済み' ? '未入金' : '入金済み';
+          const ok = await askConfirm({
+            title: '入金状況の変更確認',
+            message: `「${o.customerName}」の入金状況を\n「${o.paymentStatus}」から「${next}」に変更しますか？`,
+            confirmText: `${next}にする`,
+            cancelText: 'やめる'
+          });
+          if (!ok) return;
+          o.paymentStatus = next;
+          saveState(); renderAll(); openOrderDetail(id);
+          showToast(`入金状況を「${next}」に更新しました`);
+        },
 
-    item.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'move';
+        async saveOrderEdits(e, id) {
+          e.preventDefault();
+          const o = state.orders.find(x => x.id === id);
+          if (!o) return;
+          const fd = new FormData(e.target);
+          const nextVals = {
+            customerName: fd.get('customerName'),
+            petName: fd.get('petName'),
+            productType: fd.get('productType'),
+            fabricName: fd.get('fabricName'),
+            dueDate: fd.get('dueDate'),
+            price: Number(fd.get('price') || 0),
+            paulowniaBox: fd.get('paulowniaBox') === 'on',
+            hanger: fd.get('hanger') === 'on',
+            measurements: fd.get('measurements'),
+            notes: fd.get('notes')
+          };
+          const ok = await askConfirm({
+            title: 'オーダー情報の変更確認',
+            message: `「${o.customerName}」の登録内容を上書き保存します。\n金額・納期・製品種別などを変更した場合、集計やカレンダーに即時反映されます。`,
+            confirmText: '保存する',
+            cancelText: '見直す'
+          });
+          if (!ok) return;
+          Object.assign(o, nextVals);
+          modalDirty = false;
+          saveState(); renderAll(); openOrderDetail(id);
+          showToast('オーダー情報を保存しました');
+        },
 
-      const rect = item.getBoundingClientRect();
-      const midY = rect.top + rect.height / 2;
-      
-      items.forEach(i => i.classList.remove('drop-above', 'drop-below'));
+        updateFabricMemo(id, val) {
+          const f = state.fabrics.find(x => x.id === id);
+          if (!f) return;
+          f.memo = val; saveState();
+          showToast('反物メモを保存しました');
+        },
 
-      if (e.clientY < midY) {
-        item.classList.add('drop-above');
-      } else {
-        item.classList.add('drop-below');
-      }
-    });
+        submitNewOrder(e) {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.orders.unshift({
+            id: 'ORD-' + (Math.floor(Math.random() * 900) + 200),
+            customerName: fd.get('customerName'),
+            petName: fd.get('petName') || '',
+            productType: fd.get('productType'),
+            fabricId: '',
+            fabricName: fd.get('fabricName') || '未定',
+            status: fd.get('status'),
+            dueDate: fd.get('dueDate') || '',
+            price: Number(fd.get('price') || 0),
+            paymentStatus: '未入金',
+            paulowniaBox: fd.get('paulowniaBox') === 'on',
+            hanger: fd.get('hanger') === 'on',
+            measurements: fd.get('measurements') || '',
+            notes: fd.get('notes') || '',
+            photos: []
+          });
+          modalDirty = false;
+          saveState(); renderAll(); closeModal(true);
+          showToast('新規案件を登録しました');
+        },
 
-    item.addEventListener('dragleave', () => {
-      item.classList.remove('drop-above', 'drop-below');
-    });
+        submitNewFabric(e) {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const cg = fd.get('colorGroup');
+          state.fabrics.unshift({
+            id: 'FAB-' + (Math.floor(Math.random() * 900) + 100),
+            name: fd.get('name'),
+            colorGroup: cg,
+            stockStatus: fd.get('stockStatus'),
+            lengthCm: Number(fd.get('lengthCm') || 0),
+            widthCm: Number(fd.get('widthCm') || 0),
+            memo: fd.get('memo') || '',
+            photos: []
+          });
+          state.selectedColorGroup = cg;
+          modalDirty = false;
+          saveState(); renderAll(); closeModal(true);
+          showToast('反物を追加しました');
+        },
 
-    item.addEventListener('drop', (e) => {
-      e.preventDefault();
-      const dropIndex = Number(item.getAttribute('data-index'));
-      const rect = item.getBoundingClientRect();
-      const midY = rect.top + rect.height / 2;
-      const isBelow = e.clientY >= midY;
+        async deleteOrder(id) {
+          const o = state.orders.find(x => x.id === id);
+          if (!o) return;
+          const ok = await askConfirm({
+            title: '案件の完全削除',
+            message: `「${o.customerName}」の案件データ・写真・メモをすべて削除します。\nこの操作は元に戻せません。`,
+            confirmText: '完全に削除',
+            cancelText: 'やめる',
+            danger: true
+          });
+          if (!ok) return;
+          state.orders = state.orders.filter(x => x.id !== id);
+          modalDirty = false;
+          saveState(); renderAll(); closeModal(true);
+          showToast('案件を削除しました');
+        },
 
-      items.forEach(i => i.classList.remove('drop-above', 'drop-below'));
+        async deleteFabric(id) {
+          const f = state.fabrics.find(x => x.id === id);
+          if (!f) return;
+          const ok = await askConfirm({
+            title: '反物の削除確認',
+            message: `「${f.name}」と添付写真・メモを削除します。\nこの操作は元に戻せません。`,
+            confirmText: '削除する',
+            cancelText: 'やめる',
+            danger: true
+          });
+          if (!ok) return;
+          state.fabrics = state.fabrics.filter(x => x.id !== id);
+          modalDirty = false;
+          saveState(); renderAll(); closeModal(true);
+          showToast('反物を削除しました');
+        },
 
-      if (dragSrcIndex !== null) {
-        let targetIndex = isBelow ? dropIndex + 1 : dropIndex;
-        if (dragSrcIndex < targetIndex) targetIndex--;
+        addPhotos(e, type, id) {
+          const files = Array.from(e.target.files || []);
+          const entity = findEntity(type, id);
+          if (!entity || !files.length) return;
+          entity.photos = entity.photos || [];
+          let done = 0;
+          files.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              entity.photos.push({ id: 'PH-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), url: reader.result, memo: '' });
+              if (++done === files.length) {
+                saveState(); renderAll();
+                if (type === 'order') openOrderDetail(id); else openFabricDetail(id);
+                showToast(`写真${files.length}枚を追加しました`);
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        },
 
-        const movedItem = editingStepsTemp.splice(dragSrcIndex, 1)[0];
-        editingStepsTemp.splice(targetIndex, 0, movedItem);
-        renderStepEditModalList();
-      }
-    });
+        updatePhotoMemo(type, id, photoId, val) {
+          const photo = (findEntity(type, id)?.photos || []).find(p => p.id === photoId);
+          if (!photo) return;
+          photo.memo = val; saveState(); renderAll();
+          showToast('写真メモを保存しました');
+        },
 
-    handle.addEventListener('dragend', () => {
-      items.forEach(i => i.classList.remove('dragging', 'drop-above', 'drop-below'));
-    });
-  });
-}
+        async deletePhoto(type, id, photoId) {
+          const ok = await askConfirm({
+            title: '写真とメモの削除',
+            message: 'この写真と紐づく個別メモを削除します。よろしいですか？',
+            confirmText: '削除する',
+            cancelText: 'やめる',
+            danger: true
+          });
+          if (!ok) return;
+          const entity = findEntity(type, id);
+          if (!entity) return;
+          entity.photos = (entity.photos || []).filter(p => p.id !== photoId);
+          saveState(); renderAll();
+          if (type === 'order') openOrderDetail(id); else openFabricDetail(id);
+          showToast('写真を削除しました');
+        }
+      };
 
-function addModalStep() {
-  editingStepsTemp.push({ id: "s_" + Date.now(), name: "新しい工程", time: "目安未設定", status: "todo", memo: "" });
-  renderStepEditModalList();
-}
+      // Unified nav buttons
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => window.__app.goTab(Number(btn.dataset.nav)));
+      });
 
-function removeModalStep(idx) {
-  const w = getWork();
-  if (!w) return;
-  const targetStep = editingStepsTemp[idx];
+      // Finger-following horizontal swipe pager (mobile only)
+      const viewport = document.getElementById('pager-viewport');
+      const track = document.getElementById('pager-track');
+      let startX = 0, startY = 0, dx = 0, isDragging = false, lockDir = null;
 
-  if (editingStepsTemp.length <= 1) {
-    return alert("工程は最低1つ必要です。");
-  }
+      viewport.addEventListener('touchstart', (e) => {
+        if (window.innerWidth >= 1024) return;
+        if (e.target.closest('input, textarea, select')) return;
+        const t = e.touches[0];
+        startX = t.clientX; startY = t.clientY;
+        dx = 0; isDragging = true; lockDir = null;
+      }, { passive: true });
 
-  const hasPhotos = w.photos.some(p => p.stepId === targetStep.id);
-  const hasMemo = Boolean(targetStep.memo && targetStep.memo.trim());
+      viewport.addEventListener('touchmove', (e) => {
+        if (!isDragging || window.innerWidth >= 1024) return;
+        const t = e.touches[0];
+        const moveX = t.clientX - startX;
+        const moveY = t.clientY - startY;
+        if (!lockDir && (Math.abs(moveX) > 10 || Math.abs(moveY) > 10)) {
+          lockDir = Math.abs(moveX) > Math.abs(moveY) * 1.15 ? 'x' : 'y';
+        }
+        if (lockDir !== 'x') return;
+        dx = moveX;
+        track.classList.add('dragging');
+        const basePct = -state.activeTab * 20;
+        const deltaPct = (dx / viewport.clientWidth) * 20;
+        const clamped = Math.max(-82, Math.min(2, basePct + deltaPct));
+        track.style.transform = `translate3d(${clamped}%, 0, 0)`;
+      }, { passive: true });
 
-  if (hasPhotos || hasMemo) {
-    return alert(`「${targetStep.name}」には既に写真またはメモが記録されているため削除できません。`);
-  }
+      viewport.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        if (lockDir === 'x' && window.innerWidth < 1024) {
+          const threshold = viewport.clientWidth * 0.18;
+          if (dx < -threshold && state.activeTab < 4) state.activeTab++;
+          else if (dx > threshold && state.activeTab > 0) state.activeTab--;
+          updateNavUI();
+        }
+      }, { passive: true });
 
-  if (confirm(`工程「${targetStep.name}」を削除しますか？`)) {
-    editingStepsTemp.splice(idx, 1);
-    renderStepEditModalList();
-  }
-}
+      // Scroll-linked compact footer on mobile
+      const nav = document.getElementById('bottom-nav');
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        let lastY = 0;
+        pane.addEventListener('scroll', () => {
+          if (window.innerWidth >= 1024) return;
+          const y = pane.scrollTop;
+          const atTop = y < 12;
+          const atBottom = y + pane.clientHeight >= pane.scrollHeight - 20;
+          if (atTop || atBottom || y < lastY - 6) nav.classList.remove('compact');
+          else if (y > lastY + 8 && y > 40) nav.classList.add('compact');
+          lastY = y;
+        }, { passive: true });
+      });
 
-function saveStepEditModal() {
-  const w = getWork();
-  if (!w) return;
-  w.steps = JSON.parse(JSON.stringify(editingStepsTemp));
-  closeStepEditModal();
-  renderScreen();
-}
-
-// ---- 5. 手動作品追加 ----
-function openAddWorkModal() {
-  document.getElementById("addWorkModal").classList.add("open");
-}
-function closeAddWorkModal() {
-  document.getElementById("addWorkModal").classList.remove("open");
-}
-function saveNewWork() {
-  const type = document.getElementById("newWorkProductType").value;
-  const rawDog = document.getElementById("newWorkDog").value.trim() || "無題";
-  const sex = document.getElementById("newWorkSex").value;
-  const breed = document.getElementById("newWorkBreed").value.trim() || "未設定";
-  const owner = document.getElementById("newWorkOwner").value.trim() || "未設定";
-  const event = document.getElementById("newWorkEvent").value.trim() || "イベント未設定";
-  const due = document.getElementById("newWorkDue").value;
-
-  const now = new Date();
-  const dateStr = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
-  const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-  const consultCode = `S_${dateStr}_${randomCode}`;
-
-  const newWork = {
-    id: "w_" + Date.now(),
-    consultCode: consultCode,
-    workStatus: "todo",
-    productType: type,
-    dogBaseName: cleanDogName(rawDog),
-    dogSex: sex,
-    dogBreed: breed,
-    owner: owner,
-    event: event,
-    contactTool: "LINE",
-    weight: "未設定",
-    due: due,
-    deliveredAt: null,
-    basicOrder: { photo: "", neck: "", chest: "", length: "", neckToHip: "", preferredColor: "", avoidPattern: "" },
-    clientPhotos: [],
-    detailOrder: [],
-    steps: DEFAULT_STEPS.map(s => ({ ...s })),
-    photos: [], manualOpenStepIds: [], workMemo: ""
-  };
-
-  works.unshift(newWork);
-  closeAddWorkModal();
-  renderList();
-}
-
-function duplicateWork(sourceId) {
-  const source = works.find(w => w.id === sourceId);
-  if (!source) return;
-
-  if (!confirm(`「${getFormattedDogName(source.dogBaseName, source.dogSex)}（${source.owner}様）」の注文データをコピーして、新しい「未着手」オーダーを作成しますか？`)) {
-    return;
-  }
-
-  const now = new Date();
-  const dateStr = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
-  const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-  const newConsultCode = `S_${dateStr}_${randomCode}`;
-
-  // 既存データをディープコピー
-  const duplicated = JSON.parse(JSON.stringify(source));
-  duplicated.id = "w_" + Date.now();
-  duplicated.consultCode = newConsultCode;
-  duplicated.workStatus = "todo"; // 新規なので「未着手」
-  duplicated.deliveredAt = null;
-  
-  // 工程ステータス・メモ・写真はリセット（採寸や詳細オーダー情報は保持）
-  duplicated.steps = DEFAULT_STEPS.map(s => ({ ...s }));
-  duplicated.photos = [];
-  duplicated.manualOpenStepIds = [];
-  duplicated.workMemo = "";
-
-  works.unshift(duplicated);
-  alert(`新しいオーダー（相談コード: ${newConsultCode}）としてコピー作成しました！`);
-  openWork(duplicated.id, 'order');
-}
-
-function renderDeliveryCalendarAndNearDueLists() {
-  const calWidget = document.getElementById("deliveryCalendarWidget");
-  const kimonoContainer = document.getElementById("nearDueKimonoList");
-  const cafematContainer = document.getElementById("nearDueCafematList");
-  if (!calWidget || !kimonoContainer || !cafematContainer) return;
-
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth(); // 0-indexed
-
-  // 今月のカレンダーの日数と初日の曜日を取得
-  const firstDayIndex = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  // 納期のマッピングを作成 (YYYY-MM-DD => [作品オブジェクトたち])
-  const dueMap = {};
-  works.forEach(w => {
-    if (w.due) {
-      if (!dueMap[w.due]) dueMap[w.due] = [];
-      dueMap[w.due].push(w);
-    }
-  });
-
-  // カレンダーHTML生成
-  let calHtml = `
-    <div style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; text-align: center;">
-      ${year}年 ${month + 1}月
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px;">
-      <div style="color: var(--red); font-weight: 700;">日</div>
-      <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div>
-      <div style="color: var(--blue); font-weight: 700;">土</div>
-  `;
-
-  for (let i = 0; i < firstDayIndex; i++) {
-    calHtml += `<div></div>`;
-  }
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    const mm = String(month + 1).padStart(2, '0');
-    const dd = String(day).padStart(2, '0');
-    const dateStr = `${year}-${mm}-${dd}`;
-    const hasDue = dueMap[dateStr] && dueMap[dateStr].length > 0;
-    const isToday = (day === now.getDate());
-
-    calHtml += `
-      <div style="
-        height: 36px; border-radius: 4px; border: 1px solid ${isToday ? 'var(--bordeaux)' : 'var(--line)'};
-        background: ${hasDue ? '#FFF4DD' : '#fff'}; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        padding: 1px; position: relative;
-      ">
-        <span style="font-size: 10px; font-weight: ${isToday ? '700' : 'normal'}; color: ${isToday ? 'var(--bordeaux)' : 'var(--ink)'};">${day}</span>
-        ${hasDue ? `<span style="font-size: 8px; font-weight: 700; color: var(--amber); background: #FFE8A3; border-radius: 3px; padding: 0 2px; line-height: 1;">${dueMap[dateStr].length}件</span>` : ''}
-      </div>
-    `;
-  }
-  calHtml += `</div>`;
-  calWidget.innerHTML = calHtml;
-
-  // 1ヶ月以内（今日から30日以内）のものを抽出
-  const todayTime = now.getTime();
-  const oneMonthLaterTime = todayTime + (30 * 24 * 60 * 60 * 1000);
-
-  const nearDueWorks = works.filter(w => {
-    if (!w.due || w.workStatus === 'delivered' || w.workStatus === 'canceled') return false;
-    const dueTime = new Date(w.due).getTime();
-    return dueTime >= todayTime && dueTime <= oneMonthLaterTime;
-  });
-
-  const kimonoList = nearDueWorks.filter(w => w.productType === '着物');
-  const cafematList = nearDueWorks.filter(w => w.productType === 'カフェマット');
-
-  function renderListRows(list, container) {
-    if (list.length === 0) {
-      container.innerHTML = `<div style="font-size: 11px; color: var(--muted); padding: 4px 0;">該当なし</div>`;
-      return;
-    }
-    container.innerHTML = list.map(w => {
-      const dogName = getFormattedDogName(w.dogBaseName, w.dogSex);
-      // 日付のハイフンをスラッシュに変換（2026-11-11 → 2026/11/11）
-      const formattedDue = (w.due || "").replace(/-/g, "/");
-      return `
-        <div onclick="openWork('${w.id}', 'production')" style="
-          display: flex; flex-direction: column; gap: 2px; background: var(--soft);
-          padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid var(--line);
-        ">
-          <div style="font-weight: 700; color: var(--navy);">${escapeHtml(dogName)}</div>
-          <div style="font-size: 11px; color: var(--muted);">${escapeHtml(w.owner)}様 ${escapeHtml(formattedDue)}</div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  renderListRows(kimonoList, kimonoContainer);
-  renderListRows(cafematList, cafematContainer);
-}
-
-renderList();
-</script>
+      window.addEventListener('resize', updateNavUI);
+      renderAll();
+    })();
+  </script>
 </body>
 </html>

@@ -34,7 +34,7 @@
                 bright: '#dfba8c',
                 deep: '#a98a5b',
               },
-              ivory: '#f6f5f2',
+              ivory: '#fbf9f5',
               mist: '#eceff3',
               sumi: '#111111',
             },
@@ -58,21 +58,25 @@
         --color-gold: #c5a880;
         --color-gold-bright: #dfba8c;
         --color-gold-deep: #a98a5b;
-        --color-ivory: #f6f5f2;
+        --color-ivory: #fbf9f5;
         --color-mist: #eceff3;
         --color-sumi: #111111;
       }
 
       html {
         scroll-behavior: smooth;
+        font-size: 16px;
       }
 
       body {
-        background-color: #ffffff;
+        background-color: #fbf9f5;
         color: var(--color-navy);
         font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
         font-weight: 300;
+        font-size: max(16px, 1em);
+        line-height: 1.85;
         -webkit-font-smoothing: antialiased;
+        overscroll-behavior-y: none;
       }
 
       ::selection {
@@ -99,6 +103,12 @@
         background: var(--color-gold);
       }
 
+      /* ── ラバーバンド用ラッパー ───────────────────────── */
+      #page-bounce-wrapper {
+        will-change: transform;
+        transform-origin: center center;
+      }
+
       /* ── 縦書きアクセント ───────────────────────── */
       .u-vertical {
         writing-mode: vertical-rl;
@@ -108,7 +118,20 @@
 
       /* ── 和紙の際 (わずかな紙の目) ───────────────────────── */
       .washi {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      }
+
+      /* ── ヘッダー格納・再表示 ───────────────────────── */
+      #site-header {
+        transition:
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.6s ease,
+          border-color 0.6s ease,
+          box-shadow 0.6s ease;
+        will-change: transform;
+      }
+      #site-header.header-hidden {
+        transform: translateY(-100%);
       }
 
       /* ── ゴールドの箔押しシマー（開幕ローダー専用） ────────────── */
@@ -153,6 +176,44 @@
         animation: loading-line 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
       }
 
+      /* ── モバイルメニュー：ボルドー水滴アート ───────────────────────── */
+      .bordeaux-droplet-canvas {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .bordeaux-droplet-canvas::before,
+      .bordeaux-droplet-canvas::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(52px);
+        opacity: 0.42;
+      }
+      .bordeaux-droplet-canvas::before {
+        width: 340px;
+        height: 340px;
+        top: -80px;
+        right: -90px;
+        background: radial-gradient(circle, rgba(107, 29, 47, 0.85) 0%, rgba(107, 29, 47, 0) 70%);
+      }
+      .bordeaux-droplet-canvas::after {
+        width: 280px;
+        height: 280px;
+        bottom: -60px;
+        left: -70px;
+        background: radial-gradient(circle, rgba(197, 168, 128, 0.35) 0%, rgba(107, 29, 47, 0.25) 45%, transparent 72%);
+      }
+      .droplet-orb {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(223, 186, 140, 0.28), rgba(107, 29, 47, 0.52) 60%, rgba(5, 11, 22, 0));
+        filter: blur(22px);
+        pointer-events: none;
+      }
+
       /* ── ヒーロー・ケンバーンズ ───────────────────────── */
       @keyframes kenburns {
         from {
@@ -188,52 +249,80 @@
         }
       }
 
-      /* ── スクロール出現 ───────────────────────── */
+      /* ── スクロール出現（多様化） ───────────────────────── */
       .reveal {
         opacity: 0;
         transform: translateY(26px);
         transition:
-          opacity 1.15s cubic-bezier(0.215, 0.61, 0.355, 1),
-          transform 1.15s cubic-bezier(0.215, 0.61, 0.355, 1);
+          opacity 1.05s cubic-bezier(0.215, 0.61, 0.355, 1),
+          transform 1.05s cubic-bezier(0.215, 0.61, 0.355, 1);
         will-change: opacity, transform;
+      }
+      .reveal[data-reveal="left"] {
+        transform: translateX(-32px);
+      }
+      .reveal[data-reveal="right"] {
+        transform: translateX(32px);
+      }
+      .reveal[data-reveal="zoom"] {
+        transform: scale(0.94);
       }
 
       .reveal.is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate(0, 0) scale(1);
       }
 
-      /* bespoke checkbox on the dark ground */
-      .k-checkbox {
-        appearance: none;
-        -webkit-appearance: none;
-        height: 1rem;
-        width: 1rem;
-        flex-shrink: 0;
-        border: 1px solid rgba(197, 168, 128, 0.55);
-        background: transparent;
-        cursor: pointer;
+      /* ── 3Dチルト＆ホバーエフェクト ───────────────────────── */
+      .tilt-card {
+        transform-style: preserve-3d;
         transition:
-          background-color 0.3s ease,
-          border-color 0.3s ease;
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.45s ease;
+        will-change: transform;
+      }
+      .tilt-card:hover {
+        box-shadow: 0 18px 42px rgba(10, 22, 44, 0.14);
+      }
+
+      /* ── FAQ アコーディオン（丸い＋ボタン135°回転） ────────────── */
+      .faq-toggle-icon {
         position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(10, 22, 44, 0.18);
+        color: var(--color-navy);
+        flex-shrink: 0;
+        transition:
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.35s ease,
+          border-color 0.35s ease,
+          color 0.35s ease;
       }
-
-      .k-checkbox:checked {
-        background: var(--color-gold);
-        border-color: var(--color-gold);
-      }
-
-      .k-checkbox:checked::after {
+      .faq-toggle-icon::before,
+      .faq-toggle-icon::after {
         content: '';
         position: absolute;
-        left: 0.28rem;
-        top: 0.1rem;
-        width: 0.3rem;
-        height: 0.55rem;
-        border: solid var(--color-navy-dark);
-        border-width: 0 1.5px 1.5px 0;
-        transform: rotate(45deg);
+        background-color: currentColor;
+        border-radius: 9999px;
+      }
+      .faq-toggle-icon::before {
+        width: 12px;
+        height: 1.5px;
+      }
+      .faq-toggle-icon::after {
+        width: 1.5px;
+        height: 12px;
+      }
+      .faq-item[data-open="true"] .faq-toggle-icon {
+        transform: rotate(135deg);
+        background-color: var(--color-bordeaux);
+        border-color: var(--color-bordeaux);
+        color: #ffffff;
       }
 
       /* ── 細部 ───────────────────────── */
@@ -255,93 +344,68 @@
     </style>
   </head>
   <body class="overflow-x-clip">
-    <!-- ── 開幕ローダー ───────────────────────── -->
+    <!-- ── 開幕ローダー（subpage_29準拠：白い亀ロゴ＋箔押しシマー＋ローディングライン） ── -->
     <div
       id="loader"
       aria-hidden="true"
       class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sumi transition-opacity duration-1000 ease-out"
     >
       <div class="flex flex-col items-center text-center">
-        <svg viewBox="0 0 426 341" class="loader-mark h-16 w-auto md:h-20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="katsura-foil-loader" gradientUnits="userSpaceOnUse" x1="-426" y1="0" x2="0" y2="0">
-              <stop offset="30%" stop-color="#C5A880" />
-              <stop offset="45%" stop-color="#FFF8E7" />
-              <stop offset="50%" stop-color="#FFFFFF" />
-              <stop offset="55%" stop-color="#FFF8E7" />
-              <stop offset="70%" stop-color="#C5A880" />
-              <animate attributeName="x1" values="-426;852;-426" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-              <animate attributeName="x2" values="0;1278;0" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z"
-            fill-rule="evenodd"
-            fill="url(#katsura-foil-loader)"
-          />
-        </svg>
+        <img
+          src="./assets/logo-turtle-white.svg"
+          alt="アトリエ桂 ロゴ"
+          class="h-16 w-auto opacity-95 md:h-20"
+        />
         <p class="font-serif-en shimmer-text mt-7 flex items-center gap-2 text-3xl font-medium tracking-[0.3em] md:text-4xl">
           Atelier
           <span class="font-gyosho text-[1.15em] leading-none">桂</span>
         </p>
-        <p class="font-serif-jp mt-4 text-[10px] font-light tracking-[0.5em] text-gold/70 md:text-xs">
+        <p class="font-serif-jp mt-4 text-xs font-light tracking-[0.5em] text-gold/80">
           アトリエ桂
         </p>
-        <div class="relative mt-8 h-px w-24 overflow-hidden bg-gold/25">
+        <div class="relative mt-8 h-px w-28 overflow-hidden bg-gold/25">
           <div class="animate-loading-line absolute inset-y-0 left-0 w-1/3 bg-gold"></div>
         </div>
       </div>
     </div>
 
-    <!-- ── ヘッダー ───────────────────────── -->
+    <!-- ── ヘッダー（透明 → スクロールで変化 ＋ .header-hidden格納/再表示 ＋ 亀ロゴ） ── -->
     <header
       id="site-header"
-      class="fixed inset-x-0 top-0 z-50 border-b-0 bg-gradient-to-b from-sumi/45 via-sumi/10 to-transparent transition-[background-color,border-color,box-shadow] duration-700"
+      class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-gradient-to-b from-sumi/55 via-sumi/20 to-transparent"
     >
       <div class="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3.5 md:px-10 lg:px-14">
-        <a href="#top" aria-label="アトリエ桂 トップへ" class="group flex items-center gap-3 text-white">
+        <a href="#top" aria-label="アトリエ桂 トップへ" class="group flex items-center gap-2.5 text-white">
+          <img
+            src="./assets/logo-turtle-white.svg"
+            alt="アトリエ桂"
+            class="h-7 w-auto md:h-8"
+          />
           <span class="inline-flex items-center gap-1.5 select-none whitespace-nowrap font-serif-en text-lg tracking-[0.18em] md:text-2xl">
             <span class="font-serif-en">Atelier</span>
-            <svg viewBox="0 0 426 341" class="inline-block h-[1.05em] w-auto text-gold" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="katsura-foil-header" gradientUnits="userSpaceOnUse" x1="-426" y1="0" x2="0" y2="0">
-                  <stop offset="30%" stop-color="#C5A880" />
-                  <stop offset="45%" stop-color="#FFF8E7" />
-                  <stop offset="50%" stop-color="#FFFFFF" />
-                  <stop offset="55%" stop-color="#FFF8E7" />
-                  <stop offset="70%" stop-color="#C5A880" />
-                  <animate attributeName="x1" values="-426;852;-426" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-                  <animate attributeName="x2" values="0;1278;0" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z"
-                fill-rule="evenodd"
-                fill="url(#katsura-foil-header)"
-              />
-            </svg>
+            <span class="font-gyosho text-[1.1em] text-gold-bright">桂</span>
           </span>
         </a>
 
         <!-- デスクトップナビ -->
         <nav class="hidden items-center gap-9 lg:flex">
-          <a href="#collection" data-nav="collection" class="nav-link font-serif-en group relative py-1.5 text-[11px] font-medium tracking-[0.28em] text-white/55 transition-colors duration-300 hover:text-white">
+          <a href="#collection" data-nav="collection" class="nav-link font-serif-en group relative py-1.5 text-xs font-medium tracking-[0.26em] text-white/70 transition-colors duration-300 hover:text-white">
             COLLECTION
             <span class="nav-line absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-500 group-hover:w-full"></span>
           </a>
-          <a href="#heritage" data-nav="heritage" class="nav-link font-serif-en group relative py-1.5 text-[11px] font-medium tracking-[0.28em] text-white/55 transition-colors duration-300 hover:text-white">
+          <a href="#heritage" data-nav="heritage" class="nav-link font-serif-en group relative py-1.5 text-xs font-medium tracking-[0.26em] text-white/70 transition-colors duration-300 hover:text-white">
             STORY
             <span class="nav-line absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-500 group-hover:w-full"></span>
           </a>
-          <a href="#craft" data-nav="craft" class="nav-link font-serif-en group relative py-1.5 text-[11px] font-medium tracking-[0.28em] text-white/55 transition-colors duration-300 hover:text-white">
+          <a href="#craft" data-nav="craft" class="nav-link font-serif-en group relative py-1.5 text-xs font-medium tracking-[0.26em] text-white/70 transition-colors duration-300 hover:text-white">
             CRAFT
             <span class="nav-line absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-500 group-hover:w-full"></span>
           </a>
-          <a href="#order" data-nav="order" class="nav-link font-serif-en group relative py-1.5 text-[11px] font-medium tracking-[0.28em] text-white/55 transition-colors duration-300 hover:text-white">
+          <a href="#order" data-nav="order" class="nav-link font-serif-en group relative py-1.5 text-xs font-medium tracking-[0.26em] text-white/70 transition-colors duration-300 hover:text-white">
             ORDER
             <span class="nav-line absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-500 group-hover:w-full"></span>
           </a>
-          <a href="#faq" data-nav="faq" class="nav-link font-serif-en group relative py-1.5 text-[11px] font-medium tracking-[0.28em] text-white/55 transition-colors duration-300 hover:text-white">
+          <a href="#faq" data-nav="faq" class="nav-link font-serif-en group relative py-1.5 text-xs font-medium tracking-[0.26em] text-white/70 transition-colors duration-300 hover:text-white">
             FAQ
             <span class="nav-line absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-500 group-hover:w-full"></span>
           </a>
@@ -350,7 +414,7 @@
         <div class="flex items-center gap-3">
           <a
             href="#contact"
-            class="hidden border border-white/50 px-5 py-2.5 font-serif-jp text-[11px] font-medium tracking-[0.22em] text-white transition-all duration-500 hover:border-white hover:bg-white hover:text-bordeaux md:inline-block"
+            class="hidden border border-white/55 px-5 py-2.5 font-serif-jp text-xs font-medium tracking-[0.22em] text-white transition-all duration-500 hover:border-white hover:bg-white hover:text-bordeaux md:inline-block"
           >
             ご相談はこちら
           </a>
@@ -358,9 +422,9 @@
             id="mobile-menu-open"
             type="button"
             aria-label="メニューを開く"
-            class="flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10 lg:hidden"
+            class="flex h-11 w-11 items-center justify-center border border-white/35 text-white transition-colors hover:bg-white/10 lg:hidden"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="6" x2="20" y2="6"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="18" x2="20" y2="18"></line>
@@ -370,23 +434,27 @@
       </div>
     </header>
 
-   <!-- モバイル用フルスクリーンナビ -->
+    <!-- ── モバイル用フルスクリーンナビ（すりガラスブラー＋ボルドー水滴アート） ── -->
     <div
       id="mobile-menu"
-      class="pointer-events-none fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-navy-dark/98 opacity-0 backdrop-blur-sm transition-all duration-500 lg:hidden"
+      class="pointer-events-none fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-navy-dark/80 opacity-0 backdrop-blur-2xl transition-all duration-500 lg:hidden"
     >
-      <div class="flex items-center justify-between px-5 py-4">
-        <span class="inline-flex items-center gap-1.5 select-none whitespace-nowrap font-serif-en text-lg tracking-[0.2em] text-white">
+      <div class="bordeaux-droplet-canvas" aria-hidden="true">
+        <span class="droplet-orb" style="width: 190px; height: 190px; top: 28%; left: 12%;"></span>
+        <span class="droplet-orb" style="width: 140px; height: 140px; bottom: 24%; right: 16%;"></span>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between px-5 py-4">
+        <span class="inline-flex items-center gap-2 select-none whitespace-nowrap font-serif-en text-lg tracking-[0.2em] text-white">
+          <img src="./assets/logo-turtle-white.svg" alt="" class="h-6 w-auto" />
           <span class="font-serif-en">Atelier</span>
-          <svg viewBox="0 0 426 341" class="inline-block h-[1.05em] w-auto text-gold" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z" fill-rule="evenodd" fill="currentColor" />
-          </svg>
+          <span class="font-gyosho text-[1.1em] text-gold-bright">桂</span>
         </span>
         <button
           id="mobile-menu-close"
           type="button"
           aria-label="メニューを閉じる"
-          class="flex h-10 w-10 items-center justify-center border border-white/30 text-white"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -395,995 +463,1003 @@
         </button>
       </div>
 
-      <nav class="flex flex-1 flex-col items-center justify-center gap-7">
-        <a href="#collection" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/85">
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold/80">COLLECTION</span>
+      <nav class="relative z-10 flex flex-1 flex-col items-center justify-center gap-7 px-6 pb-12">
+        <a href="#collection" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/90">
+          <span class="font-serif-en text-xs tracking-[0.38em] text-gold-bright/85">COLLECTION</span>
           <span>作品</span>
         </a>
-        <a href="#heritage" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/85">
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold/80">STORY</span>
+        <a href="#heritage" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/90">
+          <span class="font-serif-en text-xs tracking-[0.38em] text-gold-bright/85">STORY</span>
           <span>ものがたり</span>
         </a>
-        <a href="#craft" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/85">
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold/80">CRAFT</span>
+        <a href="#craft" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/90">
+          <span class="font-serif-en text-xs tracking-[0.38em] text-gold-bright/85">CRAFT</span>
           <span>仕事</span>
         </a>
-        <a href="#order" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/85">
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold/80">ORDER</span>
+        <a href="#order" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/90">
+          <span class="font-serif-en text-xs tracking-[0.38em] text-gold-bright/85">ORDER</span>
           <span>お誂え</span>
         </a>
-        <a href="#faq" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/85">
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold/80">FAQ</span>
+        <a href="#faq" class="mobile-nav-link font-serif-jp flex flex-col items-center gap-1 text-lg font-light tracking-[0.3em] text-white/90">
+          <span class="font-serif-en text-xs tracking-[0.38em] text-gold-bright/85">FAQ</span>
           <span>ご質問</span>
         </a>
         <a
           href="#contact"
-          class="mobile-nav-link mt-4 border border-gold/60 px-10 py-3.5 font-serif-jp text-sm tracking-[0.25em] text-gold-bright"
+          class="mobile-nav-link mt-4 border border-gold/65 bg-bordeaux/45 px-10 py-3.5 font-serif-jp text-sm tracking-[0.25em] text-white backdrop-blur-md"
         >
           ご相談はこちら
         </a>
       </nav>
     </div>
 
-    <main>
-      <!-- ── ヒーロー ───────────────────────── -->
-      <section
-        id="top"
-        class="relative flex h-[100svh] min-h-[600px] items-center justify-center overflow-hidden bg-navy-dark"
-      >
-        <div class="absolute inset-0">
-          <div class="hero-slide absolute inset-0 z-10 opacity-100 transition-opacity duration-[2200ms] ease-in-out">
-            <div
-              class="hero-bg kb-run h-full w-full bg-cover bg-center"
-              style="background-image: url('./images/hero-1.png')"
-              role="img"
-              aria-label="藍染の正絹晴れ着をまとう柴犬"
-            ></div>
-          </div>
-          <div class="hero-slide absolute inset-0 z-0 opacity-0 transition-opacity duration-[2200ms] ease-in-out">
-            <div
-              class="hero-bg h-full w-full bg-cover bg-center"
-              style="background-image: url('./images/hero-2.png')"
-              role="img"
-              aria-label="紅の正絹振袖をまとうトイプードル"
-            ></div>
-          </div>
-          <div class="hero-slide absolute inset-0 z-0 opacity-0 transition-opacity duration-[2200ms] ease-in-out">
-            <div
-              class="hero-bg h-full w-full bg-cover bg-center"
-              style="background-image: url('./images/hero-3.png')"
-              role="img"
-              aria-label="金糸の散りばめられた明治期の正絹"
-            ></div>
-          </div>
-        </div>
-
-        <div class="absolute inset-0 z-20 bg-gradient-to-t from-navy-dark via-navy-dark/20 to-navy-dark/55"></div>
-        <div class="absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(5,11,22,0.55)_100%)]"></div>
-
-        <div class="u-vertical absolute right-6 top-1/2 z-30 hidden -translate-y-1/2 select-none font-serif-jp text-[13px] font-light tracking-[0.6em] text-white/45 md:block lg:right-12">
-          月三着の完全お誂え
-        </div>
-
-        <div class="relative z-30 mx-auto max-w-3xl px-6 text-center text-white">
-          <div class="reveal">
-            <span class="font-serif-en block text-[10px] font-medium tracking-[0.44em] text-gold-bright md:text-xs">
-              L&apos;Éclat d&apos;un Premier Chef-d&apos;œuvre.
-            </span>
-          </div>
-          <div class="reveal" style="transition-delay: 150ms">
-            <h1 class="font-serif-jp mt-8 text-[26px] font-extralight leading-[1.9] tracking-[0.24em] md:text-4xl lg:text-[42px]">
-              一期一会の正絹、
-              <br class="hidden md:block" />
-              唯一無二の晴れ着。
-            </h1>
-          </div>
-          <div class="reveal" style="transition-delay: 320ms">
-            <div class="hairline mx-auto mt-10 h-px w-24 opacity-80"></div>
-          </div>
-          <div class="reveal" style="transition-delay: 420ms">
-           <div class="reveal" style="transition-delay: 420ms">
-            <div class="mx-auto mt-9 inline-flex flex-col items-center border border-white/30 bg-white/15 px-5 py-6 text-center shadow-[0_8px_32px_rgba(5,11,22,0.35)] backdrop-blur-md sm:px-8 sm:py-7">
-              <p class="font-serif-jp text-[13px] font-normal tracking-[0.22em] text-white sm:text-sm sm:tracking-[0.28em] md:text-base">
-                年間36着限りの完全お誂え
-              </p>
-              <a
-                href="#collection"
-                class="mt-4 inline-block border-b border-gold-bright/80 pb-1 font-serif-en text-[10px] font-medium tracking-[0.38em] text-gold-bright transition-colors duration-500 hover:border-white hover:text-white md:text-[11px]"
-              >
-                VIEW THE WORKS
-              </a>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        <a
-          href="#philosophy"
-          aria-label="引き算の美学へスクロール"
-          class="group absolute bottom-7 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2.5 select-none"
+    <div id="page-bounce-wrapper">
+      <main>
+        <!-- ── ヒーロー ───────────────────────── -->
+        <section
+          id="top"
+          class="relative flex h-[100svh] min-h-[600px] items-center justify-center overflow-hidden bg-navy-dark"
         >
-          <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold-bright/90 transition-colors duration-300 group-hover:text-white">SCROLL</span>
-          <div class="h-11 w-px overflow-hidden bg-gold/25">
-            <div class="h-1/2 w-full bg-gold-bright" style="animation: scroll-drop 2.4s ease-in-out infinite"></div>
-          </div>
-        </a>
-
-        <!-- セカンド写真（引き算の美学）へ溶け込む遷移グラデーション -->
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-b from-transparent via-sumi/65 to-sumi"
-          aria-hidden="true"
-        ></div>
-      </section>
-
-      <!-- ── 引き算の美学 ───────────────────────── -->
-      <section id="philosophy" class="relative overflow-hidden bg-navy-dark">
-        <div
-          class="absolute inset-0 bg-cover bg-center"
-          style="background-image: url('./images/garden.jpg')"
-          aria-hidden="true"
-        ></div>
-        <div class="absolute inset-0 bg-navy-dark/40" aria-hidden="true"></div>
-        <div
-          class="absolute inset-0 bg-gradient-to-b from-navy-dark/65 via-transparent to-navy-dark/75"
-          aria-hidden="true"
-        ></div>
-
-        <div class="relative mx-auto flex max-w-4xl flex-col items-center px-5 py-24 text-center sm:px-6 md:py-36">
-          <div class="reveal">
-            <span class="font-serif-en text-[11px] font-medium tracking-[0.38em] text-gold-bright md:text-xs">
-              SUBTRACTIVE ELEGANCE
-            </span>
-          </div>
-          <div class="reveal" style="transition-delay: 140ms">
-            <p class="font-serif-jp mt-9 text-[19px] font-normal leading-[2.2] tracking-[0.16em] text-white sm:text-xl md:text-2xl md:leading-[2.4] md:tracking-[0.2em]">
-              引き算の美学。
-              <br />
-              余計な飾りを外すほど、
-              <br class="md:hidden" />
-              絹の声が聞こえてくる。
-            </p>
-          </div>
-          <div class="reveal" style="transition-delay: 300ms">
-            <div class="hairline mt-10 h-px w-16 md:mt-12"></div>
-          </div>
-          <div class="reveal" style="transition-delay: 400ms">
-            <p class="font-sans mt-9 max-w-xl text-[13px] font-normal leading-[2.15] tracking-[0.1em] text-white/80 md:mt-10 md:text-sm md:leading-[2.25] md:tracking-[0.12em]">
-              大量生産の機能、安価な飾り、店先の賑わい——私たちはそれらを、
-              すべて袖に振るって一着を仕立てます。残るのは明治・大正の正絹と、
-              一針の心づかいだけです。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── 過去の作品 ───────────────────────── -->
-      <section id="collection" class="washi bg-mist py-24 md:py-32 lg:py-36">
-        <div class="mx-auto max-w-6xl px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              ARCHIVED MASTERWORKS
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              過去の作品
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.28em] text-stone-500 md:text-[13px]">
-              一枚として同じではない、正絹の記録
-            </p>
-          </div>
-
-          <div class="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 md:mt-20 md:gap-x-8 lg:grid-cols-4">
-            <div class="reveal group lg:-translate-y-6">
-              <figure class="relative">
-                <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
-                  <img
-                    src="./images/collection-1.png"
-                    alt="泥染大島紬の晴れ着をまとう柴犬の琥珀丸"
-                    loading="lazy"
-                    class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
-                  />
-                </div>
-                <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[9px] tracking-[0.3em] text-navy/70 backdrop-blur-sm">
-                  No. 011
-                </span>
-              </figure>
-              <figcaption class="mt-5 px-1">
-                <h3 class="font-serif-jp text-[13px] font-medium tracking-[0.14em] text-navy md:text-sm">
-                  柴犬／琥珀丸
-                </h3>
-                <p class="font-serif-jp mt-2 text-[10px] font-light tracking-[0.18em] text-gold-deep md:text-[11px]">
-                  泥染大島紬
-                </p>
-                <p class="font-serif-jp mt-2.5 text-[11px] font-light leading-[1.9] tracking-[0.1em] text-stone-500">
-                  令月に映える、泥染の祝い着一式
-                </p>
-              </figcaption>
+          <div class="absolute inset-0">
+            <div class="hero-slide absolute inset-0 z-10 opacity-100 transition-opacity duration-[2200ms] ease-in-out">
+              <div
+                class="hero-bg kb-run h-full w-full bg-cover bg-center"
+                style="background-image: url('./images/hero-1.png')"
+                role="img"
+                aria-label="藍染の正絹晴れ着をまとう柴犬"
+              ></div>
             </div>
-
-            <div class="reveal group lg:translate-y-5" style="transition-delay: 120ms">
-              <figure class="relative">
-                <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
-                  <img
-                    src="./images/collection-2.png"
-                    alt="明治期の京友禅で仕立てた振袖をまとうトイプードルの凜姫"
-                    loading="lazy"
-                    class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
-                  />
-                </div>
-                <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[9px] tracking-[0.3em] text-navy/70 backdrop-blur-sm">
-                  No. 019
-                </span>
-              </figure>
-              <figcaption class="mt-5 px-1">
-                <h3 class="font-serif-jp text-[13px] font-medium tracking-[0.14em] text-navy md:text-sm">
-                  トイプードル／凛姫
-                </h3>
-                <p class="font-serif-jp mt-2 text-[10px] font-light tracking-[0.18em] text-gold-deep md:text-[11px]">
-                  京友禅（明治期）
-                </p>
-                <p class="font-serif-jp mt-2.5 text-[11px] font-light leading-[1.9] tracking-[0.1em] text-stone-500">
-                  京友禅の花文を映す、可憐な振袖
-                </p>
-              </figcaption>
+            <div class="hero-slide absolute inset-0 z-0 opacity-0 transition-opacity duration-[2200ms] ease-in-out">
+              <div
+                class="hero-bg h-full w-full bg-cover bg-center"
+                style="background-image: url('./images/hero-2.png')"
+                role="img"
+                aria-label="紅の正絹振袖をまとうトイプードル"
+              ></div>
             </div>
-
-            <div class="reveal group lg:-translate-y-2" style="transition-delay: 240ms">
-              <figure class="relative">
-                <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
-                  <img
-                    src="./images/collection-3.png"
-                    alt="本金糸の紋付き袴をまとうチワワの大和"
-                    loading="lazy"
-                    class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
-                  />
-                </div>
-                <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[9px] tracking-[0.3em] text-navy/70 backdrop-blur-sm">
-                  No. 023
-                </span>
-              </figure>
-              <figcaption class="mt-5 px-1">
-                <h3 class="font-serif-jp text-[13px] font-medium tracking-[0.14em] text-navy md:text-sm">
-                  チワワ／大和
-                </h3>
-                <p class="font-serif-jp mt-2 text-[10px] font-light tracking-[0.18em] text-gold-deep md:text-[11px]">
-                  紋付羽織・袴（本金糸）
-                </p>
-                <p class="font-serif-jp mt-2.5 text-[11px] font-light leading-[1.9] tracking-[0.1em] text-stone-500">
-                  本金糸をあしらった格調高い紋付き袴
-                </p>
-              </figcaption>
-            </div>
-
-            <div class="reveal group lg:translate-y-8" style="transition-delay: 360ms">
-              <figure class="relative">
-                <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
-                  <img
-                    src="./images/collection-4.png"
-                    alt="特製桐箱に納められた正絹の晴れ着と木製えもんかけ、焼印"
-                    loading="lazy"
-                    class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
-                  />
-                </div>
-                <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[9px] tracking-[0.3em] text-navy/70 backdrop-blur-sm">
-                  No. 026
-                </span>
-              </figure>
-              <figcaption class="mt-5 px-1">
-                <h3 class="font-serif-jp text-[13px] font-medium tracking-[0.14em] text-navy md:text-sm">
-                  納品の記／桐箱仕様
-                </h3>
-                <p class="font-serif-jp mt-2 text-[10px] font-light tracking-[0.18em] text-gold-deep md:text-[11px]">
-                  特製桐箱・木製えもんかけ
-                </p>
-                <p class="font-serif-jp mt-2.5 text-[11px] font-light leading-[1.9] tracking-[0.1em] text-stone-500">
-                  焼印のシリアルナンバーとともに、正絹は桐箱へ
-                </p>
-              </figcaption>
+            <div class="hero-slide absolute inset-0 z-0 opacity-0 transition-opacity duration-[2200ms] ease-in-out">
+              <div
+                class="hero-bg h-full w-full bg-cover bg-center"
+                style="background-image: url('./images/hero-3.png')"
+                role="img"
+                aria-label="金糸の散りばめられた明治期の正絹"
+              ></div>
             </div>
           </div>
 
-          <div class="reveal mt-20 md:mt-24" style="transition-delay: 200ms">
-            <p class="text-center font-serif-jp text-[11px] font-light leading-[2.2] tracking-[0.2em] text-stone-500 md:text-xs">
-              過去の作品の反物は二度と入荷いたしません。
-              <br class="md:hidden" />
-              現在ご提案できる正絹は、ご相談の際にお目にかかります。
-            </p>
-          </div>
-        </div>
-      </section>
+          <div class="absolute inset-0 z-20 bg-gradient-to-t from-navy-dark via-navy-dark/20 to-navy-dark/55"></div>
+          <div class="absolute inset-0 z-20 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(5,11,22,0.55)_100%)]"></div>
 
-    <!-- ── 物語・三つの守り ───────────────────────── -->
-      <section id="heritage" class="bg-white py-24 md:py-32 lg:py-36">
-        <div class="mx-auto max-w-6xl px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              THE HERITAGE
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              一針に宿る、我が子への慈しみ
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.28em] text-stone-500 md:text-[13px]">
-              時を超えた絹に、新たな命を吹き込む
-            </p>
+          <div class="u-vertical absolute right-6 top-1/2 z-30 hidden -translate-y-1/2 select-none font-serif-jp text-sm font-light tracking-[0.6em] text-white/45 md:block lg:right-12">
+            月三着の完全お誂え
           </div>
 
-          <div class="mt-16 grid grid-cols-1 gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-16">
-            <div class="lg:col-span-5">
-              <div class="reveal relative">
-                <div class="overflow-hidden border border-stone-200/70 bg-mist shadow-[0_3px_24px_rgba(10,22,44,0.07)]">
-                  <img
-                    src="./images/craft-hands.png"
-                    alt="アトリエで正絹を手縫いする職人の手元"
-                    loading="lazy"
-                    class="aspect-[4/5] w-full object-cover"
-                  />
-                </div>
-                <div class="absolute -bottom-8 -right-4 hidden w-44 overflow-hidden border border-stone-200/70 shadow-[0_3px_20px_rgba(10,22,44,0.1)] md:block lg:-right-8 lg:w-52">
-                  <img
-                    src="./images/silk-texture.jpg"
-                    alt="正絹の繊細な織り目"
-                    loading="lazy"
-                    class="aspect-square w-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 lg:pt-2">
-              <div class="reveal">
-                <p class="font-serif-jp text-[15px] font-medium leading-[2.3] tracking-[0.16em] text-navy md:text-lg md:leading-[2.5]">
-                  限られた愛犬家のためだけに、一針ずつ仕立てられる晴れ着。
-                  <br />
-                  現代の機械生産では二度と再現できない古き正絹と、
-                  愛犬の骨格や歩様を美しく見せる独自の立体仕立て。
-                </p>
-              </div>
-              <div class="reveal" style="transition-delay: 140ms">
-                <p class="font-serif-jp mt-8 text-[13px] font-light leading-[2.4] tracking-[0.14em] text-stone-600 md:text-sm">
-                  数十年にわたり和裁と向き合ってきた職人の手仕事に、
-                  時代を経た反物を見極める目利きと、桐箱に焼印を刻む家族の手が重なります。
-                  日本の伝統工芸の静かな気品と、愛犬への深い敬愛が溶け合う唯一無二の佇まい。
-                  その余白の美しさをご理解いただけるオーナー様のもとへ、一着ずつ丁寧にお届けいたします。
-                </p>
-              </div>
-
-              <div class="reveal mt-12 flex justify-end pr-2" style="transition-delay: 220ms">
-                <svg viewBox="0 0 426 341" class="h-14 w-auto text-navy/25 md:h-16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z" fill-rule="evenodd" fill="currentColor" />
-                </svg>
-              </div>
-
-              <div class="mt-14 border-t border-navy/10 pt-10">
-                <div class="reveal">
-                  <h3 class="font-serif-en text-[10px] tracking-[0.4em] text-gold-deep md:text-[11px]">
-                    THREE PILLARS OF THE ATELIER
-                  </h3>
-                </div>
-                <dl class="mt-8 space-y-8">
-                  <div class="reveal">
-                    <div class="flex gap-6 md:gap-10">
-                      <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-lg font-light text-gold md:text-xl">I</dt>
-                      <dd>
-                        <p class="font-serif-jp text-[14px] font-medium tracking-[0.2em] text-navy md:text-[15px]">替えのきかない反物</p>
-                        <p class="font-serif-jp mt-3 text-[12px] font-light leading-[2.2] tracking-[0.1em] text-stone-600 md:text-[13px]">
-                          時代を超えて受け継がれた正絹の着物や反物を一反ずつ解き、洗い、地直しを施して蘇らせます。二度と同じ文様は現れない、一期一会の布地です。
-                        </p>
-                      </dd>
-                    </div>
-                  </div>
-                  <div class="reveal" style="transition-delay: 120ms">
-                    <div class="flex gap-6 md:gap-10">
-                      <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-lg font-light text-gold md:text-xl">II</dt>
-                      <dd>
-                        <p class="font-serif-jp text-[14px] font-medium tracking-[0.2em] text-navy md:text-[15px]">総手縫いの立体裁断</p>
-                        <p class="font-serif-jp mt-3 text-[12px] font-light leading-[2.2] tracking-[0.1em] text-stone-600 md:text-[13px]">
-                          ミシンを一切使わず、熟練の和裁職人が一針ずつ手縫いで仕立てます。犬の骨格と動きに寄り添い、軽やかな着心地と端正な立ち姿を両立します。
-                        </p>
-                      </dd>
-                    </div>
-                  </div>
-                  <div class="reveal" style="transition-delay: 240ms">
-                    <div class="flex gap-6 md:gap-10">
-                      <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-lg font-light text-gold md:text-xl">III</dt>
-                      <dd>
-                        <p class="font-serif-jp text-[14px] font-medium tracking-[0.2em] text-navy md:text-[15px]">世代を超えて守る佇まい</p>
-                        <p class="font-serif-jp mt-3 text-[12px] font-light leading-[2.15] tracking-[0.1em] text-stone-600 md:text-[13px]">
-                          シリアルナンバーを焼印した特製桐箱と木製えもんかけに納めてお渡しいたします。ハレの日の記憶とともに、美しい状態で永くお手元に残せます。
-                        </p>
-                      </dd>
-                    </div>
-                  </div>
-                </dl>
-
-                <!-- 素材の詳説（subpage.html#material）への静かな導線 -->
-                <div class="reveal mt-10 border-t border-navy/10 pt-7" style="transition-delay: 300ms">
-                  <a
-                    href="subpage.html#material"
-                    class="group inline-flex items-center gap-3 font-serif-jp text-[12px] font-medium tracking-[0.18em] text-navy transition-colors duration-500 hover:text-bordeaux md:text-[13px]"
-                  >
-                    <span>アンティーク正絹・手織りの風合いについて詳しく見る</span>
-                    <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── 特別なおもてなし ───────────────────────── -->
-      <section id="craft" class="washi bg-ivory py-24 md:py-32 lg:py-36">
-        <div class="mx-auto max-w-5xl px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              ATELIER CRAFTSMANSHIP
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              アトリエ桂の美意識と仕立て
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.28em] text-stone-500 md:text-[13px]">
-              一着の作品体験を完成させるための意匠
-            </p>
-          </div>
-
-          <div class="mt-16 grid grid-cols-1 gap-8 md:mt-20 md:grid-cols-2 md:gap-10">
-            <div class="reveal">
-              <article class="group flex h-full flex-col border border-stone-200/80 bg-white shadow-[0_2px_16px_rgba(10,22,44,0.04)] transition-shadow duration-700 hover:shadow-[0_10px_40px_rgba(10,22,44,0.09)]">
-                <div class="relative overflow-hidden">
-                  <img
-                    src="./images/hem-detail.png"
-                    alt="手縫いで仕上げられた美しい裾の広がり"
-                    loading="lazy"
-                    class="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-                  />
-                  <span class="font-serif-en absolute bottom-0 left-0 bg-navy/85 px-4 py-2 text-[10px] tracking-[0.3em] text-gold-bright backdrop-blur-sm">
-                    01
-                  </span>
-                  <span class="absolute right-3 top-3 border border-gold/70 bg-sumi/75 px-3 py-1.5 font-serif-jp text-[10px] font-medium tracking-[0.24em] text-gold-bright backdrop-blur-sm">
-                    実用新案出願中
-                  </span>
-                </div>
-                <div class="flex flex-1 flex-col p-6 md:p-7">
-                  <p class="font-serif-jp text-[10px] font-light tracking-[0.3em] text-gold-deep">総手縫いの本格長裾</p>
-                  <h3 class="font-serif-jp mt-3 text-base font-medium tracking-[0.18em] text-navy md:text-lg">優美な扇を描く、独自の裾広げ仕立て</h3>
-                  <p class="font-serif-jp mt-4 text-[12px] font-light leading-[2.1] tracking-[0.08em] text-stone-600 md:text-[13px]">
-                    四足歩行の骨格を熟知した職人の手仕事により、帯元から裾にかけて自然な陰影と広がりを生み出す独自の立体構造を施しています。歩様の妨げにならず、静止時には気品あふれる末広がりの立ち姿を演出します。
-                  </p>
-                </div>
-              </article>
-            </div>
-
-            <div class="reveal" style="transition-delay: 130ms">
-              <article class="group flex h-full flex-col border border-stone-200/80 bg-white shadow-[0_2px_16px_rgba(10,22,44,0.04)] transition-shadow duration-700 hover:shadow-[0_10px_40px_rgba(10,22,44,0.09)]">
-                <div class="relative overflow-hidden">
-                  <img
-                    src="./images/paulownia-box.png"
-                    alt="シリアルナンバーの焼印が入った特製桐箱と、折りたまれた正絹の晴れ着"
-                    loading="lazy"
-                    class="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-                  />
-                  <span class="font-serif-en absolute bottom-0 left-0 bg-navy/85 px-4 py-2 text-[10px] tracking-[0.3em] text-gold-bright backdrop-blur-sm">
-                    02
-                  </span>
-                </div>
-                <div class="flex flex-1 flex-col p-6 md:p-7">
-                  <p class="font-serif-jp text-[10px] font-light tracking-[0.3em] text-gold-deep">唯一無二の証</p>
-                  <h3 class="font-serif-jp mt-3 text-base font-medium tracking-[0.18em] text-navy md:text-lg">特製桐箱と木製えもんかけ</h3>
-                  <p class="font-serif-jp mt-4 text-[12px] font-light leading-[2.1] tracking-[0.08em] text-stone-600 md:text-[13px]">
-                    晴れ着を納めるのは、一箱ずつ仕立てた特製桐箱と専用の木製えもんかけ。蓋の内側には一着ごとに熱した焼印でシリアルナンバーを刻み、美術品のように大切にお届けいたします。
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="reveal mt-16 md:mt-20" style="transition-delay: 160ms">
-            <div class="mx-auto max-w-2xl border-t border-b border-gold/40 py-7 text-center">
-              <p class="font-serif-jp text-[12px] font-light leading-[2.2] tracking-[0.2em] text-navy md:text-sm">
-                独自の立体裁断・裾広げ仕立ては実用新案出願中。
-                <br />
-                すべての作品に、七つの特別なおもてなしが標準で付属いたします。
-              </p>
-            </div>
-
-            <!-- 特別室（subpage.html）へのギミック付き誘導ボタン -->
-            <div class="mt-12 flex flex-col items-center md:mt-14">
-              <a
-                href="subpage.html#privileges"
-                id="privilege-subpage-btn"
-                class="group relative isolate block w-full max-w-md overflow-hidden border border-gold/60 bg-navy-dark px-6 py-6 text-center shadow-[0_12px_36px_rgba(10,22,44,0.14)] transition-all duration-700 hover:border-gold hover:shadow-[0_16px_48px_rgba(10,22,44,0.22)] focus-visible:border-gold sm:px-10 sm:py-7"
-              >
-                <span
-                  aria-hidden="true"
-                  class="washi absolute inset-0 -z-20 bg-gradient-to-r from-navy-dark via-bordeaux-dark/90 to-navy-dark opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-[.is-opening]:opacity-100"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute inset-y-0 left-0 -z-10 w-1/2 border-r border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-full group-[.is-opening]:-translate-x-full"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute inset-y-0 right-0 -z-10 w-1/2 border-l border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full group-[.is-opening]:translate-x-full"
-                ></span>
-                <span aria-hidden="true" class="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
-                <span aria-hidden="true" class="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
-                <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
-                <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
-                <span
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-y-3 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/45 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-[.is-opening]:opacity-0"
-                ></span>
-
-                <span class="relative z-10 flex flex-col items-center">
-                  <span class="font-serif-en text-[9px] tracking-[0.42em] text-gold/85 transition-colors duration-500 group-hover:text-gold-bright md:text-[10px]">
-                    SPECIFICATIONS &amp; 7 PRIVILEGES
-                  </span>
-                  <span class="mt-2.5 inline-flex items-center gap-3 font-serif-jp text-[13px] font-medium tracking-[0.22em] text-white sm:text-sm md:text-[15px]">
-                    <span>7つの特典・お仕立ての詳説を見る</span>
-                    <span class="inline-block text-gold-bright transition-transform duration-500 group-hover:translate-x-1.5 group-[.is-opening]:translate-x-1.5">
-                      →
-                    </span>
-                  </span>
-                  <span class="mt-2 block h-px w-10 bg-gold/45 transition-all duration-700 group-hover:w-24 group-hover:bg-gold-bright group-[.is-opening]:w-24"></span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── フルオーダーメイド ───────────────────────── -->
-      <section id="order" class="bg-white py-24 md:py-32 lg:py-36">
-        <div class="mx-auto max-w-5xl px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              EXCLUSIVE BESPOKE ORDER
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              フルオーダーメイド
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.28em] text-stone-500 md:text-[13px]">
-              ひと月に三着だけ、愛犬のために開かれる静かな扉
-            </p>
-          </div>
-
-          <div class="mt-16 md:mt-20">
-            <div class="reveal">
-              <div class="group relative overflow-hidden border border-stone-200/70 bg-mist shadow-[0_6px_40px_rgba(10,22,44,0.1)]">
-                <img
-                  src="./images/collection-1.png"
-                  alt="泥染大島紬の完全お誂えをまとう愛犬"
-                  loading="lazy"
-                  class="aspect-[16/10] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03] md:aspect-[21/9]"
-                />
-                <span class="font-serif-en absolute left-5 top-5 border-l border-gold/80 bg-white/75 px-4 py-2 text-[9px] tracking-[0.3em] text-navy backdrop-blur-md md:text-[10px]">
-                  ATELIER ORDER <span class="mx-1 text-gold">|</span> SUR-MESURE
-                </span>
-              </div>
-            </div>
-
-            <div class="reveal" style="transition-delay: 140ms">
-              <div class="washi mx-auto mt-12 max-w-2xl border border-[#e2ddd3] bg-[#fbf9f5] px-7 py-10 text-center md:mt-14 md:px-14 md:py-14">
-                <p class="font-serif-jp text-[13px] font-light tracking-[0.24em] text-stone-600">
-                  完全お誂え晴れ着一式（桐箱や衣紋掛けなどの全ての特典込）
-                </p>
-                <div class="font-serif-en mt-5 text-4xl font-medium tracking-wide text-navy md:text-5xl">
-                  ¥99,000
-                  <span class="font-serif-jp ml-3 text-base font-light tracking-[0.1em] text-stone-500 md:text-lg">
-                    （税込）〜
-                  </span>
-                </div>
-                <p class="font-serif-jp mt-4 text-[11px] font-light leading-[2] tracking-[0.16em] text-stone-500 md:text-xs">
-                  ※反物・意匠により値段が変動いたします。
-                  <br class="sm:hidden" />
-                  正式なお見積りは、ご相談のうえ個別にご提示いたします。
-                </p>
-
-                <div class="mt-9 border-y border-gold/40 py-4">
-                  <p class="font-serif-jp text-[13px] font-medium tracking-[0.24em] text-bordeaux md:text-sm">
-                    完全予約制
-                    <span class="mx-3 text-gold/60">｜</span>
-                    <span class="font-light text-navy/70">月三着・年間三十六着限定</span>
-                  </p>
-                </div>
-
-                <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                  <a
-                    href="subpage.html#estimate"
-                    class="group inline-flex w-full items-center justify-center gap-3 bg-navy px-7 py-4 transition-colors duration-700 hover:bg-bordeaux sm:w-auto sm:min-w-[260px]"
-                  >
-                    <span class="font-serif-jp text-[12px] font-medium tracking-[0.2em] text-white md:text-[13px]">
-                      お誂えのご相談・お見積りはこちら
-                    </span>
-                    <span class="text-gold transition-transform duration-500 group-hover:translate-x-1.5">→</span>
-                  </a>
-                  <a
-                    href="subpage.html#privileges"
-                    class="group inline-flex w-full items-center justify-center gap-3 border border-navy/30 bg-white px-7 py-4 transition-colors duration-500 hover:border-navy sm:w-auto sm:min-w-[220px]"
-                  >
-                    <span class="font-serif-jp text-[12px] font-medium tracking-[0.2em] text-navy md:text-[13px]">
-                      作品詳細はこちら
-                    </span>
-                    <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5">→</span>
-                  </a>
-                </div>
-
-                <p class="font-serif-jp mt-6 text-[10px] font-light leading-[1.9] tracking-[0.14em] text-stone-500 md:text-[11px]">
-                  反物のご提案・お見積りは完全無料。無理な勧誘は一切ございません。
-                </p>
-              </div>
-            </div>
-
-            <div class="reveal" style="transition-delay: 200ms">
-              <p class="font-serif-jp mt-10 text-center text-[11px] font-light leading-[2] tracking-[0.14em] text-stone-400 md:text-xs">
-                お支払いは銀行振込を基本としております。クレジットカード決済をご希望の際は、ご相談のうえ専用リンクをご案内いたします。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── よくあるご質問 ───────────────────────── -->
-      <section id="faq" class="washi bg-mist py-24 md:py-32 lg:py-36">
-        <div class="mx-auto max-w-3xl px-5 sm:px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              QUESTIONS
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              よくあるご質問
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.24em] text-stone-500 md:text-[13px]">
-              アトリエ桂の美意識と仕立ての哲学について
-            </p>
-          </div>
-
-          <div class="mt-14 space-y-4 md:mt-16" id="faq-list">
-            <div class="reveal">
-              <div class="faq-item border border-navy/25 bg-[#fbf9f5] transition-colors duration-500" data-open="true">
-                <button
-                  type="button"
-                  aria-expanded="true"
-                  class="faq-toggle flex w-full items-center justify-between gap-5 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
-                >
-                  <span class="font-serif-jp text-[13px] font-medium leading-[1.8] tracking-[0.12em] text-navy md:text-sm">
-                    なぜ新品の反物ではなく、アンティーク正絹なのですか。
-                  </span>
-                  <span class="faq-plus font-serif-en shrink-0 rotate-45 text-lg leading-none text-gold transition-transform duration-500" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-panel grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out">
-                  <div class="overflow-hidden">
-                    <p class="font-serif-jp border-t border-navy/8 px-5 pb-6 pt-5 text-[12px] font-light leading-[2.2] tracking-[0.08em] text-stone-600 md:px-8 md:text-[13px]">
-                      明治・大正期の手描き友禅や泥染大島紬など、時代を経た正絹には現代の大量生産では再現できない深みと揺らぎがあります。その一期一会の美しさを、愛犬の晴れ着として静かに受け継ぐことが私たちの矜持です。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="reveal" style="transition-delay: 60ms">
-              <div class="faq-item border border-navy/10 bg-white transition-colors duration-500 hover:border-navy/25" data-open="false">
-                <button
-                  type="button"
-                  aria-expanded="false"
-                  class="faq-toggle flex w-full items-center justify-between gap-5 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
-                >
-                  <span class="font-serif-jp text-[13px] font-medium leading-[1.8] tracking-[0.12em] text-navy md:text-sm">
-                    なぜ年間の制作数が三十六着（月三着）に限られているのですか。
-                  </span>
-                  <span class="faq-plus font-serif-en shrink-0 text-lg leading-none text-gold transition-transform duration-500" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out">
-                  <div class="overflow-hidden">
-                    <p class="font-serif-jp border-t border-navy/8 px-5 pb-6 pt-5 text-[12px] font-light leading-[2.2] tracking-[0.08em] text-stone-600 md:px-8 md:text-[13px]">
-                      反物の解き・洗いから、愛犬に合わせた立体裁断・総手縫いの仕立て、桐箱への焼印まで、一着ごとに十分な時間と集中を注ぐためです。仕立ての純度を損なわない限界として、月三着（年間三十六着）を守っています。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="reveal" style="transition-delay: 120ms">
-              <div class="faq-item border border-navy/10 bg-white transition-colors duration-500 hover:border-navy/25" data-open="false">
-                <button
-                  type="button"
-                  aria-expanded="false"
-                  class="faq-toggle flex w-full items-center justify-between gap-5 px-5 py-5 text-left md:gap-6 md:px-8 md:py-6"
-                >
-                  <span class="font-serif-jp text-[13px] font-medium leading-[1.8] tracking-[0.12em] text-navy md:text-sm">
-                    職人「桂」が大切にしていることは何ですか。
-                  </span>
-                  <span class="faq-plus font-serif-en shrink-0 text-lg leading-none text-gold transition-transform duration-500" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out">
-                  <div class="overflow-hidden">
-                    <p class="font-serif-jp border-t border-navy/8 px-5 pb-6 pt-5 text-[12px] font-light leading-[2.2] tracking-[0.08em] text-stone-600 md:px-8 md:text-[13px]">
-                      長年の和裁と正絹の経験に加え、愛犬と暮らすなかで培った骨格や歩様の理解を重ね合わせ、装飾に頼らず「着心地と佇まいの美しさ」を両立させることです。
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="reveal" style="transition-delay: 140ms">
-            <a
-              href="subpage.html#faq"
-              class="group mt-10 flex items-center justify-between gap-4 border border-navy/15 bg-white px-5 py-5 transition-all duration-500 hover:border-navy/40 hover:shadow-[0_6px_24px_rgba(10,22,44,0.07)] md:gap-6 md:px-8"
-            >
-              <span class="font-serif-jp text-[12px] font-medium leading-[1.8] tracking-[0.1em] text-navy sm:text-[13px] md:text-sm">
-                お仕立ての流れ・採寸・お直し条件などのご質問（別ページ）
+          <div class="relative z-30 mx-auto max-w-3xl px-6 text-center text-white">
+            <div class="reveal" data-reveal="zoom">
+              <span class="font-serif-en block text-xs font-medium tracking-[0.42em] text-gold-bright md:text-sm">
+                L&apos;Éclat d&apos;un Premier Chef-d&apos;œuvre.
               </span>
-              <span class="shrink-0 text-gold transition-transform duration-500 group-hover:translate-x-1.5">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── ご質問 ───────────────────────── -->
-      <section id="contact" class="washi relative overflow-hidden border-t border-navy/10 bg-ivory py-24 text-navy md:py-32 lg:py-36">
-        <div class="relative mx-auto max-w-4xl px-5 sm:px-6 lg:px-10">
-          <div class="reveal text-center">
-            <span class="font-serif-en block text-[10px] tracking-[0.42em] text-gold-deep md:text-xs">
-              QUESTION FORM
-            </span>
-            <h2 class="font-serif-jp mt-4 text-xl font-light tracking-[0.22em] text-navy md:text-[26px]">
-              ご質問
-            </h2>
-            <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
-            <p class="font-serif-jp mt-5 text-xs font-light tracking-[0.24em] text-stone-500 md:text-[13px]">
-              気になることがございましたら、お気軽にお尋ねください
-            </p>
-          </div>
-
-          <div class="mt-14 grid grid-cols-1 gap-10 md:mt-16 lg:grid-cols-12 lg:gap-12">
-            <!-- 質問フォーム -->
-            <div class="lg:col-span-7">
-              <div id="contact-done" class="hidden border border-gold/45 bg-white px-6 py-14 text-center shadow-[0_4px_24px_rgba(10,22,44,0.06)] sm:px-8 md:px-12">
-                <svg viewBox="0 0 426 341" class="mx-auto h-12 w-auto text-gold-deep" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z" fill-rule="evenodd" fill="currentColor" />
-                </svg>
-                <h3 class="font-serif-jp mt-7 text-lg font-medium tracking-[0.24em] text-navy md:text-xl">
-                  ご質問を受け付けました
-                </h3>
-                <p id="contact-done-text" class="font-serif-jp mx-auto mt-6 max-w-md text-[12px] font-light leading-[2.3] tracking-[0.1em] text-stone-600 md:text-[13px]"></p>
+            </div>
+            <div class="reveal" style="transition-delay: 150ms">
+              <h1 class="font-serif-jp mt-8 text-[28px] font-extralight leading-[1.85] tracking-[0.22em] md:text-4xl lg:text-[44px]">
+                一期一会の正絹、
+                <br class="hidden md:block" />
+                唯一無二の晴れ着。
+              </h1>
+            </div>
+            <div class="reveal" style="transition-delay: 320ms">
+              <div class="hairline mx-auto mt-10 h-px w-24 opacity-80"></div>
+            </div>
+            <div class="reveal" data-reveal="zoom" style="transition-delay: 420ms">
+              <div class="mx-auto mt-9 inline-flex flex-col items-center border border-white/30 bg-white/15 px-6 py-6 text-center shadow-[0_8px_32px_rgba(5,11,22,0.35)] backdrop-blur-md sm:px-9 sm:py-7">
+                <p class="font-serif-jp text-sm font-normal tracking-[0.22em] text-white sm:text-base sm:tracking-[0.28em]">
+                  年間36着限りの完全お誂え
+                </p>
                 <a
-                  href="https://line.me"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mt-8 inline-flex items-center gap-2.5 border border-navy/25 bg-ivory px-7 py-3 font-serif-jp text-[12px] tracking-[0.2em] text-navy transition-colors duration-500 hover:border-gold-deep hover:text-gold-deep"
+                  href="#collection"
+                  class="mt-4 inline-block border-b border-gold-bright/80 pb-1 font-serif-en text-xs font-medium tracking-[0.36em] text-gold-bright transition-colors duration-500 hover:border-white hover:text-white"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-                  </svg>
-                  公式LINEはこちら
+                  VIEW THE WORKS
                 </a>
               </div>
+            </div>
+          </div>
 
-              <div id="contact-form-wrap" class="reveal">
-                <form
-                  id="contact-form"
-                  novalidate
-                  class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-8 md:p-10"
-                >
-                  <div class="space-y-7">
-                    <!-- 質問入力欄 -->
-                    <div>
-                      <label for="question-input" class="font-serif-jp flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-navy">
-                        ご質問内容<span class="text-bordeaux">＊</span>
-                      </label>
-                      <div class="mt-2">
-                        <textarea
-                          id="question-input"
-                          name="question"
-                          rows="5"
-                          placeholder="反物や仕立て、ご納期・ご予算など、お聞きになりたいことをお書きください。"
-                          class="w-full resize-none border-b border-navy/20 bg-transparent py-3 font-serif-jp text-[15px] font-light leading-[2] tracking-[0.06em] text-navy outline-none transition-colors duration-500 placeholder:text-stone-400 focus:border-bordeaux md:text-[13px]"
-                        ></textarea>
-                      </div>
-                      <span data-error="question" class="font-serif-jp mt-2 hidden text-[11px] font-normal tracking-[0.08em] text-bordeaux"></span>
+          <a
+            href="#philosophy"
+            aria-label="引き算の美学へスクロール"
+            class="group absolute bottom-7 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2.5 select-none"
+          >
+            <span class="font-serif-en text-xs tracking-[0.36em] text-gold-bright/90 transition-colors duration-300 group-hover:text-white">SCROLL</span>
+            <div class="h-11 w-px overflow-hidden bg-gold/25">
+              <div class="h-1/2 w-full bg-gold-bright" style="animation: scroll-drop 2.4s ease-in-out infinite"></div>
+            </div>
+          </a>
+
+          <!-- セカンド写真へ溶け込む遷移グラデーション -->
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-b from-transparent via-sumi/65 to-sumi"
+            aria-hidden="true"
+          ></div>
+        </section>
+
+        <!-- ── 引き算の美学 ───────────────────────── -->
+        <section id="philosophy" class="relative overflow-hidden bg-navy-dark">
+          <div
+            class="absolute inset-0 bg-cover bg-center"
+            style="background-image: url('./images/garden.jpg')"
+            aria-hidden="true"
+          ></div>
+          <div class="absolute inset-0 bg-navy-dark/40" aria-hidden="true"></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-navy-dark/65 via-transparent to-navy-dark/75"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative mx-auto flex max-w-4xl flex-col items-center px-6 py-24 text-center md:py-36">
+            <div class="reveal" data-reveal="zoom">
+              <span class="font-serif-en text-xs font-medium tracking-[0.38em] text-gold-bright md:text-sm">
+                SUBTRACTIVE ELEGANCE
+              </span>
+            </div>
+            <div class="reveal" style="transition-delay: 140ms">
+              <p class="font-serif-jp mt-9 text-[21px] font-normal leading-[2.2] tracking-[0.16em] text-white sm:text-2xl md:text-[26px] md:leading-[2.35] md:tracking-[0.2em]">
+                引き算の美学。
+                <br />
+                余計な飾りを外すほど、
+                <br class="md:hidden" />
+                絹の声が聞こえてくる。
+              </p>
+            </div>
+            <div class="reveal" style="transition-delay: 300ms">
+              <div class="hairline mt-10 h-px w-16 md:mt-12"></div>
+            </div>
+            <div class="reveal" style="transition-delay: 400ms">
+              <p class="font-sans mt-9 max-w-xl text-base font-normal leading-[2.1] tracking-[0.06em] text-white/85 md:mt-10 md:leading-[2.2]">
+                大量生産の機能、安価な飾り、店先の賑わい——私たちはそれらを、
+                すべて袖に振るって一着を仕立てます。残るのは明治・大正の正絹と、
+                一針の心づかいだけです。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 過去の作品（背景 #ECEFF3） ───────────────────────── -->
+        <section id="collection" class="washi bg-[#ECEFF3] py-24 md:py-32 lg:py-36">
+          <div class="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-6xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  ARCHIVED MASTERWORKS
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  過去の作品
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.22em] text-stone-600">
+                  一枚として同じではない、正絹の記録
+                </p>
+              </div>
+
+              <div class="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 md:mt-20 md:gap-x-8 lg:grid-cols-4">
+                <div class="reveal tilt-card group lg:-translate-y-6" data-reveal="left">
+                  <figure class="relative">
+                    <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
+                      <img
+                        src="./images/collection-1.png"
+                        alt="泥染大島紬の晴れ着をまとう柴犬の琥珀丸"
+                        loading="lazy"
+                        class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                      />
                     </div>
+                    <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.24em] text-navy/80 backdrop-blur-sm">
+                      No. 011
+                    </span>
+                  </figure>
+                  <figcaption class="mt-5 px-1">
+                    <h3 class="font-serif-jp text-base font-medium tracking-[0.12em] text-navy">
+                      柴犬／琥珀丸
+                    </h3>
+                    <p class="font-serif-jp mt-1.5 text-xs font-light tracking-[0.16em] text-gold-deep">
+                      泥染大島紬
+                    </p>
+                    <p class="font-serif-jp mt-2 text-sm font-light leading-[1.85] tracking-[0.06em] text-stone-600">
+                      令月に映える、泥染の祝い着一式
+                    </p>
+                  </figcaption>
+                </div>
 
-                    <!-- 連絡ツール（LINE or メール） -->
-                    <div>
-                      <span class="font-serif-jp flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-navy">
-                        ご希望の連絡ツール<span class="text-bordeaux">＊</span>
-                      </span>
-                      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-                        <label class="flex min-h-[48px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-[13px] font-normal tracking-[0.14em] text-navy transition-colors hover:border-gold-deep">
-                          <input type="radio" name="contactTool" value="LINE" class="h-4 w-4 accent-[#6b1d2f]" />
-                          <span>LINE</span>
-                        </label>
-                        <label class="flex min-h-[48px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-[13px] font-normal tracking-[0.14em] text-navy transition-colors hover:border-gold-deep">
-                          <input type="radio" name="contactTool" value="メール" class="h-4 w-4 accent-[#6b1d2f]" />
-                          <span>メール</span>
-                        </label>
-                      </div>
-                      <span data-error="contactTool" class="font-serif-jp mt-2 hidden text-[11px] font-normal tracking-[0.08em] text-bordeaux"></span>
+                <div class="reveal tilt-card group lg:translate-y-5" data-reveal="zoom" style="transition-delay: 100ms">
+                  <figure class="relative">
+                    <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
+                      <img
+                        src="./images/collection-2.png"
+                        alt="明治期の京友禅で仕立てた振袖をまとうトイプードルの凜姫"
+                        loading="lazy"
+                        class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                      />
                     </div>
+                    <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.24em] text-navy/80 backdrop-blur-sm">
+                      No. 019
+                    </span>
+                  </figure>
+                  <figcaption class="mt-5 px-1">
+                    <h3 class="font-serif-jp text-base font-medium tracking-[0.12em] text-navy">
+                      トイプードル／凛姫
+                    </h3>
+                    <p class="font-serif-jp mt-1.5 text-xs font-light tracking-[0.16em] text-gold-deep">
+                      京友禅（明治期）
+                    </p>
+                    <p class="font-serif-jp mt-2 text-sm font-light leading-[1.85] tracking-[0.06em] text-stone-600">
+                      京友禅の花文を映す、可憐な振袖
+                    </p>
+                  </figcaption>
+                </div>
 
-                    <!-- 連絡先入力欄 -->
-                    <div>
-                      <label for="contact-address" class="font-serif-jp flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-navy">
-                        ご連絡先（LINE表示名 または メールアドレス）<span class="text-bordeaux">＊</span>
-                      </label>
-                      <div class="mt-2">
-                        <input
-                          id="contact-address"
-                          type="text"
-                          name="contactAddress"
-                          placeholder="例：example@atelier-katsura.jp ／ LINEのお名前"
-                          class="w-full border-b border-navy/20 bg-transparent py-3 font-serif-jp text-[15px] font-light tracking-[0.06em] text-navy outline-none transition-colors duration-500 placeholder:text-stone-400 focus:border-bordeaux md:text-[13px]"
-                        />
-                      </div>
-                      <span data-error="contactAddress" class="font-serif-jp mt-2 hidden text-[11px] font-normal tracking-[0.08em] text-bordeaux"></span>
+                <div class="reveal tilt-card group lg:-translate-y-2" data-reveal="zoom" style="transition-delay: 200ms">
+                  <figure class="relative">
+                    <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
+                      <img
+                        src="./images/collection-3.png"
+                        alt="本金糸の紋付き袴をまとうチワワの大和"
+                        loading="lazy"
+                        class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                      />
                     </div>
-                  </div>
+                    <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.24em] text-navy/80 backdrop-blur-sm">
+                      No. 023
+                    </span>
+                  </figure>
+                  <figcaption class="mt-5 px-1">
+                    <h3 class="font-serif-jp text-base font-medium tracking-[0.12em] text-navy">
+                      チワワ／大和
+                    </h3>
+                    <p class="font-serif-jp mt-1.5 text-xs font-light tracking-[0.16em] text-gold-deep">
+                      紋付羽織・袴（本金糸）
+                    </p>
+                    <p class="font-serif-jp mt-2 text-sm font-light leading-[1.85] tracking-[0.06em] text-stone-600">
+                      本金糸をあしらった格調高い紋付き袴
+                    </p>
+                  </figcaption>
+                </div>
 
-                  <div class="mt-8 border-t border-navy/10 pt-6">
-                    <button
-                      id="contact-submit"
-                      type="submit"
-                      class="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-navy px-8 py-4 font-serif-jp text-[12px] font-medium tracking-[0.26em] text-white transition-all duration-700 hover:bg-bordeaux disabled:cursor-wait disabled:opacity-60 md:text-[13px]"
-                    >
-                      <span id="contact-submit-label">質問を送信する</span>
-                      <span class="text-gold-bright transition-transform duration-500 group-hover:translate-x-1">→</span>
-                    </button>
-                  </div>
-                </form>
+                <div class="reveal tilt-card group lg:translate-y-8" data-reveal="right" style="transition-delay: 300ms">
+                  <figure class="relative">
+                    <div class="overflow-hidden border border-stone-200/70 bg-white shadow-[0_2px_18px_rgba(10,22,44,0.05)]">
+                      <img
+                        src="./images/collection-4.png"
+                        alt="特製桐箱に納められた正絹の晴れ着と木製えもんかけ、焼印"
+                        loading="lazy"
+                        class="aspect-[3/4] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                      />
+                    </div>
+                    <span class="font-serif-en absolute left-3 top-3 bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.24em] text-navy/80 backdrop-blur-sm">
+                      No. 026
+                    </span>
+                  </figure>
+                  <figcaption class="mt-5 px-1">
+                    <h3 class="font-serif-jp text-base font-medium tracking-[0.12em] text-navy">
+                      納品の記／桐箱仕様
+                    </h3>
+                    <p class="font-serif-jp mt-1.5 text-xs font-light tracking-[0.16em] text-gold-deep">
+                      特製桐箱・木製えもんかけ
+                    </p>
+                    <p class="font-serif-jp mt-2 text-sm font-light leading-[1.85] tracking-[0.06em] text-stone-600">
+                      焼印のシリアルナンバーとともに、正絹は桐箱へ
+                    </p>
+                  </figcaption>
+                </div>
+              </div>
+
+              <div class="reveal mt-20 md:mt-24" style="transition-delay: 200ms">
+                <p class="text-center font-serif-jp text-sm font-light leading-[2.1] tracking-[0.16em] text-stone-600">
+                  過去の作品の反物は二度と入荷いたしません。
+                  <br class="md:hidden" />
+                  現在ご提案できる正絹は、ご相談の際にお目にかかります。
+                </p>
               </div>
             </div>
+          </div>
+        </section>
 
-            <!-- 公式LINE・公式Instagram案内 -->
-            <div class="space-y-6 lg:col-span-5">
-              <!-- 公式LINE -->
-              <div class="reveal" style="transition-delay: 140ms">
-                <div class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-7 md:p-8">
-                  <p class="font-serif-en text-[10px] tracking-[0.4em] text-gold-deep">OFFICIAL LINE</p>
-                  <h3 class="font-serif-jp mt-3 text-base font-medium tracking-[0.2em] text-navy md:text-lg">
-                    公式LINEでも承ります
-                  </h3>
-                  <p class="font-serif-jp mt-4 text-[12px] font-light leading-[2.1] tracking-[0.08em] text-stone-600 md:text-[13px]">
-                    LINEでのやり取りをご希望の場合は、公式LINEからも直接ご質問いただけます。
+        <!-- ── 物語・三つの守り（背景 #FBF9F5） ───────────────────────── -->
+        <section id="heritage" class="washi bg-[#FBF9F5] py-24 md:py-32 lg:py-36">
+          <div class="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-6xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  THE HERITAGE
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  一針に宿る、我が子への慈しみ
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.22em] text-stone-600">
+                  時を超えた絹に、新たな命を吹き込む
+                </p>
+              </div>
+
+              <div class="mt-16 grid grid-cols-1 gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-16">
+                <div class="lg:col-span-5">
+                  <div class="reveal relative" data-reveal="left">
+                    <div class="overflow-hidden border border-stone-200/70 bg-mist shadow-[0_3px_24px_rgba(10,22,44,0.07)]">
+                      <img
+                        src="./images/craft-hands.png"
+                        alt="アトリエで正絹を手縫いする職人の手元"
+                        loading="lazy"
+                        class="aspect-[4/5] w-full object-cover"
+                      />
+                    </div>
+                    <div class="absolute -bottom-8 -right-4 hidden w-44 overflow-hidden border border-stone-200/70 shadow-[0_3px_20px_rgba(10,22,44,0.1)] md:block lg:-right-8 lg:w-52">
+                      <img
+                        src="./images/silk-texture.jpg"
+                        alt="正絹の繊細な織り目"
+                        loading="lazy"
+                        class="aspect-square w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 lg:pt-2">
+                  <div class="reveal" data-reveal="right">
+                    <p class="font-serif-jp text-base font-medium leading-[2.25] tracking-[0.12em] text-navy md:text-lg md:leading-[2.4]">
+                      限られた愛犬家のためだけに、一針ずつ仕立てられる晴れ着。
+                      <br />
+                      現代の機械生産では二度と再現できない古き正絹と、
+                      愛犬の骨格や歩様を美しく見せる独自の立体仕立て。
+                    </p>
+                  </div>
+                  <div class="reveal" data-reveal="right" style="transition-delay: 140ms">
+                    <p class="font-serif-jp mt-8 text-base font-light leading-[2.2] tracking-[0.06em] text-stone-600">
+                      数十年にわたり和裁と向き合ってきた職人の手仕事に、
+                      時代を経た反物を見極める目利きと、桐箱に焼印を刻む家族の手が重なります。
+                      日本の伝統工芸の静かな気品と、愛犬への深い敬愛が溶け合う唯一無二の佇まい。
+                      その余白の美しさをご理解いただけるオーナー様のもとへ、一着ずつ丁寧にお届けいたします。
+                    </p>
+                  </div>
+
+                  <div class="reveal mt-12 flex justify-end pr-2" data-reveal="zoom" style="transition-delay: 200ms">
+                    <img
+                      src="./assets/logo-turtle-white.svg"
+                      alt=""
+                      class="h-14 w-auto opacity-20 invert md:h-16"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div class="mt-12 pt-6">
+                    <div class="reveal">
+                      <h3 class="font-serif-en text-xs tracking-[0.38em] text-gold-deep">
+                        THREE PILLARS OF THE ATELIER
+                      </h3>
+                    </div>
+                    <dl class="mt-8 space-y-8">
+                      <div class="reveal" data-reveal="right">
+                        <div class="flex gap-6 md:gap-9">
+                          <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-xl font-light text-gold md:text-2xl">I</dt>
+                          <dd>
+                            <p class="font-serif-jp text-base font-medium tracking-[0.18em] text-navy">替えのきかない反物</p>
+                            <p class="font-serif-jp mt-2.5 text-base font-light leading-[2.05] tracking-[0.05em] text-stone-600">
+                              時代を超えて受け継がれた正絹の着物や反物を一反ずつ解き、洗い、地直しを施して蘇らせます。二度と同じ文様は現れない、一期一会の布地です。
+                            </p>
+                          </dd>
+                        </div>
+                      </div>
+                      <div class="reveal" data-reveal="right" style="transition-delay: 120ms">
+                        <div class="flex gap-6 md:gap-9">
+                          <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-xl font-light text-gold md:text-2xl">II</dt>
+                          <dd>
+                            <p class="font-serif-jp text-base font-medium tracking-[0.18em] text-navy">総手縫いの立体裁断</p>
+                            <p class="font-serif-jp mt-2.5 text-base font-light leading-[2.05] tracking-[0.05em] text-stone-600">
+                              ミシンを一切使わず、熟練の和裁職人が一針ずつ手縫いで仕立てます。犬の骨格と動きに寄り添い、軽やかな着心地と端正な立ち姿を両立します。
+                            </p>
+                          </dd>
+                        </div>
+                      </div>
+                      <div class="reveal" data-reveal="right" style="transition-delay: 240ms">
+                        <div class="flex gap-6 md:gap-9">
+                          <dt class="font-serif-en w-8 shrink-0 pt-1 text-right text-xl font-light text-gold md:text-2xl">III</dt>
+                          <dd>
+                            <p class="font-serif-jp text-base font-medium tracking-[0.18em] text-navy">世代を超えて守る佇まい</p>
+                            <p class="font-serif-jp mt-2.5 text-base font-light leading-[2.05] tracking-[0.05em] text-stone-600">
+                              シリアルナンバーを焼印した特製桐箱と木製えもんかけに納めてお渡しいたします。ハレの日の記憶とともに、美しい状態で永くお手元に残せます。
+                            </p>
+                          </dd>
+                        </div>
+                      </div>
+                    </dl>
+
+                    <!-- 視認性・存在感を強化した subpage.html 先頭への導線ボタン -->
+                    <div class="reveal mt-12" data-reveal="zoom" style="transition-delay: 300ms">
+                      <a
+                        href="subpage.html"
+                        class="group inline-flex items-center gap-4 border border-navy/25 bg-white px-7 py-4 font-serif-jp text-sm font-medium tracking-[0.16em] text-navy shadow-[0_6px_24px_rgba(10,22,44,0.06)] transition-all duration-500 hover:border-bordeaux hover:bg-bordeaux hover:text-white hover:shadow-[0_12px_32px_rgba(107,29,47,0.18)]"
+                      >
+                        <span>アンティーク正絹・手織りの風合いについて詳しく見る</span>
+                        <span class="text-gold-deep transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 特別なおもてなし（背景 #ECEFF3） ───────────────────────── -->
+        <section id="craft" class="washi bg-[#ECEFF3] py-24 md:py-32 lg:py-36">
+          <div class="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-5xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  ATELIER CRAFTSMANSHIP
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  アトリエ桂の美意識と仕立て
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.22em] text-stone-600">
+                  一着の作品体験を完成させるための意匠
+                </p>
+              </div>
+
+              <div class="mt-16 grid grid-cols-1 gap-8 md:mt-20 md:grid-cols-2 md:gap-10">
+                <div class="reveal" data-reveal="left">
+                  <article class="tilt-card group flex h-full flex-col border border-stone-200/80 bg-white shadow-[0_2px_16px_rgba(10,22,44,0.04)]">
+                    <div class="relative overflow-hidden">
+                      <img
+                        src="./images/hem-detail.png"
+                        alt="手縫いで仕上げられた美しい裾の広がり"
+                        loading="lazy"
+                        class="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                      />
+                      <span class="font-serif-en absolute bottom-0 left-0 bg-navy/85 px-4 py-2 text-xs tracking-[0.3em] text-gold-bright backdrop-blur-sm">
+                        01
+                      </span>
+                      <span class="absolute right-3 top-3 border border-gold/70 bg-sumi/75 px-3 py-1.5 font-serif-jp text-xs font-medium tracking-[0.2em] text-gold-bright backdrop-blur-sm">
+                        実用新案出願中
+                      </span>
+                    </div>
+                    <div class="flex flex-1 flex-col p-6 md:p-8">
+                      <p class="font-serif-jp text-xs font-light tracking-[0.26em] text-gold-deep">総手縫いの本格長裾</p>
+                      <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.14em] text-navy">優美な扇を描く、独自の裾広げ仕立て</h3>
+                      <p class="font-serif-jp mt-4 text-base font-light leading-[2.05] tracking-[0.05em] text-stone-600">
+                        四足歩行の骨格を熟知した職人の手仕事により、帯元から裾にかけて自然な陰影と広がりを生み出す独自の立体構造を施しています。歩様の妨げにならず、静止時には気品あふれる末広がりの立ち姿を演出します。
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="reveal" data-reveal="right" style="transition-delay: 130ms">
+                  <article class="tilt-card group flex h-full flex-col border border-stone-200/80 bg-white shadow-[0_2px_16px_rgba(10,22,44,0.04)]">
+                    <div class="relative overflow-hidden">
+                      <img
+                        src="./images/paulownia-box.png"
+                        alt="シリアルナンバーの焼印が入った特製桐箱と、折りたまれた正絹の晴れ着"
+                        loading="lazy"
+                        class="aspect-[16/10] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+                      />
+                      <span class="font-serif-en absolute bottom-0 left-0 bg-navy/85 px-4 py-2 text-xs tracking-[0.3em] text-gold-bright backdrop-blur-sm">
+                        02
+                      </span>
+                    </div>
+                    <div class="flex flex-1 flex-col p-6 md:p-8">
+                      <p class="font-serif-jp text-xs font-light tracking-[0.26em] text-gold-deep">唯一無二の証</p>
+                      <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.14em] text-navy">特製桐箱と木製えもんかけ</h3>
+                      <p class="font-serif-jp mt-4 text-base font-light leading-[2.05] tracking-[0.05em] text-stone-600">
+                        晴れ着を納めるのは、一箱ずつ仕立てた特製桐箱と専用の木製えもんかけ。蓋の内側には一着ごとに熱した焼印でシリアルナンバーを刻み、美術品のように大切にお届けいたします。
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="reveal mt-16 md:mt-20" data-reveal="zoom" style="transition-delay: 160ms">
+                <div class="mx-auto max-w-2xl py-6 text-center">
+                  <p class="font-serif-jp text-base font-light leading-[2.15] tracking-[0.14em] text-navy">
+                    独自の立体裁断・裾広げ仕立ては実用新案出願中。
+                    <br />
+                    すべての作品に、七つの特別なおもてなしが標準で付属いたします。
                   </p>
+                </div>
+
+                <!-- 7つの特典セクションへのギミック付き誘導ボタン -->
+                <div class="mt-10 flex flex-col items-center md:mt-12">
                   <a
-                    href="https://line.me"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group mt-6 flex min-h-[48px] items-center justify-between border border-navy/20 bg-ivory/60 px-5 py-3.5 transition-colors duration-500 hover:border-navy hover:bg-navy hover:text-white"
+                    href="subpage.html#privileges"
+                    id="privilege-subpage-btn"
+                    class="group relative isolate block w-full max-w-md overflow-hidden border border-gold/60 bg-navy-dark px-6 py-6 text-center shadow-[0_12px_36px_rgba(10,22,44,0.14)] transition-all duration-700 hover:border-gold hover:shadow-[0_16px_48px_rgba(10,22,44,0.22)] focus-visible:border-gold sm:px-10 sm:py-7"
                   >
-                    <span class="flex items-center gap-3 font-serif-jp text-[12px] font-medium tracking-[0.2em] text-navy transition-colors group-hover:text-white md:text-[13px]">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-gold-deep group-hover:text-gold-bright">
+                    <span
+                      aria-hidden="true"
+                      class="washi absolute inset-0 -z-20 bg-gradient-to-r from-navy-dark via-bordeaux-dark/90 to-navy-dark opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-[.is-opening]:opacity-100"
+                    ></span>
+                    <span
+                      aria-hidden="true"
+                      class="absolute inset-y-0 left-0 -z-10 w-1/2 border-r border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-full group-[.is-opening]:-translate-x-full"
+                    ></span>
+                    <span
+                      aria-hidden="true"
+                      class="absolute inset-y-0 right-0 -z-10 w-1/2 border-l border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full group-[.is-opening]:translate-x-full"
+                    ></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-y-3 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/45 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-[.is-opening]:opacity-0"
+                    ></span>
+
+                    <span class="relative z-10 flex flex-col items-center">
+                      <span class="font-serif-en text-[11px] tracking-[0.36em] text-gold/85 transition-colors duration-500 group-hover:text-gold-bright">
+                        SPECIFICATIONS &amp; 7 PRIVILEGES
+                      </span>
+                      <span class="mt-2.5 inline-flex items-center gap-3 font-serif-jp text-sm font-medium tracking-[0.18em] text-white sm:text-base">
+                        <span>7つの特典・お仕立ての詳説を見る</span>
+                        <span class="inline-block text-gold-bright transition-transform duration-500 group-hover:translate-x-1.5 group-[.is-opening]:translate-x-1.5">
+                          →
+                        </span>
+                      </span>
+                      <span class="mt-2 block h-px w-10 bg-gold/45 transition-all duration-700 group-hover:w-24 group-hover:bg-gold-bright group-[.is-opening]:w-24"></span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── フルオーダーメイド（背景 #FBF9F5） ───────────────────────── -->
+        <section id="order" class="washi bg-[#FBF9F5] py-24 md:py-32 lg:py-36">
+          <div class="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-5xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  EXCLUSIVE BESPOKE ORDER
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  フルオーダーメイド
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.22em] text-stone-600">
+                  ひと月に三着だけ、愛犬のために開かれる静かな扉
+                </p>
+              </div>
+
+              <div class="mt-16 md:mt-20">
+                <div class="reveal" data-reveal="zoom">
+                  <div class="group relative overflow-hidden border border-stone-200/70 bg-mist shadow-[0_6px_40px_rgba(10,22,44,0.1)]">
+                    <img
+                      src="./images/collection-1.png"
+                      alt="泥染大島紬の完全お誂えをまとう愛犬"
+                      loading="lazy"
+                      class="aspect-[16/10] w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03] md:aspect-[21/9]"
+                    />
+                    <span class="font-serif-en absolute left-5 top-5 border-l border-gold/80 bg-white/80 px-4 py-2 text-[11px] tracking-[0.28em] text-navy backdrop-blur-md">
+                      ATELIER ORDER <span class="mx-1 text-gold">|</span> SUR-MESURE
+                    </span>
+                  </div>
+                </div>
+
+                <div class="reveal" data-reveal="zoom" style="transition-delay: 140ms">
+                  <div class="mx-auto mt-12 max-w-2xl border border-[#e2ddd3] bg-white px-7 py-10 text-center shadow-[0_6px_28px_rgba(10,22,44,0.05)] md:mt-14 md:px-14 md:py-14">
+                    <p class="font-serif-jp text-sm font-light tracking-[0.2em] text-stone-600">
+                      完全お誂え晴れ着一式（桐箱や衣紋掛けなどの全ての特典込）
+                    </p>
+                    <div class="font-serif-en mt-5 text-4xl font-medium tracking-wide text-navy md:text-5xl">
+                      ¥99,000
+                      <span class="font-serif-jp ml-3 text-base font-light tracking-[0.1em] text-stone-500 md:text-lg">
+                        （税込）〜
+                      </span>
+                    </div>
+                    <p class="font-serif-jp mt-4 text-sm font-light leading-[2] tracking-[0.1em] text-stone-500">
+                      ※反物・意匠により値段が変動いたします。
+                      <br class="sm:hidden" />
+                      正式なお見積りは、ご相談のうえ個別にご提示いたします。
+                    </p>
+
+                    <div class="mt-9 border-y border-gold/40 py-4">
+                      <p class="font-serif-jp text-sm font-medium tracking-[0.22em] text-bordeaux">
+                        完全予約制
+                        <span class="mx-3 text-gold/60">｜</span>
+                        <span class="font-light text-navy/80">月三着・年間三十六着限定</span>
+                      </p>
+                    </div>
+
+                    <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                      <a
+                        href="subpage.html#estimate"
+                        class="group inline-flex w-full items-center justify-center gap-3 bg-navy px-7 py-4 transition-colors duration-700 hover:bg-bordeaux sm:w-auto sm:min-w-[270px]"
+                      >
+                        <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-white">
+                          お誂えのご相談・お見積りはこちら
+                        </span>
+                        <span class="text-gold transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                      </a>
+                      <a
+                        href="subpage.html"
+                        class="group inline-flex w-full items-center justify-center gap-3 border border-navy/30 bg-white px-7 py-4 transition-colors duration-500 hover:border-navy sm:w-auto sm:min-w-[220px]"
+                      >
+                        <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">
+                          作品詳細はこちら
+                        </span>
+                        <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                      </a>
+                    </div>
+
+                    <p class="font-serif-jp mt-6 text-xs font-light leading-[1.9] tracking-[0.12em] text-stone-500">
+                      反物のご提案・お見積りは完全無料。無理な勧誘は一切ございません。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="reveal" style="transition-delay: 200ms">
+                  <p class="font-serif-jp mt-10 text-center text-sm font-light leading-[2] tracking-[0.1em] text-stone-500">
+                    お支払いは銀行振込を基本としております。クレジットカード決済をご希望の際は、ご相談のうえ専用リンクをご案内いたします。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── よくあるご質問（背景 #ECEFF3 ／ アコーディオンUI 丸い＋ボタン135°回転） ── -->
+        <section id="faq" class="washi bg-[#ECEFF3] py-24 md:py-32 lg:py-36">
+          <div class="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-3xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  QUESTIONS
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  よくあるご質問
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.2em] text-stone-600">
+                  アトリエ桂の美意識と仕立ての哲学について
+                </p>
+              </div>
+
+              <div class="mt-14 space-y-4 md:mt-16" id="faq-list">
+                <div class="reveal">
+                  <div class="faq-item rounded-sm border border-navy/20 bg-white transition-colors duration-500" data-open="true">
+                    <button
+                      type="button"
+                      aria-expanded="true"
+                      class="faq-toggle flex w-full items-center justify-between gap-5 px-6 py-5 text-left md:gap-6 md:px-8 md:py-6"
+                    >
+                      <span class="font-serif-jp text-base font-medium leading-[1.75] tracking-[0.08em] text-navy">
+                        なぜ新品の反物ではなく、アンティーク正絹なのですか。
+                      </span>
+                      <span class="faq-toggle-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel grid grid-rows-[1fr] opacity-100 transition-all duration-500 ease-out">
+                      <div class="overflow-hidden">
+                        <p class="font-serif-jp px-6 pb-6 pt-2 text-base font-light leading-[2.1] tracking-[0.05em] text-stone-600 md:px-8">
+                          明治・大正期の手描き友禅や泥染大島紬など、時代を経た正絹には現代の大量生産では再現できない深みと揺らぎがあります。その一期一会の美しさを、愛犬の晴れ着として静かに受け継ぐことが私たちの矜持です。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal" style="transition-delay: 60ms">
+                  <div class="faq-item rounded-sm border border-navy/10 bg-white transition-colors duration-500 hover:border-navy/25" data-open="false">
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      class="faq-toggle flex w-full items-center justify-between gap-5 px-6 py-5 text-left md:gap-6 md:px-8 md:py-6"
+                    >
+                      <span class="font-serif-jp text-base font-medium leading-[1.75] tracking-[0.08em] text-navy">
+                        なぜ年間の制作数が三十六着（月三着）に限られているのですか。
+                      </span>
+                      <span class="faq-toggle-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out">
+                      <div class="overflow-hidden">
+                        <p class="font-serif-jp px-6 pb-6 pt-2 text-base font-light leading-[2.1] tracking-[0.05em] text-stone-600 md:px-8">
+                          反物の解き・洗いから、愛犬に合わせた立体裁断・総手縫いの仕立て、桐箱への焼印まで、一着ごとに十分な時間と集中を注ぐためです。仕立ての純度を損なわない限界として、月三着（年間三十六着）を守っています。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal" style="transition-delay: 120ms">
+                  <div class="faq-item rounded-sm border border-navy/10 bg-white transition-colors duration-500 hover:border-navy/25" data-open="false">
+                    <button
+                      type="button"
+                      aria-expanded="false"
+                      class="faq-toggle flex w-full items-center justify-between gap-5 px-6 py-5 text-left md:gap-6 md:px-8 md:py-6"
+                    >
+                      <span class="font-serif-jp text-base font-medium leading-[1.75] tracking-[0.08em] text-navy">
+                        職人「桂」が大切にしていることは何ですか。
+                      </span>
+                      <span class="faq-toggle-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-panel grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out">
+                      <div class="overflow-hidden">
+                        <p class="font-serif-jp px-6 pb-6 pt-2 text-base font-light leading-[2.1] tracking-[0.05em] text-stone-600 md:px-8">
+                          長年の和裁と正絹の経験に加え、愛犬と暮らすなかで培った骨格や歩様の理解を重ね合わせ、装飾に頼らず「着心地と佇まいの美しさ」を両立させることです。
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 末尾の「その他のご質問」導線（直下の#contactへ） -->
+              <div class="reveal mt-10 flex flex-col gap-4" style="transition-delay: 140ms">
+                <a
+                  href="#contact"
+                  class="group flex items-center justify-between gap-4 border border-bordeaux/25 bg-white px-6 py-5 transition-all duration-500 hover:border-bordeaux hover:bg-bordeaux hover:text-white hover:shadow-[0_8px_28px_rgba(107,29,47,0.16)] md:gap-6 md:px-8"
+                >
+                  <span class="font-serif-jp text-base font-medium leading-[1.7] tracking-[0.1em]">
+                    その他のご質問（フォームでお尋ねください）
+                  </span>
+                  <span class="shrink-0 text-gold-deep transition-all duration-500 group-hover:translate-y-1 group-hover:text-gold-bright">↓</span>
+                </a>
+                <a
+                  href="subpage.html#faq"
+                  class="group flex items-center justify-between gap-4 border border-navy/15 bg-white px-6 py-5 transition-all duration-500 hover:border-navy/40 hover:shadow-[0_6px_24px_rgba(10,22,44,0.07)] md:gap-6 md:px-8"
+                >
+                  <span class="font-serif-jp text-sm font-medium leading-[1.8] tracking-[0.1em] text-navy md:text-base">
+                    お仕立ての流れ・採寸・お直し条件などのご質問（別ページ）
+                  </span>
+                  <span class="shrink-0 text-gold transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── ご質問（背景 #FBF9F5） ───────────────────────── -->
+        <section id="contact" class="washi relative overflow-hidden bg-[#FBF9F5] py-24 text-navy md:py-32 lg:py-36">
+          <div class="relative mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+            <div class="mx-auto max-w-4xl">
+              <div class="reveal text-center" data-reveal="zoom">
+                <span class="font-serif-en block text-xs tracking-[0.4em] text-gold-deep md:text-sm">
+                  QUESTION FORM
+                </span>
+                <h2 class="font-serif-jp mt-4 text-2xl font-light tracking-[0.22em] text-navy md:text-[28px]">
+                  ご質問
+                </h2>
+                <div class="mx-auto mt-6 h-px w-10 bg-bordeaux/70"></div>
+                <p class="font-serif-jp mt-5 text-sm font-light tracking-[0.2em] text-stone-600">
+                  気になることがございましたら、お気軽にお尋ねください
+                </p>
+              </div>
+
+              <div class="mt-14 grid grid-cols-1 gap-10 md:mt-16 lg:grid-cols-12 lg:gap-12">
+                <!-- 質問フォーム -->
+                <div class="lg:col-span-7">
+                  <div id="contact-done" class="hidden border border-gold/45 bg-white px-6 py-14 text-center shadow-[0_4px_24px_rgba(10,22,44,0.06)] sm:px-8 md:px-12">
+                    <img src="./assets/logo-turtle-white.svg" alt="" class="mx-auto h-12 w-auto opacity-30 invert" aria-hidden="true" />
+                    <h3 class="font-serif-jp mt-7 text-xl font-medium tracking-[0.2em] text-navy">
+                      ご質問を受け付けました
+                    </h3>
+                    <p id="contact-done-text" class="font-serif-jp mx-auto mt-6 max-w-md text-base font-light leading-[2.1] tracking-[0.06em] text-stone-600"></p>
+                    <a
+                      href="https://line.me"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-8 inline-flex items-center gap-2.5 border border-navy/25 bg-ivory px-7 py-3.5 font-serif-jp text-sm tracking-[0.18em] text-navy transition-colors duration-500 hover:border-gold-deep hover:text-gold-deep"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
                       </svg>
-                      公式LINEを開く
-                    </span>
-                    <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
-                  </a>
-                </div>
-              </div>
+                      公式LINEはこちら
+                    </a>
+                  </div>
 
-              <!-- 公式Instagram -->
-              <div class="reveal" style="transition-delay: 220ms">
-                <div class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-7 md:p-8">
-                  <p class="font-serif-en text-[10px] tracking-[0.4em] text-gold-deep">INSTAGRAM</p>
-                  <h3 class="font-serif-jp mt-3 text-base font-medium tracking-[0.2em] text-navy md:text-lg">
-                    公式Instagram
-                  </h3>
-                  <p class="font-serif-jp mt-4 text-[12px] font-light leading-[2.1] tracking-[0.08em] text-stone-600 md:text-[13px]">
-                    仕立て上がった晴れ着の佇まいや、アンティーク正絹・手仕事の静かな記録をご覧いただけます。
-                  </p>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group mt-6 flex min-h-[48px] items-center justify-between border border-navy/20 bg-ivory/60 px-5 py-3.5 transition-colors duration-500 hover:border-navy hover:bg-navy hover:text-white"
-                  >
-                    <span class="flex items-center gap-3 font-serif-jp text-[12px] font-medium tracking-[0.2em] text-navy transition-colors group-hover:text-white md:text-[13px]">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-gold-deep group-hover:text-gold-bright">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                      </svg>
-                      Instagramを見る
-                    </span>
-                    <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
-                  </a>
+                  <div id="contact-form-wrap" class="reveal" data-reveal="left">
+                    <form
+                      id="contact-form"
+                      novalidate
+                      class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-8 md:p-10"
+                    >
+                      <div class="space-y-7">
+                        <!-- 質問入力欄 -->
+                        <div>
+                          <label for="question-input" class="font-serif-jp flex items-center gap-2 text-sm font-medium tracking-[0.16em] text-navy">
+                            ご質問内容<span class="text-bordeaux">＊</span>
+                          </label>
+                          <div class="mt-2">
+                            <textarea
+                              id="question-input"
+                              name="question"
+                              rows="5"
+                              placeholder="反物や仕立て、ご納期・ご予算など、お聞きになりたいことをお書きください。"
+                              class="w-full resize-none border-b border-navy/20 bg-transparent py-3 font-serif-jp text-base font-light leading-[1.9] tracking-[0.04em] text-navy outline-none transition-colors duration-500 placeholder:text-stone-400 focus:border-bordeaux"
+                            ></textarea>
+                          </div>
+                          <span data-error="question" class="font-serif-jp mt-2 hidden text-sm font-normal tracking-[0.06em] text-bordeaux"></span>
+                        </div>
+
+                        <!-- 連絡ツール（LINE or メール） -->
+                        <div>
+                          <span class="font-serif-jp flex items-center gap-2 text-sm font-medium tracking-[0.16em] text-navy">
+                            ご希望の連絡ツール<span class="text-bordeaux">＊</span>
+                          </span>
+                          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+                            <label class="flex min-h-[50px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-base font-normal tracking-[0.12em] text-navy transition-colors hover:border-gold-deep">
+                              <input type="radio" name="contactTool" value="LINE" class="h-4 w-4 accent-[#6b1d2f]" />
+                              <span>LINE</span>
+                            </label>
+                            <label class="flex min-h-[50px] cursor-pointer items-center gap-3 border border-stone-200 bg-ivory/60 px-4 py-3 font-serif-jp text-base font-normal tracking-[0.12em] text-navy transition-colors hover:border-gold-deep">
+                              <input type="radio" name="contactTool" value="メール" class="h-4 w-4 accent-[#6b1d2f]" />
+                              <span>メール</span>
+                            </label>
+                          </div>
+                          <span data-error="contactTool" class="font-serif-jp mt-2 hidden text-sm font-normal tracking-[0.06em] text-bordeaux"></span>
+                        </div>
+
+                        <!-- 連絡先入力欄 -->
+                        <div>
+                          <label for="contact-address" class="font-serif-jp flex items-center gap-2 text-sm font-medium tracking-[0.16em] text-navy">
+                            ご連絡先（LINE表示名 または メールアドレス）<span class="text-bordeaux">＊</span>
+                          </label>
+                          <div class="mt-2">
+                            <input
+                              id="contact-address"
+                              type="text"
+                              name="contactAddress"
+                              placeholder="例：example@atelier-katsura.jp ／ LINEのお名前"
+                              class="w-full border-b border-navy/20 bg-transparent py-3 font-serif-jp text-base font-light tracking-[0.04em] text-navy outline-none transition-colors duration-500 placeholder:text-stone-400 focus:border-bordeaux"
+                            />
+                          </div>
+                          <span data-error="contactAddress" class="font-serif-jp mt-2 hidden text-sm font-normal tracking-[0.06em] text-bordeaux"></span>
+                        </div>
+                      </div>
+
+                      <div class="mt-8 pt-4">
+                        <button
+                          id="contact-submit"
+                          type="submit"
+                          class="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 bg-navy px-8 py-4 font-serif-jp text-sm font-medium tracking-[0.22em] text-white transition-all duration-700 hover:bg-bordeaux disabled:cursor-wait disabled:opacity-60"
+                        >
+                          <span id="contact-submit-label">質問を送信する</span>
+                          <span class="text-gold-bright transition-transform duration-500 group-hover:translate-x-1">→</span>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- 公式LINE・公式Instagram案内 -->
+                <div class="space-y-6 lg:col-span-5">
+                  <div class="reveal" data-reveal="right" style="transition-delay: 140ms">
+                    <div class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-7 md:p-8">
+                      <p class="font-serif-en text-xs tracking-[0.36em] text-gold-deep">OFFICIAL LINE</p>
+                      <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.16em] text-navy">
+                        公式LINEでも承ります
+                      </h3>
+                      <p class="font-serif-jp mt-4 text-base font-light leading-[2] tracking-[0.05em] text-stone-600">
+                        LINEでのやり取りをご希望の場合は、公式LINEからも直接ご質問いただけます。
+                      </p>
+                      <a
+                        href="https://line.me"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group mt-6 flex min-h-[50px] items-center justify-between border border-navy/20 bg-ivory/60 px-5 py-3.5 transition-colors duration-500 hover:border-navy hover:bg-navy hover:text-white"
+                      >
+                        <span class="flex items-center gap-3 font-serif-jp text-sm font-medium tracking-[0.18em] text-navy transition-colors group-hover:text-white">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-gold-deep group-hover:text-gold-bright">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                          </svg>
+                          公式LINEを開く
+                        </span>
+                        <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="reveal" data-reveal="right" style="transition-delay: 220ms">
+                    <div class="border border-stone-200/90 bg-white p-6 shadow-[0_4px_24px_rgba(10,22,44,0.05)] sm:p-7 md:p-8">
+                      <p class="font-serif-en text-xs tracking-[0.36em] text-gold-deep">INSTAGRAM</p>
+                      <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.16em] text-navy">
+                        公式Instagram
+                      </h3>
+                      <p class="font-serif-jp mt-4 text-base font-light leading-[2] tracking-[0.05em] text-stone-600">
+                        仕立て上がった晴れ着の佇まいや、アンティーク正絹・手仕事の静かな記録をご覧いただけます。
+                      </p>
+                      <a
+                        href="https://instagram.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group mt-6 flex min-h-[50px] items-center justify-between border border-navy/20 bg-ivory/60 px-5 py-3.5 transition-colors duration-500 hover:border-navy hover:bg-navy hover:text-white"
+                      >
+                        <span class="flex items-center gap-3 font-serif-jp text-sm font-medium tracking-[0.18em] text-navy transition-colors group-hover:text-white">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-gold-deep group-hover:text-gold-bright">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                          </svg>
+                          Instagramを見る
+                        </span>
+                        <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
 
-    <!-- ── フッター ───────────────────────── -->
-    <footer class="border-t border-white/5 bg-navy-dark px-6 pb-12 pt-20 text-white lg:px-12">
-      <div class="mx-auto flex max-w-6xl flex-col items-center">
-        <svg viewBox="0 0 426 341" class="h-16 w-auto opacity-95 md:h-20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="katsura-foil-footer" gradientUnits="userSpaceOnUse" x1="-426" y1="0" x2="0" y2="0">
-              <stop offset="30%" stop-color="#C5A880" />
-              <stop offset="45%" stop-color="#FFF8E7" />
-              <stop offset="50%" stop-color="#FFFFFF" />
-              <stop offset="55%" stop-color="#FFF8E7" />
-              <stop offset="70%" stop-color="#C5A880" />
-              <animate attributeName="x1" values="-426;852;-426" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-              <animate attributeName="x2" values="0;1278;0" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z"
-            fill-rule="evenodd"
-            fill="url(#katsura-foil-footer)"
+      <!-- ── フッター（subpage_29準拠） ───────────────────────── -->
+      <footer class="bg-navy-dark px-6 pb-14 pt-20 text-white lg:px-14">
+        <div class="mx-auto flex max-w-[1440px] flex-col items-center">
+          <img
+            src="./assets/logo-turtle-white.svg"
+            alt="アトリエ桂"
+            class="h-16 w-auto opacity-90 md:h-20"
           />
-        </svg>
 
-        <p class="font-serif-en mt-7 text-2xl font-medium tracking-[0.28em] text-white/90 md:text-3xl">
-          Atelier<span class="font-gyosho ml-2 text-[1.15em] text-gold">桂</span>
-        </p>
-        <p class="font-serif-jp mt-6 text-center text-[11px] font-light leading-[2.2] tracking-[0.2em] text-white/45 md:text-xs">
-          アンティーク正絹と熟練の手縫いが紡ぐ、月三着限りの完全お誂え。
-        </p>
-
-        <div class="mt-10 flex items-center gap-4">
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            class="flex h-11 w-11 items-center justify-center border border-white/15 text-white/60 transition-all duration-500 hover:border-gold/60 hover:text-gold"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-            </svg>
-          </a>
-          <a
-            href="https://line.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="公式LINE"
-            class="flex h-11 w-11 items-center justify-center border border-white/15 text-white/60 transition-all duration-500 hover:border-gold/60 hover:text-gold"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-            </svg>
-          </a>
-        </div>
-
-        <div class="mt-12 flex w-full flex-col items-center gap-4 border-t border-white/10 pt-8 md:flex-row md:justify-between">
-          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
-            <button
-              type="button"
-              data-legal-open="tokusho"
-              class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
-            >
-              特定商取引法に基づく表記
-            </button>
-            <button
-              type="button"
-              data-legal-open="privacy"
-              class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
-            >
-              プライバシーポリシー
-            </button>
-            <span class="font-serif-jp text-[11px] font-light tracking-[0.14em] text-white/25">
-              商標登録出願中「アトリエ桂／Atelier Katsura」
-            </span>
-          </div>
-          <p class="font-serif-en text-[10px] tracking-[0.24em] text-white/35">
-            &copy; 2026 Atelier Katsura. All Rights Reserved.
+          <p class="font-serif-en mt-7 text-2xl font-medium tracking-[0.28em] text-white/95 md:text-3xl">
+            Atelier<span class="font-gyosho ml-2 text-[1.15em] text-gold">桂</span>
           </p>
+          <p class="font-serif-jp mt-5 text-center text-sm font-light leading-[2] tracking-[0.16em] text-white/60">
+            アンティーク正絹と熟練の手縫いが紡ぐ、月三着限りの完全お誂え。
+          </p>
+
+          <div class="mt-10 flex items-center gap-4">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/70 transition-all duration-500 hover:border-gold/70 hover:text-gold"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a
+              href="https://line.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="公式LINE"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/70 transition-all duration-500 hover:border-gold/70 hover:text-gold"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-12 flex w-full max-w-6xl flex-col items-center gap-4 border-t border-white/10 pt-8 md:flex-row md:justify-between">
+            <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+              <button
+                type="button"
+                data-legal-open="tokusho"
+                class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              >
+                特定商取引法に基づく表記
+              </button>
+              <button
+                type="button"
+                data-legal-open="privacy"
+                class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/55 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              >
+                プライバシーポリシー
+              </button>
+              <span class="font-serif-jp text-xs font-light tracking-[0.14em] text-white/35">
+                商標登録出願中「アトリエ桂／Atelier Katsura」
+              </span>
+            </div>
+            <p class="font-serif-en text-xs tracking-[0.22em] text-white/45">
+              &copy; 2026 Atelier Katsura. All Rights Reserved.
+            </p>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
 
     <!-- ── 法務モーダル ───────────────────────── -->
     <div
@@ -1402,7 +1478,7 @@
           id="legal-close"
           type="button"
           aria-label="閉じる"
-          class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-stone-200 text-stone-400 transition-colors hover:border-navy hover:text-navy"
+          class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-stone-200 text-stone-500 transition-colors hover:border-navy hover:text-navy"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1413,27 +1489,26 @@
         <!-- 特定商取引法に基づく表記 -->
         <div id="legal-tokusho" class="hidden">
           <header class="mb-8">
-            <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold-deep">LEGAL</span>
-            <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.18em] text-navy md:text-xl">
+            <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep">LEGAL</span>
+            <h3 class="font-serif-jp mt-3 text-xl font-medium tracking-[0.18em] text-navy">
               特定商取引法に基づく表記
             </h3>
-            <div class="mt-5 h-px w-full bg-navy/10"></div>
           </header>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">販売業者</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">販売業者</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>アトリエ桂（Atelier Katsura）</p>
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">運営責任者</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">運営責任者</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>代表　徹</p>
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">販売価格</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">販売価格</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 フルオーダーお仕立て一式：¥128,000（税込）〜 ¥150,000（税込）。
                 意匠・反物により異なるため、正式なお見積りはご相談のうえ書面にてご提示いたします。
@@ -1441,8 +1516,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">お支払い方法</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">お支払い方法</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 銀行振込（標準のお支払い方法です。振込手数料はご負担いただきます）。
                 クレジットカードでのお支払いをご希望の場合は、ご相談のうえ個別に発行する専用決済リンクにて承ります。
@@ -1450,8 +1525,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">商品の引渡し時期</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">商品の引渡し時期</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 完全受注生産のため、ご相談確定・反物のご決定後、標準で約3〜4ヶ月。
                 反物の状態により変動する場合は、事前にご相談のうえご案内いたします。
@@ -1459,8 +1534,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">キャンセルについて</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">キャンセルについて</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 お客様の愛犬の寸法とご要望に合わせて一から仕立てる完全受注生産品のため、
                 制作開始後のキャンセル・返金はご容赦ください。ご相談の段階で、意匠と価格を十分にご確認いただいております。
@@ -1468,8 +1543,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">初期不良について</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">初期不良について</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 縫製不良等の初期不良がございましたら、到着後7日以内にご連絡ください。
                 直ちに無償にてお直し、または再制作いたします。
@@ -1477,8 +1552,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">アフターサービス（裾お直し）</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">アフターサービス（裾お直し）</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 お渡しから6ヶ月以内の初回の裾お直しは無料にて承ります。
                 6ヶ月以降・2回目以降のお直しは有料（¥30,000〜¥50,000）とし、
@@ -1487,8 +1562,8 @@
             </div>
           </div>
           <div class="py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">お問い合わせ窓口</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">お問い合わせ窓口</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>本サイトのご相談フォーム、または公式LINEコンシェルジュよりお願いいたします。</p>
             </div>
           </div>
@@ -1497,15 +1572,14 @@
         <!-- プライバシーポリシー -->
         <div id="legal-privacy" class="hidden">
           <header class="mb-8">
-            <span class="font-serif-en text-[10px] tracking-[0.4em] text-gold-deep">LEGAL</span>
-            <h3 class="font-serif-jp mt-3 text-lg font-medium tracking-[0.18em] text-navy md:text-xl">
+            <span class="font-serif-en text-xs tracking-[0.4em] text-gold-deep">LEGAL</span>
+            <h3 class="font-serif-jp mt-3 text-xl font-medium tracking-[0.18em] text-navy">
               プライバシーポリシー
             </h3>
-            <div class="mt-5 h-px w-full bg-navy/10"></div>
           </header>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">1. 取得する情報</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">1. 取得する情報</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 ご相談フォームまたは公式LINEを通じて、お名前、メールアドレス、電話番号、
                 ご連絡のご希望手段、愛犬のプロフィール、ご相談内容を取得します。
@@ -1513,8 +1587,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">2. 利用目的</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">2. 利用目的</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 ご相談への回答、お見積りのご提示、仕立ての進捗のご報告、桐箱とともにお届けする
                 書類のご案内のためにのみ利用し、それ以外の目的には使用いたしません。
@@ -1522,8 +1596,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">3. 第三者への提供</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">3. 第三者への提供</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 法令に基づく場合を除き、ご本人の同意なく第三者に提供いたしません。
                 提携カメラマンへのお写真のご紹介の際にも、事前にご同意をいただきます。
@@ -1531,8 +1605,8 @@
             </div>
           </div>
           <div class="border-b border-navy/8 py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">4. 情報の管理・保管</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">4. 情報の管理・保管</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>
                 取得した情報は、アクセス制限を設けた環境で適切に保管し、
                 ご相談対応の目的が達成された後、不要となった時点で廃棄いたします。
@@ -1540,8 +1614,8 @@
             </div>
           </div>
           <div class="py-5">
-            <h4 class="font-serif-jp text-[13px] font-medium tracking-[0.16em] text-navy">5. お問い合わせ窓口</h4>
-            <div class="font-serif-jp mt-3 space-y-2.5 text-[12px] font-light leading-[2.05] tracking-[0.06em] text-stone-600">
+            <h4 class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">5. お問い合わせ窓口</h4>
+            <div class="font-serif-jp mt-3 space-y-2.5 text-sm font-light leading-[2] tracking-[0.06em] text-stone-600">
               <p>本ポリシーに関するお問い合わせは、本サイトのご相談フォームまたは公式LINEより承ります。</p>
             </div>
           </div>
@@ -1582,18 +1656,27 @@
           reveals.forEach((el) => revealObserver.observe(el));
         }
 
-        // 3. ヘッダー背景＆スクロールスパイ
+        // 3. ヘッダー背景変化（透明→ボルドー）＋ 下スクロールで格納 / 上スクロールで再表示
         const header = document.getElementById('site-header');
         const navLinks = document.querySelectorAll('.nav-link');
+        let lastScrollY = window.scrollY;
         const onScroll = () => {
           if (!header) return;
-          if (window.scrollY > 48) {
-            header.classList.remove('border-transparent', 'bg-gradient-to-b', 'from-sumi/70', 'via-sumi/25', 'to-transparent');
-            header.classList.add('border-white/10', 'bg-bordeaux', 'shadow-[0_4px_30px_rgba(0,0,0,0.28)]');
+          const currentY = window.scrollY;
+          if (currentY > 48) {
+            header.classList.remove('border-transparent', 'bg-gradient-to-b', 'from-sumi/55', 'via-sumi/20', 'to-transparent');
+            header.classList.add('border-white/10', 'bg-bordeaux/95', 'backdrop-blur-md', 'shadow-[0_4px_30px_rgba(0,0,0,0.28)]');
           } else {
-            header.classList.add('border-transparent', 'bg-gradient-to-b', 'from-sumi/70', 'via-sumi/25', 'to-transparent');
-            header.classList.remove('border-white/10', 'bg-bordeaux', 'shadow-[0_4px_30px_rgba(0,0,0,0.28)]');
+            header.classList.add('border-transparent', 'bg-gradient-to-b', 'from-sumi/55', 'via-sumi/20', 'to-transparent');
+            header.classList.remove('border-white/10', 'bg-bordeaux/95', 'backdrop-blur-md', 'shadow-[0_4px_30px_rgba(0,0,0,0.28)]');
           }
+
+          if (currentY > 140 && currentY > lastScrollY + 6) {
+            header.classList.add('header-hidden');
+          } else if (currentY < lastScrollY - 6 || currentY <= 140) {
+            header.classList.remove('header-hidden');
+          }
+          lastScrollY = currentY;
         };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -1609,7 +1692,7 @@
                   const isActive = link.dataset.nav === activeId;
                   const line = link.querySelector('.nav-line');
                   link.classList.toggle('text-white', isActive);
-                  link.classList.toggle('text-white/55', !isActive);
+                  link.classList.toggle('text-white/70', !isActive);
                   if (line) {
                     line.classList.toggle('w-full', isActive);
                     line.classList.toggle('w-0', !isActive);
@@ -1658,38 +1741,92 @@
           }, 6500);
         }
 
-        // 6. FAQアコーディオン
+        // 6. FAQアコーディオン（丸い＋ボタン135°回転）
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach((item) => {
           const btn = item.querySelector('.faq-toggle');
           const panel = item.querySelector('.faq-panel');
-          const plus = item.querySelector('.faq-plus');
           btn?.addEventListener('click', () => {
             const isOpen = item.dataset.open === 'true';
             faqItems.forEach((other) => {
               other.dataset.open = 'false';
-              other.classList.remove('border-navy/25', 'bg-[#fbf9f5]');
-              other.classList.add('border-navy/10', 'bg-white');
+              other.classList.remove('border-navy/20');
+              other.classList.add('border-navy/10');
               other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
               const otherPanel = other.querySelector('.faq-panel');
               otherPanel?.classList.remove('grid-rows-[1fr]', 'opacity-100');
               otherPanel?.classList.add('grid-rows-[0fr]', 'opacity-0');
-              other.querySelector('.faq-plus')?.classList.remove('rotate-45');
             });
 
             if (!isOpen) {
               item.dataset.open = 'true';
-              item.classList.add('border-navy/25', 'bg-[#fbf9f5]');
-              item.classList.remove('border-navy/10', 'bg-white');
+              item.classList.add('border-navy/20');
+              item.classList.remove('border-navy/10');
               btn.setAttribute('aria-expanded', 'true');
               panel?.classList.add('grid-rows-[1fr]', 'opacity-100');
               panel?.classList.remove('grid-rows-[0fr]', 'opacity-0');
-              plus?.classList.add('rotate-45');
             }
           });
         });
 
-        // 7. 質問フォーム
+        // 7. 3Dチルト＆ホバーエフェクト
+        if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+          document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width - 0.5;
+              const y = (e.clientY - rect.top) / rect.height - 0.5;
+              card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+              card.style.transform = '';
+            });
+          });
+        }
+
+        // 8. モバイル版ラバーバンド (#page-bounce-wrapper)
+        const bounceWrapper = document.getElementById('page-bounce-wrapper');
+        if (bounceWrapper && !reducedMotion && 'ontouchstart' in window) {
+          let touchStartY = 0;
+          let pulling = false;
+          window.addEventListener(
+            'touchstart',
+            (e) => {
+              if (e.touches.length === 1) {
+                touchStartY = e.touches[0].clientY;
+                pulling = true;
+              }
+            },
+            { passive: true }
+          );
+          window.addEventListener(
+            'touchmove',
+            (e) => {
+              if (!pulling || e.touches.length !== 1) return;
+              const deltaY = e.touches[0].clientY - touchStartY;
+              const atTop = window.scrollY <= 0 && deltaY > 0;
+              const atBottom =
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 &&
+                deltaY < 0;
+              if (atTop || atBottom) {
+                const offset = Math.max(-36, Math.min(36, deltaY * 0.22));
+                bounceWrapper.style.transition = 'none';
+                bounceWrapper.style.transform = `translateY(${offset}px)`;
+              }
+            },
+            { passive: true }
+          );
+          const resetBounce = () => {
+            if (!pulling) return;
+            pulling = false;
+            bounceWrapper.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+            bounceWrapper.style.transform = 'translateY(0)';
+          };
+          window.addEventListener('touchend', resetBounce, { passive: true });
+          window.addEventListener('touchcancel', resetBounce, { passive: true });
+        }
+
+        // 9. 質問フォーム
         const form = document.getElementById('contact-form');
         const formWrap = document.getElementById('contact-form-wrap');
         const doneWrap = document.getElementById('contact-done');
@@ -1751,7 +1888,7 @@
           }, 900);
         });
 
-        // 8. 法務モーダル
+        // 10. 法務モーダル
         const legalModal = document.getElementById('legal-modal');
         const legalDialog = document.getElementById('legal-dialog');
         const legalBackdrop = document.getElementById('legal-backdrop');
@@ -1792,7 +1929,7 @@
           }
         });
 
-        // 9. 特典詳細（subpage.html）ボタンのスマホタップ幕開き演出
+        // 11. 特典詳細ボタンのスマホタップ幕開き演出
         const subpageBtn = document.getElementById('privilege-subpage-btn');
         subpageBtn?.addEventListener('click', (e) => {
           const isTouch = window.matchMedia('(hover: none)').matches;
