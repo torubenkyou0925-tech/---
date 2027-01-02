@@ -94,6 +94,9 @@
 
         /* ── ゴールドの箔押しシマー（開幕ローダー専用） ────────────── */
         .shimmer-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-variant: normal;
+            text-transform: none;
             background: linear-gradient(
                 115deg,
                 #c5a880 30%,
@@ -272,6 +275,17 @@
                 color: #A98A5B;
                 padding: 0 10px;
                 background-color: var(--divider-bg, #FBF9F5);
+            }
+        }
+        @media (max-width: 767px) {
+            #estimate {
+                overflow-x: clip;
+            }
+            #estimate #order-form {
+                width: 100vw;
+                max-width: none;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
             }
         }
 
@@ -1237,7 +1251,7 @@
         .editorial-story-image-main > figcaption {
             position: absolute;
             left: 0;
-            bottom: -34px;
+            bottom: -22px;
             display: flex;
             gap: 16px;
             align-items: center;
@@ -1472,7 +1486,7 @@
             .editorial-story-image-main { width:88%; margin-left:0; }
             .editorial-story-image-main > img { aspect-ratio:1.05/1; }
             .editorial-story-image-inset { right:-13%; bottom:-31px; width:38%; padding:5px; }
-            .editorial-story-image-main > figcaption { bottom:-26px; gap:9px; font-size:8px; }
+            .editorial-story-image-main > figcaption { bottom:-16px; gap:9px; font-size:8px; }
             .editorial-story-copy { width:73%; margin:64px 0 0 auto; padding-left:0; }
             .editorial-story-note { padding-left:13px; padding-bottom:17px; }
             .editorial-story-note-offset { margin-top:19px; margin-left:7%; }
@@ -2102,7 +2116,6 @@
                                         愛犬のお写真や毛色、お好みの色柄を伺い、職人が最適なアンティーク正絹候補をご提案します。
                                     </p>
                                 </div>
-                                <div class="md:col-span-3 md:text-right font-serif-en text-[11px] tracking-widest text-stone-400 self-end">PHOTO / COLOR</div>
                             </article>
 
                             <!-- 02 -->
@@ -2115,7 +2128,6 @@
                                         首回り・胴回り・着丈の3箇所のみ。動画・図解ガイド付きでご案内し、不安な場合は写真で職人が確認します。
                                     </p>
                                 </div>
-                                <div class="md:col-span-3 md:text-right font-serif-en text-[11px] tracking-widest text-stone-400 self-end">3 MEASUREMENTS</div>
                             </article>
                             
                             <!-- 03 -->
@@ -2128,7 +2140,6 @@
                                         約3〜4ヶ月。裁断・手縫い・木箱制作の様子を写真や動画で随時お届けいたします。
                                     </p>
                                 </div>
-                                <div class="md:col-span-3 md:text-right font-serif-en text-[11px] tracking-widest text-stone-400 self-end">3–4 MONTHS</div>
                             </article>
 
                             <!-- 04 -->
@@ -2141,7 +2152,6 @@
                                         お渡し後6ヶ月以内の初回裾お直しから、普段着リメイクまで丁寧にサポートいたします。
                                     </p>
                                 </div>
-                                <div class="md:col-span-3 md:text-right font-serif-en text-[11px] tracking-widest text-stone-400 self-end">AFTERCARE</div>
                             </article>
 
                         </div>
@@ -2205,7 +2215,7 @@
 
                     <!-- 【PC：左側カラム（lg:order-1、2:5統一）】メインフォームボックス -->
                     <div id="order-form" class="lg:col-span-5 order-2 lg:order-1 est-form-frame bg-white text-navy p-6 sm:p-9 md:p-11 border border-stone-200/90 reveal-fade">
-                        <h3 class="font-serif-jp text-xl md:text-2xl font-medium tracking-widest mb-2 text-center text-navy">お誂えシミュレーション ＆ ご相談フォーム</h3>
+                        <h3 class="font-serif-jp text-xl md:text-2xl font-medium tracking-widest mb-2 text-center text-navy">お誂えご相談フォーム</h3>
                         <p class="font-serif-jp text-sm text-stone-500 tracking-wider text-center mb-10">項目を選択・ご入力いただくと、職人へスムーズに伝わります</p>
 
                         <form id="bespoke-order-form" class="space-y-9 font-serif-jp">
@@ -2798,7 +2808,7 @@
         <img src="assets/logo-turtle-white.svg" alt="アトリエ桂 亀ロゴ" class="h-20 w-auto opacity-95 md:h-24 object-contain" />
 
         <div class="mt-7 flex items-end justify-center gap-3 md:gap-4">
-          <img src="assets/logo-turtle-white.svg" alt="" aria-hidden="true" class="h-10 md:h-12 w-auto opacity-90 object-contain" />
+          
           <span class="inline-flex items-end gap-1.5 select-none whitespace-nowrap">
             <span class="font-serif-en text-base md:text-lg tracking-[0.2em] leading-none pb-0.5 text-white/90">Atelier</span>
             <svg viewBox="0 0 426 341" class="inline-block h-10 md:h-12 w-auto text-gold" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">

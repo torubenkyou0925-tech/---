@@ -136,6 +136,9 @@
 
       /* ── ゴールドの箔押しシマー（開幕ローダー専用） ────────────── */
       .shimmer-text {
+        font-family: Georgia, "Times New Roman", serif;
+        font-variant: normal;
+        text-transform: none;
         background: linear-gradient(
           115deg,
           #c5a880 30%,
@@ -423,26 +426,43 @@
     </style>
   </head>
   <body class="overflow-x-clip">
-    <!-- ── 開幕ローダー（subpage_29準拠：白い亀ロゴ＋箔押しシマー＋ローディングライン） ── -->
+     <!-- ── 開幕ローダー ───────────────────────── -->
     <div
       id="loader"
       aria-hidden="true"
-      class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sumi transition-opacity duration-1000 ease-out"
+      class="loader-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sumi"
     >
       <div class="flex flex-col items-center text-center">
         <img
-          src="./assets/logo-turtle-white.svg"
-          alt="アトリエ桂 ロゴ"
-          class="h-16 w-auto opacity-95 md:h-20"
+          src="assets/logo-turtle-white.svg"
+          alt="アトリエ桂 亀ロゴ"
+          class="loader-mark h-16 w-auto md:h-20 object-contain"
         />
-        <p class="font-serif-en shimmer-text mt-7 flex items-center gap-2 text-3xl font-medium tracking-[0.3em] md:text-4xl">
-          Atelier
-          <span class="font-gyosho text-[1.15em] leading-none">桂</span>
+        <p class="font-serif-en mt-7 flex items-end justify-center gap-1.5 text-2xl font-medium tracking-[0.18em] md:text-3xl">
+          <span class="shimmer-text leading-none pb-0.5">Atelier</span>
+          <svg viewBox="0 0 426 341" class="inline-block h-10 w-auto md:h-12" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="katsura-foil-loader" gradientUnits="userSpaceOnUse" x1="-426" y1="0" x2="0" y2="0">
+              <stop offset="30%" stop-color="#C5A880" />
+              <stop offset="45%" stop-color="#FFF8E7" />
+              <stop offset="50%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#FFF8E7" />
+              <stop offset="70%" stop-color="#C5A880" />
+              <animate attributeName="x1" values="-426;852;-426" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
+              <animate attributeName="x2" values="0;1278;0" keyTimes="0;0.5;1" dur="4.5s" repeatCount="indefinite" calcMode="linear" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 123.0,22.0 L 115.0,22.0 L 109.0,26.0 L 109.0,32.0 L 114.0,40.0 L 110.0,90.0 L 107.0,99.0 L 37.0,127.0 L 10.0,127.0 L 12.0,134.0 L 18.0,141.0 L 40.0,152.0 L 66.0,155.0 L 82.0,150.0 L 85.0,151.0 L 69.0,177.0 L 29.0,229.0 L 18.0,235.0 L 14.0,248.0 L 19.0,263.0 L 25.0,269.0 L 38.0,268.0 L 50.0,259.0 L 64.0,253.0 L 95.0,319.0 L 103.0,327.0 L 110.0,330.0 L 120.0,329.0 L 134.0,312.0 L 131.0,238.0 L 132.0,203.0 L 182.0,142.0 L 181.0,141.0 L 163.0,157.0 L 135.0,177.0 L 133.0,175.0 L 137.0,136.0 L 141.0,126.0 L 145.0,122.0 L 162.0,114.0 L 178.0,111.0 L 184.0,103.0 L 183.0,98.0 L 172.0,85.0 L 161.0,82.0 L 144.0,84.0 L 142.0,82.0 L 144.0,63.0 L 149.0,46.0 L 140.0,32.0 Z M 97.0,229.0 L 99.0,231.0 L 99.0,235.0 L 98.0,236.0 L 98.0,259.0 L 97.0,260.0 L 97.0,281.0 L 96.0,282.0 L 94.0,282.0 L 93.0,281.0 L 92.0,281.0 L 82.0,271.0 L 82.0,270.0 L 78.0,266.0 L 78.0,265.0 L 75.0,262.0 L 75.0,261.0 L 73.0,259.0 L 73.0,258.0 L 72.0,257.0 L 72.0,256.0 L 71.0,255.0 L 71.0,254.0 L 69.0,252.0 L 69.0,249.0 L 73.0,245.0 L 74.0,245.0 L 75.0,244.0 L 76.0,244.0 L 78.0,242.0 L 79.0,242.0 L 81.0,240.0 L 82.0,240.0 L 85.0,237.0 L 86.0,237.0 L 88.0,235.0 L 89.0,235.0 L 91.0,233.0 L 92.0,233.0 L 94.0,231.0 L 95.0,231.0 Z M 100.0,184.0 L 101.0,185.0 L 101.0,197.0 L 98.0,200.0 L 97.0,200.0 L 96.0,201.0 L 95.0,201.0 L 93.0,203.0 L 92.0,203.0 L 91.0,204.0 L 90.0,204.0 L 89.0,205.0 L 88.0,205.0 L 86.0,207.0 L 85.0,207.0 L 84.0,208.0 L 83.0,208.0 L 81.0,210.0 L 80.0,210.0 L 79.0,209.0 L 79.0,208.0 L 81.0,206.0 L 81.0,205.0 L 85.0,201.0 L 85.0,200.0 L 90.0,195.0 L 90.0,194.0 L 95.0,189.0 L 95.0,188.0 L 99.0,184.0 Z M 252.0,13.0 L 250.0,23.0 L 258.0,29.0 L 258.0,76.0 L 202.0,99.0 L 227.0,108.0 L 256.0,109.0 L 256.0,119.0 L 230.0,136.0 L 232.0,139.0 L 191.0,154.0 L 175.0,154.0 L 174.0,159.0 L 185.0,172.0 L 204.0,176.0 L 238.0,160.0 L 289.0,147.0 L 274.0,159.0 L 259.0,159.0 L 258.0,169.0 L 241.0,182.0 L 261.0,174.0 L 261.0,192.0 L 228.0,207.0 L 226.0,198.0 L 229.0,192.0 L 213.0,215.0 L 212.0,228.0 L 219.0,237.0 L 225.0,238.0 L 230.0,232.0 L 239.0,237.0 L 244.0,245.0 L 211.0,266.0 L 248.0,256.0 L 256.0,262.0 L 182.0,280.0 L 167.0,278.0 L 162.0,288.0 L 178.0,300.0 L 203.0,310.0 L 248.0,294.0 L 315.0,286.0 L 338.0,288.0 L 305.0,309.0 L 365.0,296.0 L 406.0,300.0 L 415.0,291.0 L 408.0,276.0 L 369.0,255.0 L 350.0,259.0 L 294.0,258.0 L 295.0,227.0 L 340.0,199.0 L 335.0,189.0 L 322.0,182.0 L 307.0,178.0 L 297.0,182.0 L 293.0,171.0 L 286.0,165.0 L 334.0,146.0 L 362.0,146.0 L 365.0,137.0 L 358.0,129.0 L 335.0,119.0 L 290.0,127.0 L 283.0,125.0 L 289.0,99.0 L 336.0,82.0 L 337.0,70.0 L 333.0,64.0 L 311.0,58.0 L 293.0,65.0 L 292.0,46.0 L 296.0,38.0 L 293.0,27.0 L 266.0,11.0 Z M 263.0,214.0 L 264.0,215.0 L 264.0,228.0 L 262.0,230.0 L 262.0,231.0 L 261.0,232.0 L 260.0,232.0 L 257.0,235.0 L 256.0,235.0 L 255.0,234.0 L 254.0,234.0 L 252.0,232.0 L 251.0,232.0 L 250.0,231.0 L 249.0,231.0 L 246.0,228.0 L 245.0,228.0 L 243.0,226.0 L 243.0,225.0 L 248.0,220.0 L 249.0,220.0 L 250.0,219.0 L 251.0,219.0 L 252.0,218.0 L 253.0,218.0 L 255.0,216.0 L 257.0,216.0 L 258.0,215.0 L 259.0,215.0 L 260.0,214.0 Z"
+            fill-rule="evenodd"
+            fill="url(#katsura-foil-loader)"
+          />
+        </svg>
         </p>
-        <p class="font-serif-jp mt-4 text-xs font-light tracking-[0.5em] text-gold/80">
+        <p class="font-serif-jp mt-4 text-[10px] font-light tracking-[0.5em] text-gold/70 md:text-xs">
           アトリエ桂
         </p>
-        <div class="relative mt-8 h-px w-28 overflow-hidden bg-gold/25">
+        <div class="relative mt-8 h-px w-24 overflow-hidden bg-gold/25">
           <div class="animate-loading-line absolute inset-y-0 left-0 w-1/3 bg-gold"></div>
         </div>
       </div>
@@ -967,10 +987,11 @@
                     <div class="reveal mt-12" data-reveal="zoom" style="transition-delay: 300ms">
                       <a
                         href="subpage.html"
-                        class="group inline-flex items-center gap-4 border border-navy/25 bg-white px-7 py-4 font-serif-jp text-sm font-medium tracking-[0.16em] text-navy shadow-[0_6px_24px_rgba(10,22,44,0.06)] transition-all duration-500 hover:border-bordeaux hover:bg-bordeaux hover:text-white hover:shadow-[0_12px_32px_rgba(107,29,47,0.18)]"
+                        class="group inline-flex w-full items-center justify-center gap-3 bg-navy px-7 py-4 transition-colors duration-700 hover:bg-bordeaux sm:w-auto sm:min-w-[270px]"
                       >
-                        <span>アンティーク正絹・手織りの風合いについて詳しく見る</span>
-                        <span class="text-gold-deep transition-all duration-500 group-hover:translate-x-1.5 group-hover:text-gold-bright">→</span>
+                        <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-white">
+                          アンティーク正絹・手織りの風合いについて詳しく見る
+                        </span>
                       </a>
                     </div>
                   </div>
@@ -1048,8 +1069,14 @@
                 </div>
               </div>
 
-              <div class="reveal mt-16 md:mt-20" data-reveal="zoom" style="transition-delay: 160ms">
-                <div class="mx-auto max-w-2xl py-6 text-center">
+              <div class="reveal relative z-20 mx-auto mt-16 max-w-2xl overflow-hidden rounded-sm bg-[#FBF9F5] px-6 py-6 text-center shadow-[0_8px_24px_rgba(10,22,44,0.06)] md:mt-20" data-reveal="zoom" style="transition-delay: 160ms">
+                <img
+                  src="./assets/logo-turtle-gold.png"
+                  alt=""
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -left-12 top-1/2 h-[260px] w-[260px] -translate-y-1/2 object-contain opacity-[0.3] md:-left-16 md:h-[300px] md:w-[300px]"
+                />
+                <div class="relative z-10 mx-auto max-w-2xl text-center">
                   <p class="font-serif-jp text-base font-light leading-[2.15] tracking-[0.14em] text-navy">
                     独自の立体裁断・裾広げ仕立ては実用新案出願中。
                     <br />
@@ -1057,45 +1084,15 @@
                   </p>
                 </div>
 
-                <!-- 7つの特典セクションへのギミック付き誘導ボタン -->
-                <div class="mt-10 flex flex-col items-center md:mt-12">
+                <!-- 7つの特典セクションへの誘導ボタン -->
+                <div class="relative z-20 mt-10 flex flex-col items-center md:mt-12">
                   <a
-                    href="subpage.html#privileges"
+                    href="subpage.html"
                     id="privilege-subpage-btn"
-                    class="group relative isolate block w-full max-w-md overflow-hidden border border-gold/60 bg-navy-dark px-6 py-6 text-center shadow-[0_12px_36px_rgba(10,22,44,0.14)] transition-all duration-700 hover:border-gold hover:shadow-[0_16px_48px_rgba(10,22,44,0.22)] focus-visible:border-gold sm:px-10 sm:py-7"
+                    class="group inline-flex w-full items-center justify-center gap-3 bg-navy px-7 py-4 transition-colors duration-700 hover:bg-bordeaux sm:w-auto sm:min-w-[270px]"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="washi absolute inset-0 -z-20 bg-gradient-to-r from-navy-dark via-bordeaux-dark/90 to-navy-dark opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-[.is-opening]:opacity-100"
-                    ></span>
-                    <span
-                      aria-hidden="true"
-                      class="absolute inset-y-0 left-0 -z-10 w-1/2 border-r border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-full group-[.is-opening]:-translate-x-full"
-                    ></span>
-                    <span
-                      aria-hidden="true"
-                      class="absolute inset-y-0 right-0 -z-10 w-1/2 border-l border-gold/25 bg-navy transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full group-[.is-opening]:translate-x-full"
-                    ></span>
-                    <span aria-hidden="true" class="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
-                    <span aria-hidden="true" class="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:-translate-y-0.5"></span>
-                    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-gold/70 transition-all duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:-translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
-                    <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-gold/70 transition-all duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:border-gold-bright group-[.is-opening]:translate-x-0.5 group-[.is-opening]:translate-y-0.5"></span>
-                    <span
-                      aria-hidden="true"
-                      class="pointer-events-none absolute inset-y-3 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/45 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-[.is-opening]:opacity-0"
-                    ></span>
-
-                    <span class="relative z-10 flex flex-col items-center">
-                      <span class="font-serif-en text-[11px] tracking-[0.36em] text-gold/85 transition-colors duration-500 group-hover:text-gold-bright">
-                        SPECIFICATIONS &amp; 7 PRIVILEGES
-                      </span>
-                      <span class="mt-2.5 inline-flex items-center gap-3 font-serif-jp text-sm font-medium tracking-[0.18em] text-white sm:text-base">
-                        <span>7つの特典・お仕立ての詳説を見る</span>
-                        <span class="inline-block text-gold-bright transition-transform duration-500 group-hover:translate-x-1.5 group-[.is-opening]:translate-x-1.5">
-                          →
-                        </span>
-                      </span>
-                      <span class="mt-2 block h-px w-10 bg-gold/45 transition-all duration-700 group-hover:w-24 group-hover:bg-gold-bright group-[.is-opening]:w-24"></span>
+                    <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-white">
+                      7つのおもてなし・お仕立ての詳細を見る
                     </span>
                   </a>
                 </div>
@@ -1165,9 +1162,8 @@
                         class="group inline-flex w-full items-center justify-center gap-3 bg-navy px-7 py-4 transition-colors duration-700 hover:bg-bordeaux sm:w-auto sm:min-w-[270px]"
                       >
                         <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-white">
-                          お誂えのご相談・お見積りはこちら
+                          ご相談・お見積りはこちら
                         </span>
-                        <span class="text-gold transition-transform duration-500 group-hover:translate-x-1.5">→</span>
                       </a>
                       <a
                         href="subpage.html"
@@ -1176,7 +1172,6 @@
                         <span class="font-serif-jp text-sm font-medium tracking-[0.16em] text-navy">
                           作品詳細はこちら
                         </span>
-                        <span class="text-gold-deep transition-transform duration-500 group-hover:translate-x-1.5">→</span>
                       </a>
                     </div>
 
@@ -1753,15 +1748,24 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        // 1. 開幕ローダー
+        // 1. 開幕ローダー：ページのload完了に連動。短い最低表示時間と安全タイムアウトを設定。
         const loader = document.getElementById('loader');
         if (loader) {
-          window.setTimeout(() => {
-            loader.classList.add('pointer-events-none', 'opacity-0');
-          }, 1500);
-          window.setTimeout(() => {
-            loader.remove();
-          }, 2900);
+          const loaderStartedAt = performance.now();
+          let loaderDismissed = false;
+          const dismissLoader = () => {
+            if (loaderDismissed) return;
+            loaderDismissed = true;
+            const minimumDisplay = 620;
+            const elapsed = performance.now() - loaderStartedAt;
+            window.setTimeout(() => {
+              loader.classList.add('is-hidden');
+              window.setTimeout(() => loader.remove(), 760);
+            }, Math.max(0, minimumDisplay - elapsed));
+          };
+          if (document.readyState === 'complete') dismissLoader();
+          else window.addEventListener('load', dismissLoader, { once: true });
+          window.setTimeout(dismissLoader, 2400);
         }
 
         // 2. スクロール出現 (.reveal)
@@ -2049,18 +2053,6 @@
           }
         });
 
-        // 11. 特典詳細ボタンのスマホタップ幕開き演出
-        const subpageBtn = document.getElementById('privilege-subpage-btn');
-        subpageBtn?.addEventListener('click', (e) => {
-          const isTouch = window.matchMedia('(hover: none)').matches;
-          if (isTouch && !subpageBtn.classList.contains('is-opening')) {
-            e.preventDefault();
-            subpageBtn.classList.add('is-opening');
-            window.setTimeout(() => {
-              window.location.href = subpageBtn.getAttribute('href') || 'subpage.html';
-            }, 450);
-          }
-        });
       });
     </script>
   </body>
